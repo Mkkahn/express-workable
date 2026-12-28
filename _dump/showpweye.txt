@@ -1,0 +1,140 @@
+6530:     internal static string Clip(string s, int n)
+6531:     {
+6532:         if (string.IsNullOrEmpty(s)) return "";
+6533:         return s.Length <= n ? s : s.Substring(0, n) + "...[+" + (s.Length - n) + "]";
+6534:     }
+6535: 
+6536:     // password show/hide (eye) - sirf visual, login flow same
+6537:     private void ShowPasswordEye(IPage page)
+6538:     {
+6539:         try
+6540:         {
+6541:             Thread.Sleep(_vcRnd.Next(200, 360));
+6542:             FlowLog("EYE", "start");
+6543:             ILocator pwd = page.Locator("input[formcontrolname='password']", (PageLocatorOptions)null).First;
+6544:             if (pwd.CountAsync().GetAwaiter().GetResult() < 1) return;
+6545:             string typ = pwd.GetAttributeAsync("type", (LocatorGetAttributeOptions)null).GetAwaiter().GetResult() ?? "password";
+6546:             if (typ.Equals("text", StringComparison.OrdinalIgnoreCase)) return;
+6547:             LocatorBoundingBoxResult bb = pwd.BoundingBoxAsync((LocatorBoundingBoxOptions)null).GetAwaiter().GetResult();
+6548:             if (bb == null) return;
+6549:             string js = @"(p) => {
+6550:                 const cy = p.y + p.h / 2, right = p.x + p.w;
+6551:                 let best = null, bestDx = 1e9, bestKey = null, bestKeyDx = 1e9;
+6552:                 document.querySelectorAll('img,svg,i,span,button,a,div').forEach(el => {
+6553:                     const r = el.getBoundingClientRect();
+6554:                     if (r.width < 10 || r.height < 10 || r.width > 70 || r.height > 70) return;
+6555:                     if (el.querySelector('input')) return;
+6556:                     const cx = r.left + r.width / 2, yy = r.top + r.height / 2;
+6557:                     if (Math.abs(yy - cy) > Math.max(14, p.h * 0.7)) return;
+6558:                     if (cx < p.x + p.w * 0.55) return;
+6559:                     const dx = Math.abs(cx - right);
+6560:                     const key = ((el.className || '') + ' ' + (el.id || '')).toLowerCase();
+6561:                     if (/eye|show|hide|toggle|pwd|password/.test(key) && dx < bestKeyDx) { bestKeyDx = dx; bestKey = { x: cx, y: yy }; }
+6562:                     if (dx < bestDx) { bestDx = dx; best = { x: cx, y: yy }; }
+6563:                 });
+6564:                 const t = bestKey || best;
+6565:                 return t ? (t.x + ',' + t.y) : '';
+6566:             }";
+6567:             string hit = page.EvaluateAsync<string>(js, new { x = bb.X, y = bb.Y, w = bb.Width, h = bb.Height }).GetAwaiter().GetResult();
+6568:             FlowLog("EYE", "hit=" + (hit ?? ""));
+6569:             if (!string.IsNullOrEmpty(hit))
+6570:             {
+6571:                 string[] xy = hit.Split(',');
+6572:                 double ex = double.Parse(xy[0], System.Globalization.CultureInfo.InvariantCulture);
+6573:                 double ey = double.Parse(xy[1], System.Globalization.CultureInfo.InvariantCulture);
+6574:                 HumanClickPointAsync(page, ex, ey);
+6575:                 FlowLog("EYE", "clicked");
+6576:                 Thread.Sleep(_vcRnd.Next(280, 460));
+6577:             }
+6578:             typ = pwd.GetAttributeAsync("type", (LocatorGetAttributeOptions)null).GetAwaiter().GetResult() ?? "password";
+6579:             if (!typ.Equals("text", StringComparison.OrdinalIgnoreCase))
+6580:             {
+6581:                 FlowLog("EYE", "js-fallback");
+6582:                 page.EvaluateAsync("() => { const i = document.querySelector(\"input[formcontrolname='password']\"); if (i) { i.type = 'text'; i.dispatchEvent(new Event('input', { bubbles: true })); } }", (object)null).GetAwaiter().GetResult();
+6583:             }
+6584:         }
+6585:         catch { }
+6586:     }
+6587: 
+6588:     private void ClickSignInHuman(IPage page, string cssSelector, bool onlyIfEmpty = false)
+6589:     {
+6590:         try
+6591:         {
+6592:             FlowLog("SIGNIN", (onlyIfEmpty ? "pre" : "submit") + " " + cssSelector);
+6593:             ILocator btn = page.Locator(cssSelector, (PageLocatorOptions)null).First;
+6594:             if (onlyIfEmpty)
+6595:             {
+6596:                 FlowLog("SIGNIN", "checking popup");
+6597:                 ILocator uid = page.Locator("input[formcontrolname='userid']", (PageLocatorOptions)null).First;
+6598:                 if (uid.CountAsync().GetAwaiter().GetResult() > 0 && uid.IsVisibleAsync((LocatorIsVisibleOptions)null).GetAwaiter().GetResult())
+6599:                 {
+6600:                     FlowLog("SIGNIN", "skip (popup already open)");
+6601:                     return;
+6602:                 }
+6603:             }
+6604:             LocatorBoundingBoxResult bb = btn.BoundingBoxAsync((LocatorBoundingBoxOptions)null).GetAwaiter().GetResult();
+6605:             if (bb != null) { HumanClickPointAsync(page, bb.X + bb.Width / 2.0, bb.Y + bb.Height / 2.0); return; }
+6606:             HumanMouseClicker hmc = new HumanMouseClicker();
+6607:             hmc.HumanLikeClickWithRandomApproach_Play(page, By.CssSelector(cssSelector));
+6608:         }
+6609:         catch
+6610:         {
+6611:             try { new HumanMouseClicker().HumanLikeClickWithRandomApproach_Play(page, By.CssSelector(cssSelector)); } catch { }
+6612:         }
+6613:     }
+6614: 
+6615:     private void HumanTypeAsync(IPage page, string cssSelector, string text)
+6616:     {
+6617:         try
+6618:         {
+6619:             FlowLog("TYPE", cssSelector + " len=" + (text == null ? 0 : text.Length));
+6620:             ILocator f = page.Locator(cssSelector, (PageLocatorOptions)null).First;
+6621:             f.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Visible, Timeout = 12000f }).GetAwaiter().GetResult();
+6622:             LocatorBoundingBoxResult b = f.BoundingBoxAsync((LocatorBoundingBoxOptions)null).GetAwaiter().GetResult();
+6623:             if (b != null) HumanClickPointAsync(page, b.X + b.Width / 2.0, b.Y + b.Height / 2.0);
+6624:             else f.ClickAsync((LocatorClickOptions)null).GetAwaiter().GetResult();
+6625:             Thread.Sleep(_vcRnd.Next(180, 380));
+6626: 
+6627:             page.Keyboard.PressAsync("Control+A").GetAwaiter().GetResult();
+6628:             page.Keyboard.PressAsync("Backspace").GetAwaiter().GetResult();
+6629:             Thread.Sleep(_vcRnd.Next(90, 180));
+6630: 
+6631:             foreach (char ch in text)
+6632:             {
+6633:                 page.Keyboard.TypeAsync(ch.ToString(), new KeyboardTypeOptions { Delay = _vcRnd.Next(40, 120) }).GetAwaiter().GetResult();
+6634:                 int roll = _vcRnd.Next(100);
+6635:                 if (roll < 7)
+6636:                 {
+6637:                     Thread.Sleep(_vcRnd.Next(220, 520));
+6638:                 }
+6639:                 else if (roll < 13)
+6640:                 {
+6641:                     char wrong = (char)('a' + _vcRnd.Next(26));
+6642:                     page.Keyboard.TypeAsync(wrong.ToString()).GetAwaiter().GetResult();
+6643:                     Thread.Sleep(_vcRnd.Next(110, 230));
+6644:                     page.Keyboard.PressAsync("Backspace").GetAwaiter().GetResult();
+6645:                     Thread.Sleep(_vcRnd.Next(70, 150));
+6646:                 }
+6647:             }
+6648:             Thread.Sleep(_vcRnd.Next(150, 300));
+6649:         }
+6650:         catch
+6651:         {
+6652:             try { page.Locator(cssSelector, (PageLocatorOptions)null).First.FillAsync(text, (LocatorFillOptions)null).GetAwaiter().GetResult(); } catch { }
+6653:         }
+6654:     }
+6655: 
+6656: 
+6657:     private bool IRCTC_WEB_pay_chrome_3(Control control_2, Rectangle rectangle_1, string TktName, string string_87, string string_88, string tCntrlName, ref string string_90, bool bool_63, bool bool_64, bool bool_65, int int_Slot, UpdateTStatus updTStatus, string string_91, CancellationToken token)
+6658:     {
+6659:         Random random = new Random();
+6660:         bool result = false;
+6661:         LoginSlot = int_Slot;
+6662:         isPremium_p = false;
+6663:         bool flag = false;
+6664:         TktName_ = TktName;
+6665:         updateTStatus_0 = updTStatus;
+6666:         string text = "";
+6667:         string text2 = "";
+6668:         string text3 = "";
+6669:         bookSuccess = false;

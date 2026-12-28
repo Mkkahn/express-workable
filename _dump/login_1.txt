@@ -1,0 +1,321 @@
+   5426:                 int.TryParse(fld[9], out availtime4);
+   5427: 
+   5428:                 validate = fld[10];
+   5429:                 bravewith = fld[11];
+   5430:                 chromewith = fld[12];
+   5431:                 edgewith = fld[13];
+   5432:                 cometwith = fld[14];
+   5433:                 operawith = fld[15];
+   5434:                 app1 = fld[17];
+   5435:                 directlogin = fld[18];
+   5436:                 unverifiedbook = fld[19];
+   5437:                 stopipblocknew = fld[20];
+   5438:             }
+   5439:             token.ThrowIfCancellationRequested();
+   5440:             webProxy_0 = new WebProxy();
+   5441:             string folderPath = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+   5442:             string path = "Microsoft";
+   5443:             string path2 = Path.Combine(folderPath, path);
+   5444:             string path3 = "Mvog";
+   5445:             string path4 = Path.Combine(path2, path3);
+   5446:             if (!Directory.Exists(path4))
+   5447:             {
+   5448:                 token.ThrowIfCancellationRequested();
+   5449:                 Directory.CreateDirectory(path4);
+   5450:             }
+   5451:             token.ThrowIfCancellationRequested();
+   5452:             if (bookingmode1 == "True")
+   5453:             {
+   5454:                 if (loginType == 1)
+   5455:                 {
+   5456:                     result = IRCTC_WEB_pay_chrome_1(control_2, rectangle_1, TktName, string_87, string_88, tCntrlName, ref string_90, bool_63, bool_64, bool_65, int_Slot, updTStatus, string_91, token);
+   5457:                     return result;
+   5458:                 }
+   5459:                 else if (loginType == 2)
+   5460:                 {
+   5461:                     result = IRCTC_App_2(control_2, rectangle_1, TktName, string_87, string_88, tCntrlName, ref string_90, bool_63, bool_64, bool_65, int_Slot, updTStatus, string_91, token);
+   5462:                     return result;
+   5463:                 }
+   5464:                 else if (loginType == 3)
+   5465:                 {
+   5466:                     result = IRCTC_WEB_Login_Edge_1(control_2, rectangle_1, TktName, string_87, string_88, tCntrlName, ref string_90, bool_63, bool_64, bool_65, int_Slot, updTStatus, string_91, token);
+   5467:                     return result;
+   5468:                 }
+   5469:                 else if (loginType == 4)
+   5470:                 {
+   5471:                     result = IRCTC_WEB_Login_brave_1(control_2, rectangle_1, TktName, string_87, string_88, tCntrlName, ref string_90, bool_63, bool_64, bool_65, int_Slot, updTStatus, string_91, token);
+   5472:                     return result;
+   5473:                 }
+   5474:             }
+   5475:             if (bookingmode2 == "True")
+   5476:             {
+   5477:                 if (loginType == 1)
+   5478:                 {
+   5479:                     result = IRCTC_WEB_pay_chrome_2(control_2, rectangle_1, TktName, string_87, string_88, tCntrlName, ref string_90, bool_63, bool_64, bool_65, int_Slot, updTStatus, string_91, token);
+   5480:                     return result;
+   5481:                 }
+   5482:                 else if (loginType == 2)
+   5483:                 {
+   5484:                     result = IRCTC_App_2(control_2, rectangle_1, TktName, string_87, string_88, tCntrlName, ref string_90, bool_63, bool_64, bool_65, int_Slot, updTStatus, string_91, token);
+   5485:                     return result;
+   5486:                 }
+   5487:                 else if (loginType == 3)
+   5488:                 {
+   5489:                     result = IRCTC_WEB_Login_Edge_2(control_2, rectangle_1, TktName, string_87, string_88, tCntrlName, ref string_90, bool_63, bool_64, bool_65, int_Slot, updTStatus, string_91, token);
+   5490:                     return result;
+   5491:                 }
+   5492:                 else if (loginType == 4)
+   5493:                 {
+   5494:                     result = IRCTC_WEB_Login_brave_2(control_2, rectangle_1, TktName, string_87, string_88, tCntrlName, ref string_90, bool_63, bool_64, bool_65, int_Slot, updTStatus, string_91, token);
+   5495:                     return result;
+   5496:                 }
+   5497:             }
+   5498:             if (bookingmode3 == "True")
+   5499:             {
+   5500:                 if (loginType == 1)
+   5501:                 {
+   5502:                     result = IRCTC_WEB_pay_chrome_3(control_2, rectangle_1, TktName, string_87, string_88, tCntrlName, ref string_90, bool_63, bool_64, bool_65, int_Slot, updTStatus, string_91, token);
+   5503:                     return result;
+   5504:                 }
+   5505:                 else if (loginType == 2)
+   5506:                 {
+   5507:                     result = IRCTC_App_2(control_2, rectangle_1, TktName, string_87, string_88, tCntrlName, ref string_90, bool_63, bool_64, bool_65, int_Slot, updTStatus, string_91, token);
+   5508:                     return result;
+   5509:                 }
+   5510:                 else if (loginType == 3)
+   5511:                 {
+   5512:                     result = IRCTC_WEB_Login_Edge_3(control_2, rectangle_1, TktName, string_87, string_88, tCntrlName, ref string_90, bool_63, bool_64, bool_65, int_Slot, updTStatus, string_91, token);
+   5513:                     if (!result)
+   5514:                     {
+   5515:                         updTStatus.BeginInvoke(2, "Edge load nahi hua — dobara click karo", tCntrlName, null, null);
+   5516:                     }
+   5517:                     return result;
+   5518:                 }
+   5519:                 else if (loginType == 4)
+   5520:                 {
+   5521:                     result = IRCTC_WEB_Login_brave_3(control_2, rectangle_1, TktName, string_87, string_88, tCntrlName, ref string_90, bool_63, bool_64, bool_65, int_Slot, updTStatus, string_91, token);
+   5522:                     return result;
+   5523:                 }
+   5524:             }
+   5525:         }
+   5526:         catch (OperationCanceledException)
+   5527:         {
+   5528:             try
+   5529:             {
+   5530:                 if (updTStatus != null)
+   5531:                 {
+   5532:                     string status4 = "Cancelled";
+   5533:                     updTStatus(-1, status4, tCntrlName);
+   5534:                 }
+   5535:             }
+   5536:             catch
+   5537:             {
+   5538:             }
+   5539:             result = false;
+   5540:         }
+   5541:         catch (Exception ex2)
+   5542:         {
+   5543:             string text = "";
+   5544:             if (ex2.StackTrace != null)
+   5545:             {
+   5546:                 string stackTrace = ex2.StackTrace;
+   5547:                 string value = ":line ";
+   5548:                 int num = stackTrace.LastIndexOf(value);
+   5549:                 if (num != -1)
+   5550:                 {
+   5551:                     text = ex2.StackTrace.Substring(num);
+   5552:                 }
+   5553:             }
+   5554:             try
+   5555:             {
+   5556:                 string text2 = "Error: ";
+   5557:                 string message = ex2.Message;
+   5558:                 string text3 = "\n";
+   5559:                 string text4 = text2 + message + text3 + text;
+   5560:                 string caption = "Exception";
+   5561:                 MessageBox.Show(text4, caption);
+   5562:             }
+   5563:             catch
+   5564:             {
+   5565:             }
+   5566:         }
+   5567:         return result;
+   5568:     }
+   5569:     private void ShowCountdown(object j)
+   5570:     {
+   5571:         if ((int)minmPsgnInputTime2 - (int)(DateTime.Now - dateTime_2).TotalMilliseconds <= 0)
+   5572:         {
+   5573:             return;
+   5574:         }
+   5575:         DateTime now = DateTime.Now;
+   5576:         int num = (int)(DateTime.Now - dateTime_2).TotalMilliseconds;
+   5577:         num = (int)(minmPsgnInputTime2 - (double)num);
+   5578:         now = now.AddMilliseconds(num);
+   5579:         while (true)
+   5580:         {
+   5581:             TimeSpan timeSpan = now - DateTime.Now;
+   5582:             string text = timeSpan.Seconds.ToString();
+   5583:             string text2 = ":";
+   5584:             string text3 = text + text2 + timeSpan.Milliseconds;
+   5585:             if (timeSpan.TotalMilliseconds > 1.0 && !StopCountDoun)
+   5586:             {
+   5587:                 UpdateTStatus updateTStatus = updateTStatus_0;
+   5588:                 string text4 = "Wait For Pax Submit IN - ";
+   5589:                 updateTStatus.BeginInvoke(1, text4 + text3, tCntrlName_, null, null);
+   5590:                 Application.DoEvents();
+   5591:                 Thread.Sleep(100);
+   5592:                 continue;
+   5593:             }
+   5594:             break;
+   5595:         }
+   5596:     }
+   5597: 
+   5598:     private void resizeWindow(WebDriverNew chrome, UndetectedChromeDriver driver)
+   5599:     {
+   5600:         throw new NotImplementedException();
+   5601:     }
+   5602:     public static Point GetElementCenterOnScreen_webmode(IWebDriver driver, IWebElement element)
+   5603:     {
+   5604:         IJavaScriptExecutor javaScriptExecutor = (IJavaScriptExecutor)driver;
+   5605:         Dictionary<string, object> dictionary = (Dictionary<string, object>)javaScriptExecutor.ExecuteScript("\r\n        const rect = arguments[0].getBoundingClientRect();\r\n        const dpr = window.devicePixelRatio || 1;\r\n\r\n        const viewportOffsetY = window.visualViewport\r\n            ? window.visualViewport.offsetTop\r\n            : 0;\r\n\r\n        return {\r\n            screenX: window.screenX,\r\n            screenY: window.screenY,\r\n            x: (rect.left + rect.width / 2) * dpr,\r\n            y: (rect.top + rect.height / 2 + viewportOffsetY) * dpr\r\n        };\r\n    ", element);
+   5606:         int x = (int)(Convert.ToDouble(dictionary["screenX"]) + Convert.ToDouble(dictionary["x"]));
+   5607:         int y = (int)(Convert.ToDouble(dictionary["screenY"]) + Convert.ToDouble(dictionary["y"]));
+   5608:         return new Point(x, y);
+   5609:     }
+   5610:     private bool WaitForResponse()
+   5611:     {
+   5612:         while (!(Res_Received & !string.IsNullOrEmpty(response)))
+   5613:         {
+   5614:             Application.DoEvents();
+   5615:             Thread.Sleep(100);
+   5616:         }
+   5617:         Res_Received = false;
+   5618:         return true;
+   5619:     }
+   5620:     private bool WaitForResponseAvl()
+   5621:     {
+   5622:         int maxRetry = 100;
+   5623:         int i = 0;
+   5624:         while (!(Res_Received & !string.IsNullOrEmpty(response)))
+   5625:         {
+   5626:             i++;
+   5627:             if (i > maxRetry)
+   5628:             {
+   5629:                 Res_Received = false;
+   5630:                 return true;
+   5631:             }
+   5632:             Application.DoEvents();
+   5633:             Thread.Sleep(100);
+   5634:         }
+   5635:         Res_Received = false;
+   5636:         return true;
+   5637:     }
+   5638: 
+   5639:     private bool WaitForResponselogin()
+   5640:     {
+   5641:         int maxRetry = 40;
+   5642:         int i = 0;
+   5643:         while (string.IsNullOrEmpty(response))
+   5644:         {
+   5645:             i++;
+   5646:             if (i > maxRetry)
+   5647:             {
+   5648:                 Res_Received = false;
+   5649:                 return false;
+   5650:             }
+   5651:             Application.DoEvents();
+   5652:             Thread.Sleep(1000);
+   5653:         }
+   5654:         Res_Received = false;
+   5655:         return true;
+   5656:     }
+   5657: 
+   5658: 
+   5659:     [DllImport("user32.dll")]
+   5660:     private static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+   5661: 
+   5662:     [DllImport("user32.dll")]
+   5663:     private static extern bool EnumWindows(EnumWindowsProc lpEnumFunc, IntPtr lParam);
+   5664: 
+   5665:     [DllImport("user32.dll")]
+   5666:     private static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint lpdwProcessId);
+   5667: 
+   5668:     public static void HideChromeForProfile(string userDataDir)
+   5669:     {
+   5670:         ToggleChromeWindow(userDataDir, 0);
+   5671:     }
+   5672: 
+   5673:     public static void ShowChromeForProfile(string userDataDir)
+   5674:     {
+   5675:         ToggleChromeWindow(userDataDir, 9);
+   5676:     }
+   5677: 
+   5678:     private static void ToggleChromeWindow(string userDataDir, int action)
+   5679:     {
+   5680:         try
+   5681:         {
+   5682:             string queryString = "SELECT ProcessId, CommandLine FROM Win32_Process WHERE Name = 'chrome.exe'";
+   5683:             using ManagementObjectSearcher managementObjectSearcher = new ManagementObjectSearcher(queryString);
+   5684:             using ManagementObjectCollection managementObjectCollection = managementObjectSearcher.Get();
+   5685:             foreach (ManagementObject item in managementObjectCollection)
+   5686:             {
+   5687:                 string propertyName = "CommandLine";
+   5688:                 string text = item[propertyName] as string;
+   5689:                 if (!string.IsNullOrEmpty(text) && text.IndexOf(userDataDir, StringComparison.OrdinalIgnoreCase) >= 0)
+   5690:                 {
+   5691:                     string propertyName2 = "ProcessId";
+   5692:                     IntPtr windowHandleByPid = GetWindowHandleByPid(Convert.ToInt32(item[propertyName2]));
+   5693:                     if (windowHandleByPid != IntPtr.Zero)
+   5694:                     {
+   5695:                         ShowWindow(windowHandleByPid, action);
+   5696:                     }
+   5697:                     break;
+   5698:                 }
+   5699:             }
+   5700:         }
+   5701:         catch
+   5702:         {
+   5703:         }
+   5704:     }
+   5705: 
+   5706:     private static IntPtr GetWindowHandleByPid(int pid)
+   5707:     {
+   5708:         IntPtr found = IntPtr.Zero;
+   5709:         EnumWindows(delegate (IntPtr hWnd, IntPtr lParam)
+   5710:         {
+   5711:             GetWindowThreadProcessId(hWnd, out var lpdwProcessId);
+   5712:             if (lpdwProcessId != pid)
+   5713:             {
+   5714:                 return true;
+   5715:             }
+   5716:             found = hWnd;
+   5717:             return false;
+   5718:         }, IntPtr.Zero);
+   5719:         return found;
+   5720:     }
+   5721:     private static byte[] smethod_102()
+   5722:     {
+   5723:         int num;
+   5724:         for (num = 1595429458; num <= 1595430852; num = num + 135 + 165)
+   5725:         {
+   5726:         }
+   5727:         (new int[1])[0] = 869;
+   5728:         Debug.Assert(1595430959 - num != 0);
+   5729:         Encoding uTF = Encoding.UTF8;
+   5730:         string s = "6HQ1eWzvAZDdslYcmbsQf3x1Y4CwwbX/K2jCgEJELAo=";
+   5731:         byte[] bytes = uTF.GetBytes(s);
+   5732:         byte[] array = new byte[64];
+   5733:         int num2 = bytes.Length;
+   5734:         int num3 = ((num2 >= 0) ? ((num2 > 32) ? 32 : num2) : 0);
+   5735:         if (num3 >= 0 && num3 <= 32)
+   5736:         {
+   5737:             if (num2 >= num3)
+   5738:             {
+   5739:                 if (num3 > 0)
+   5740:                 {
+   5741:                     Array.Copy(bytes, 0, array, 0, num3);
+   5742:                 }
+   5743:                 return array;
+   5744:             }
+   5745:             string message = "Not enough elements";
+   5746:             throw new ArgumentException(message);

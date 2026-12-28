@@ -1,0 +1,321 @@
+  17842:                 }
+  17843:                 if (flag58)
+  17844:                 {
+  17845:                     obj = object_8;
+  17846:                     lock (obj)
+  17847:                     {
+  17848:                         list_PaySTART.Remove(TktName);
+  17849:                     }
+  17850:                     obj = object_11;
+  17851:                     lock (obj)
+  17852:                     {
+  17853:                         if (list_11.Contains(TktName))
+  17854:                         {
+  17855:                             list_11.Remove(TktName);
+  17856:                         }
+  17857:                     }
+  17858:                     if (list_IrctcID.Count <= 0)
+  17859:                     {
+  17860:                         obj = object_10;
+  17861:                         lock (obj)
+  17862:                         {
+  17863:                             list_PNR.Clear();
+  17864:                         }
+  17865:                     }
+  17866:                 }
+  17867:                 if (waitCallback_0 == null)
+  17868:                 {
+  17869:                     waitCallback_0 = smethod_13;
+  17870:                 }
+  17871:                 ThreadPool.QueueUserWorkItem(waitCallback_0);
+  17872:             }
+  17873:             return result;
+  17874:         }
+  17875:         if (updTStatus != null)
+  17876:         {
+  17877:             string status80 = "Invalid Boarding_Station!";
+  17878:             updTStatus.BeginInvoke(2, status80, tCntrlName, null, null);
+  17879:         }
+  17880:         return result;
+  17881:     }
+  17882:     private bool IRCTC_WEB_Login_Edge_1(Control control_2, Rectangle rectangle_1, string TktName, string string_87, string string_88, string tCntrlName, ref string string_90, bool bool_63, bool bool_64, bool bool_65, int int_Slot, UpdateTStatus updTStatus, string string_91, CancellationToken token)
+  17883:     {
+  17884:         string baselinePnr = "";
+  17885:         Random randomsleep = new Random();
+  17886:         const int maxRetry = 50;
+  17887:         bool result = false;
+  17888:         LoginSlot = int_Slot;
+  17889:         isPremium_p = false;
+  17890:         bool flag = false;
+  17891:         TktName_ = TktName;
+  17892:         updateTStatus_0 = updTStatus;
+  17893:         string text = "";
+  17894:         string text2 = "";
+  17895:         string text3 = "";
+  17896:         bookSuccess = false;
+  17897:         string key = "";
+  17898:         control_0 = control_2;
+  17899:         Control control = control_2.Controls[0];
+  17900:         control_1 = control_2.Controls[0];
+  17901:         Control.ControlCollection controls = control_1.Controls;
+  17902:         string key2 = "Applogin";
+  17903:         _ = controls[key2];
+  17904:         rectangle_0 = rectangle_1;
+  17905:         string[] array = new string[1];
+  17906:         string[] array2 = new string[1];
+  17907:         string text4 = "||";
+  17908:         array2[0] = text4;
+  17909:         string[] array3 = string_88.Split(array2, StringSplitOptions.None);
+  17910:         string text5 = "";
+  17911:         double num = 0.0;
+  17912:         bool flag2 = false;
+  17913:         new List<Class27>();
+  17914:         bool flag3 = false;
+  17915:         minmPsgnInputTime2 = 36000.0;
+  17916:         minmPsgnInputTime4 = 46000.0;
+  17917:         minmPsgnInputTime6 = 30000.0;
+  17918:         minmPaymentTime = 10000.0;
+  17919:         bool flag4 = false;
+  17920:         bool flag5 = false;
+  17921:         string empty = string.Empty;
+  17922:         bool flag6 = false;
+  17923:         string string_92 = "";
+  17924:         object obj = object_4;
+  17925:         int num2 = 0;
+  17926:         string text6 = string_90;
+  17927:         string[] array4 = new string[1];
+  17928:         string text7 = "-.-";
+  17929:         array4[0] = text7;
+  17930:         string[] array5 = text6.Split(array4, StringSplitOptions.RemoveEmptyEntries);
+  17931:         string_90 = "";
+  17932:         string text8 = array5[1];
+  17933:         string[] array6 = new string[1];
+  17934:         string text9 = "-+-";
+  17935:         array6[0] = text9;
+  17936:         string[] array7 = text8.Split(array6, StringSplitOptions.RemoveEmptyEntries);
+  17937:         if (!string.IsNullOrEmpty(string_87))
+  17938:         {
+  17939:             string[] array8 = new string[1];
+  17940:             string text10 = "||";
+  17941:             array8[0] = text10;
+  17942:             array = string_87.Split(array8, StringSplitOptions.None);
+  17943:             if (array.Length > 2)
+  17944:             {
+  17945:                 if (string_56.Length < 1)
+  17946:                 {
+  17947:                     string_56 = array[2];
+  17948:                 }
+  17949:                 int.TryParse(array[3], out int_3);
+  17950:                 if (int_3 < 2)
+  17951:                 {
+  17952:                     int_3 = 2;
+  17953:                 }
+  17954:                 int_3 *= 2;
+  17955:                 NetworkInterface_(array[4]);
+  17956:             }
+  17957:         }
+  17958:         class3_0 = new clsPostData();
+  17959:         clsPostData clsPostData2 = class3_0;
+  17960:         string text12;
+  17961:         if (!isAPP)
+  17962:         {
+  17963:             string text11 = "WEB";
+  17964:             text12 = text11;
+  17965:         }
+  17966:         else
+  17967:         {
+  17968:             string text13 = "APP";
+  17969:             text12 = text13;
+  17970:         }
+  17971:         clsPostData2.LoginType = text12;
+  17972:         LoginType = class3_0.LoginType;
+  17973:         if (!class3_0.ReadDataFromDB(TktName))
+  17974:         {
+  17975:             if (updTStatus != null)
+  17976:             {
+  17977:                 string status = "Error Occured while Reading Saved Ticket! ";
+  17978:                 updTStatus.BeginInvoke(53, status, tCntrlName, null, null);
+  17979:             }
+  17980:             return result;
+  17981:         }
+  17982:         method_CheckForAdvance();
+  17983:         if (class3_0.dateTime_1 < new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day))
+  17984:         {
+  17985:             if (updTStatus != null)
+  17986:             {
+  17987:                 string status2 = "Date of Journey cannot less than Today!";
+  17988:                 updTStatus.BeginInvoke(53, status2, tCntrlName, null, null);
+  17989:             }
+  17990:             return result;
+  17991:         }
+  17992:         smethod_10(class3_0.BANKSAVEAS);
+  17993:         class3_0.IRCTC_ID = array3[0];
+  17994:         class3_0.IRCTC_PWD = array3[1];
+  17995:         if (array3.Length >= 3 && array3[2] != null)
+  17996:         {
+  17997:             if (array3[2] != class3_0.TKT_QUOTA)
+  17998:             {
+  17999:                 class3_0.TKT_QUOTA = array3[2];
+  18000:             }
+  18001:             if (array3[3] != class3_0.TKT_CLASS)
+  18002:             {
+  18003:                 class3_0.TKT_CLASS = array3[3];
+  18004:             }
+  18005:             if (array3.Length > 4 && array3[4] != null && !string.IsNullOrEmpty(array3[4]))
+  18006:             {
+  18007:                 class3_0.SRC_STN = array3[4];
+  18008:                 class3_0.DEST_STN = array3[5];
+  18009:                 class3_0.TRAIN_NO = array3[6];
+  18010:             }
+  18011:         }
+  18012:         class3_0.string_3 = class3_0.method_2(class3_0.IRCTC_ID);
+  18013:         clsPostData clsPostData3 = class3_0;
+  18014:         Control.ControlCollection controls2 = control.Controls;
+  18015:         string key3 = "cboGateway";
+  18016:         clsPostData3.BANKSAVEAS = ((ComboBox)controls2[key3]).SelectedItem.ToString();
+  18017:         clsPostData3.BANKDETAILS = clsPostData3.dictionary_BnkData[clsPostData3.BANKSAVEAS];
+  18018:         try
+  18019:         {
+  18020:             string bANKSAVEAS = class3_0.BANKSAVEAS;
+  18021:             string[] array9 = new string[1];
+  18022:             string text14 = "_";
+  18023:             array9[0] = text14;
+  18024:             string[] array10 = bANKSAVEAS.Split(array9, StringSplitOptions.None);
+  18025:             string text15 = array10[0];
+  18026:             string text16 = "AIRTELMONEY";
+  18027:             bool flag7 = text15 == text16;
+  18028:             string text17 = array10[0];
+  18029:             string text18 = "iMudra";
+  18030:             if (flag7 | (text17 == text18))
+  18031:             {
+  18032:                 string bANKDETAILS = class3_0.BANKDETAILS;
+  18033:                 string[] array11 = new string[1];
+  18034:                 string text19 = "||";
+  18035:                 array11[0] = text19;
+  18036:                 bANKDETAILS.Split(array11, StringSplitOptions.None);
+  18037:                 string text20 = array10[0];
+  18038:                 string text21 = "iMudra";
+  18039:                 if (text20 == text21)
+  18040:                 {
+  18041:                     string text22 = "0";
+  18042:                     string value = text22;
+  18043:                     if (!dictionary_8.ContainsKey(class3_0.BANKSAVEAS))
+  18044:                     {
+  18045:                         dictionary_8.Add(class3_0.BANKSAVEAS, value);
+  18046:                         frmOTP frmOTP2 = new frmOTP();
+  18047:                         Control control2 = control_0;
+  18048:                         Rectangle rectangle = rectangle_0;
+  18049:                         string string_93 = "iMudra";
+  18050:                         frmOTP2.method_1(control2, rectangle, bool_2: false, string_93, class3_0.BANKSAVEAS);
+  18051:                         if (frmOTP2.DialogResult != DialogResult.OK)
+  18052:                         {
+  18053:                             string status3 = "iMudra OTP Not Found";
+  18054:                             updTStatus.BeginInvoke(2, status3, tCntrlName, null, null);
+  18055:                             return false;
+  18056:                         }
+  18057:                         value = frmOTP2.string_0;
+  18058:                         dictionary_8.Remove(class3_0.BANKSAVEAS);
+  18059:                         dictionary_8.Add(class3_0.BANKSAVEAS, value);
+  18060:                         frmOTP2.Dispose();
+  18061:                     }
+  18062:                 }
+  18063:                 _ = DateTime.Now.Hour;
+  18064:                 _ = DateTime.Now.Minute;
+  18065:                 _ = DateTime.Now.Second;
+  18066:             }
+  18067:             if (array5.Length > 5)
+  18068:             {
+  18069:                 num = Conversion.Val(array5[5].Trim());
+  18070:                 if (num <= 0.0)
+  18071:                 {
+  18072:                     num = 0.0;
+  18073:                 }
+  18074:             }
+  18075:             if (num <= 0.0 && dictionary_4.ContainsKey(TktName))
+  18076:             {
+  18077:                 num = dictionary_4[TktName];
+  18078:             }
+  18079:         }
+  18080:         catch
+  18081:         {
+  18082:         }
+  18083:         string[] array12 = new string[10];
+  18084:         string text23 = "\r\n\r\nTrainNo: ";
+  18085:         array12[0] = text23;
+  18086:         array12[1] = class3_0.TRAIN_NO;
+  18087:         string text24 = " Form: ";
+  18088:         array12[2] = text24;
+  18089:         array12[3] = class3_0.SRC_STN;
+  18090:         string text25 = " To: ";
+  18091:         array12[4] = text25;
+  18092:         array12[5] = class3_0.DEST_STN;
+  18093:         string text26 = "\r\n\r\nNo. of Passengers: ";
+  18094:         array12[6] = text26;
+  18095:         array12[7] = class3_0.list_0.Count.ToString();
+  18096:         string text27 = " Name of First Pax: ";
+  18097:         array12[8] = text27;
+  18098:         array12[9] = class3_0.list_0[0].string_0;
+  18099:         string text28 = string.Concat(array12);
+  18100:         string variable = "clientID";
+  18101:         Environment.GetEnvironmentVariable(variable, EnvironmentVariableTarget.Process);
+  18102:         string text29 = "Pax: ";
+  18103:         string string_94 = class3_0.list_0[0].string_0;
+  18104:         object obj3;
+  18105:         if (class3_0.list_0.Count <= 1)
+  18106:         {
+  18107:             obj3 = "";
+  18108:         }
+  18109:         else
+  18110:         {
+  18111:             string text30 = " and (";
+  18112:             string text31 = (class3_0.list_0.Count - 1).ToString();
+  18113:             string text32 = ") Others";
+  18114:             obj3 = text30 + text31 + text32;
+  18115:         }
+  18116:         text5 = text29 + string_94 + (string)obj3;
+  18117:         updateTStatus_1 = updTStatus;
+  18118:         tCntrlName_ = tCntrlName;
+  18119:         if (class3_0.method_0())
+  18120:         {
+  18121:             bool_ptSL = true;
+  18122:         }
+  18123:         Method_GetBookingHRS();
+  18124:         if (!class3_0.TKT_ISADV & !class3_0.bool_1)
+  18125:         {
+  18126:             int_AvlHRS = 4;
+  18127:             int_BookHRS = 5;
+  18128:         }
+  18129:         if (!(class3_0.BRD_STN.ToUpper() == class3_0.DEST_STN.ToUpper()))
+  18130:         {
+  18131:             lock (obj)
+  18132:             {
+  18133:                 if (list_IrctcID.Contains(class3_0.IRCTC_ID))
+  18134:                 {
+  18135:                     if (updTStatus != null)
+  18136:                     {
+  18137:                         string status4 = "Current IRCTC-ID Already Used, Change It.";
+  18138:                         updTStatus.BeginInvoke(2, status4, tCntrlName, null, null);
+  18139:                     }
+  18140:                     return result;
+  18141:                 }
+  18142:                 list_IrctcID.Add(class3_0.IRCTC_ID);
+  18143:             }
+  18144:             bool flag8 = false;
+  18145:             obj = object_6;
+  18146:             lock (obj)
+  18147:             {
+  18148:                 if (!dictionary_2.ContainsKey(TktName))
+  18149:                 {
+  18150:                     dictionary_2.Add(TktName, 1);
+  18151:                     Interlocked.Increment(ref int_4);
+  18152:                     int_Pair = dictionary_2[TktName];
+  18153:                 }
+  18154:                 else
+  18155:                 {
+  18156:                     dictionary_2[TktName]++;
+  18157:                     int_Pair = dictionary_2[TktName];
+  18158:                 }
+  18159:             }
+  18160:             dictionary_TimeP = new Dictionary<string, string>();
+  18161:             string text33 = class3_0.TKT_QUOTA.ToUpper();
+  18162:             string text34 = "CK";

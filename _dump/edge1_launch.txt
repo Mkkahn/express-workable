@@ -1,0 +1,400 @@
+19100:                     chrome = new WebDriverNew(this, class3_0);
+19101:                     lock (object_Login)
+19102:                     {
+19103:                         while (true)
+19104:                         {
+19105:                             try
+19106:                             {
+19107:                                 if (!string.IsNullOrEmpty(userDataDir00))
+19108:                                 {
+19109:                                     try
+19110:                                     {
+19111:                                         WindowSlots.Remove(num2);
+19112:                                     }
+19113:                                     catch
+19114:                                     {
+19115:                                     }
+19116:                                 }
+19117:                                 logedirctcid = class3_0.IRCTC_ID;
+19118:                                 response = "";
+19119:                                 Exception_ = new WebException();
+19120:                                 num2 = GetAvailableSlot();
+19121:                                 rect = GetSlotRectangle(num2);
+19122:                                 string status14 = "Checking System Files...";
+19123:                                 updTStatus.BeginInvoke(1, status14, tCntrlName, null, null);
+19124:                                 this.page = playwright_Automation.StartEdgeAndConnect_new_1(ref userDataDir00, directlogin, rect, ref this.page);
+19125: 
+19126:                                 if (!playwright_Automation.BrowserLoded)
+19127:                                 {
+19128:                                     updTStatus.BeginInvoke(1, "Edge ready nahi hua, dobara try...", tCntrlName, null, null);
+19129:                                     try { playwright_Automation.KillOldEdgeByProfile(userDataDir00); } catch { }
+19130:                                     Thread.Sleep(1500);
+19131:                                     this.page = playwright_Automation.StartEdgeAndConnect_new_1(ref userDataDir00, directlogin, rect, ref this.page);
+19132:                                 }
+19133: 
+19134:                                 if (!playwright_Automation.BrowserLoded)
+19135:                                 {
+19136:                                     string status15 = "Microsoft Edge Loading Failed !";
+19137:                                     updTStatus.BeginInvoke(2, status15, tCntrlName, null, null);
+19138:                                     return false;
+19139:                                 }
+19140:                                 
+19141:                                 for (int b = 0; b < 3 && string.IsNullOrEmpty(baselinePnr); b++)
+19142:                                 {
+19143:                                     try
+19144:                                     {
+19145:                                         string baseResp = "";
+19146:                                         _httpRequest("https://www.irctc.co.in/eticketing/protected/mapps1/recentTxnsDetails", null, Reffral, "Plain123Other", bool_63: false, Proxy_, ref cookie_, bool_64: true, bool_65: true, 180000, 180000, ref baseResp, ref errormsg, ref Exception_);
+19147:                                         baselinePnr = GetString(baseResp, "pnrNumber");
+19148:                                     }
+19149:                                     catch { }
+19150:                                     if (string.IsNullOrEmpty(baselinePnr)) Thread.Sleep(1500);
+19151:                                 }
+19152:                                 
+19153:                                 Thread.Sleep(500);
+19154:                                 Point point = new Point(0, 0);
+19155:                                 try
+19156:                                 {
+19157:                                     ICDPSession result2 = this.page.Context.NewCDPSessionAsync(this.page).GetAwaiter().GetResult();
+19158:                                     string method = "Browser.getWindowForTarget";
+19159:                                     JsonElement? result3 = result2.SendAsync(method).GetAwaiter().GetResult();
+19160:                                     if (result3.HasValue)
+19161:                                     {
+19162:                                         JsonElement value12 = result3.Value;
+19163:                                         string propertyName = "windowId";
+19164:                                         int @int = value12.GetProperty(propertyName).GetInt32();
+19165:                                         Dictionary<string, object> dictionary2 = new Dictionary<string, object>();
+19166:                                         string key5 = "windowId";
+19167:                                         dictionary2.Add(key5, @int);
+19168:                                         Dictionary<string, object> args = dictionary2;
+19169:                                         string method2 = "Browser.getWindowBounds";
+19170:                                         JsonElement? result4 = result2.SendAsync(method2, args).GetAwaiter().GetResult();
+19171:                                         if (result4.HasValue)
+19172:                                         {
+19173:                                             value12 = result4.Value;
+19174:                                             string propertyName2 = "bounds";
+19175:                                             JsonElement property = value12.GetProperty(propertyName2);
+19176:                                             string propertyName3 = "left";
+19177:                                             int int2 = property.GetProperty(propertyName3).GetInt32();
+19178:                                             string propertyName4 = "top";
+19179:                                             int int3 = property.GetProperty(propertyName4).GetInt32();
+19180:                                             point = new Point(int2, int3);
+19181:                                         }
+19182:                                     }
+19183:                                 }
+19184:                                 catch (Exception ex2)
+19185:                                 {
+19186:                                     string text75 = "[CDP GetPosition Error]: ";
+19187:                                     Console.WriteLine(text75 + ex2.ToString());
+19188:                                 }
+19189:                                 WindowSlots[num2] = point.ToString();
+19190:                             }
+19191:                             catch (Exception ex3)
+19192:                             {
+19193:                                 try
+19194:                                 {
+19195:                                     if (this.page != null)
+19196:                                     {
+19197:                                         Task.Run(async delegate
+19198:                                         {
+19199:                                             await this.page.Context.Browser.CloseAsync();
+19200:                                         }).GetAwaiter().GetResult();
+19201:                                     }
+19202:                                     if (driver != null)
+19203:                                     {
+19204:                                         driver.Close();
+19205:                                     }
+19206:                                 }
+19207:                                 catch
+19208:                                 {
+19209:                                 }
+19210:                                 updTStatus.BeginInvoke(2, ex3.Message, tCntrlName, null, null);
+19211:                                 return false;
+19212:                             }
+19213:                             try
+19214:                             {
+19215:                                 string text76 = "webbm";
+19216:                                 bmirak = text76;
+19217:                                 try
+19218:                                 {
+19219:                                     chrome.capture_sensor = true;
+19220:                                     if (!flag14)
+19221:                                     {
+19222:                                         Task.Delay(random2.Next(300, 600)).Wait();
+19223:                                         while (true)
+19224:                                         {
+19225:                                             lock (object_Click)
+19226:                                             {
+19227:                                                 Task.Delay(_vcRnd.Next(800, 1600)).Wait();
+19228:                                                 CursorShowAsync(page);
+19229: 
+19230:                                                 // welcome popup wait + English human click (cursor visible)
+19231:                                                 bool popupAaya = false;
+19232:                                                 for (int w = 0; w < 30; w++)
+19233:                                                 {
+19234:                                                     string bodyNow = "";
+19235:                                                     try { bodyNow = page.ContentAsync().GetAwaiter().GetResult() ?? ""; } catch { }
+19236:                                                     if (bodyNow.Contains("Welcome to IRCTC") || bodyNow.Contains("Please select your preferred language"))
+19237:                                                     { popupAaya = true; break; }
+19238:                                                     Thread.Sleep(500);
+19239:                                                 }
+19240:                                                 if (popupAaya)
+19241:                                                 {
+19242:                                                     try
+19243:                                                     {
+19244:                                                         ILocator engBtns = page.Locator("button.btn.btn-primary", (PageLocatorOptions)null);
+19245:                                                         int engCount = engBtns.CountAsync().GetAwaiter().GetResult();
+19246:                                                         for (int i = 0; i < engCount; i++)
+19247:                                                         {
+19248:                                                             string et = engBtns.Nth(i).InnerTextAsync((LocatorInnerTextOptions)null).GetAwaiter().GetResult().Trim();
+19249:                                                             if (et.Equals("English", StringComparison.OrdinalIgnoreCase))
+19250:                                                             {
+19251:                                                                 LocatorBoundingBoxResult eb = engBtns.Nth(i).BoundingBoxAsync((LocatorBoundingBoxOptions)null).GetAwaiter().GetResult();
+19252:                                                                 if (eb != null) HumanClickPointAsync(page, eb.X + eb.Width / 2.0, eb.Y + eb.Height / 2.0);
+19253:                                                                 else engBtns.Nth(i).ClickAsync((LocatorClickOptions)null).GetAwaiter().GetResult();
+19254:                                                                 break;
+19255:                                                             }
+19256:                                                         }
+19257:                                                     }
+19258:                                                     catch { }
+19259: 
+19260:                                                     for (int w = 0; w < 12; w++)
+19261:                                                     {
+19262:                                                         bool still = false;
+19263:                                                         try
+19264:                                                         {
+19265:                                                             ILocator chk = page.Locator("button.btn.btn-primary", (PageLocatorOptions)null).Filter(new LocatorFilterOptions { HasTextString = "English" });
+19266:                                                             still = chk.CountAsync().GetAwaiter().GetResult() > 0 && chk.First.IsVisibleAsync((LocatorIsVisibleOptions)null).GetAwaiter().GetResult();
+19267:                                                         }
+19268:                                                         catch { }
+19269:                                                         if (!still) break;
+19270:                                                         Thread.Sleep(500);
+19271:                                                     }
+19272: 
+19273:                                                     try
+19274:                                                     {
+19275:                                                         ILocator ok = page.Locator("button:has-text('OK'), button:has-text('Continue'), button.close-btn", (PageLocatorOptions)null);
+19276:                                                         if (ok.CountAsync().GetAwaiter().GetResult() > 0 && ok.First.IsVisibleAsync((LocatorIsVisibleOptions)null).GetAwaiter().GetResult())
+19277:                                                         {
+19278:                                                             LocatorBoundingBoxResult ob = ok.First.BoundingBoxAsync((LocatorBoundingBoxOptions)null).GetAwaiter().GetResult();
+19279:                                                             if (ob != null) HumanClickPointAsync(page, ob.X + ob.Width / 2.0, ob.Y + ob.Height / 2.0);
+19280:                                                             Thread.Sleep(500);
+19281:                                                         }
+19282:                                                     }
+19283:                                                     catch { }
+19284:                                                 }
+19285: 
+19286:                                                 Thread.Sleep(_vcRnd.Next(500, 900));
+19287: 
+19288:                                                 // login icon — cursor ke saath, warna purana JS fallback
+19289:                                                 ILocator loginIcon = null;
+19290:                                                 foreach (string cand in new string[] { "#loginStart", "a.loginText", "a[href*='login']", "//header//a[.//img]", "//nav//a[.//img]" })
+19291:                                                 {
+19292:                                                     try
+19293:                                                     {
+19294:                                                         ILocator cl = page.Locator(cand, (PageLocatorOptions)null).First;
+19295:                                                         if (cl.CountAsync().GetAwaiter().GetResult() > 0 && cl.IsVisibleAsync((LocatorIsVisibleOptions)null).GetAwaiter().GetResult())
+19296:                                                         { loginIcon = cl; break; }
+19297:                                                     }
+19298:                                                     catch { }
+19299:                                                 }
+19300:                                                 if (loginIcon != null)
+19301:                                                 {
+19302:                                                     LocatorBoundingBoxResult ib = loginIcon.BoundingBoxAsync((LocatorBoundingBoxOptions)null).GetAwaiter().GetResult();
+19303:                                                     if (ib != null) HumanClickPointAsync(page, ib.X + ib.Width / 2.0, ib.Y + ib.Height / 2.0);
+19304:                                                     else loginIcon.ClickAsync((LocatorClickOptions)null).GetAwaiter().GetResult();
+19305:                                                 }
+19306:                                                 else
+19307:                                                 {
+19308:                                                     try { page.EvaluateAsync("() => { let a = document.querySelector('a.ng-star-inserted'); if (a) a.click(); }", (object)null).GetAwaiter().GetResult(); } catch { }
+19309:                                                 }
+19310:                                             }
+19311:                                             try
+19312:                                             {
+19313:                                                 Task.Delay(random2.Next(500, 900)).Wait();
+19314:                                                 IPage page2 = this.page;
+19315:                                                 string selector = "input[formcontrolname='userid']";
+19316:                                                 page2.WaitForSelectorAsync(selector, new PageWaitForSelectorOptions
+19317:                                                 {
+19318:                                                     Timeout = 5000f
+19319:                                                 }).GetAwaiter().GetResult();
+19320:                                             }
+19321:                                             catch (ThreadAbortException)
+19322:                                             {
+19323:                                                 return false;
+19324:                                             }
+19325:                                             catch (Exception)
+19326:                                             {
+19327:                                                 continue;
+19328:                                             }
+19329:                                             break;
+19330:                                         }
+19331:                                     }
+19332:                                     else
+19333:                                     {
+19334:                                         string status16 = "Open Login window on Chrome";
+19335:                                         updTStatus.BeginInvoke(1, status16, tCntrlName, null, null);
+19336:                                         Form form = new Form();
+19337:                                         form.TopMost = true;
+19338:                                         Form owner = form;
+19339:                                         string text77 = "Chrome pe Login Window ko Open Karen,\nUske Baad is Massage OK karen";
+19340:                                         string caption3 = "OK";
+19341:                                         MessageBox.Show(owner, text77, caption3, MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+19342:                                         WebDriverNew webDriverNew;
+19343:                                         UndetectedChromeDriver undetectedChromeDriver;
+19344:                                         string cssSelectorToFind2;
+19345:                                         do
+19346:                                         {
+19347:                                             Task.Delay(random2.Next(500, 900)).Wait();
+19348:                                             webDriverNew = chrome;
+19349:                                             undetectedChromeDriver = driver;
+19350:                                             cssSelectorToFind2 = "input[formcontrolname='userid']";
+19351:                                         }
+19352:                                         while (!webDriverNew.ExistsWithWait(undetectedChromeDriver, By.CssSelector(cssSelectorToFind2)));
+19353:                                     }
+19354:                                 }
+19355:                                 catch (Exception)
+19356:                                 {
+19357:                                 }
+19358: //                                try
+19359: //                                {
+19360: //                                    int num13 = 5;
+19361: //                                    string text88 = "input[formcontrolname='userid']";
+19362: //                                    string text89 = text88;
+19363: //                                    string iRCTC_ID = GenerateRandomCode(8);
+19364: //                                    for (int j = 0; j < num13; j++)
+19365: //                                    {
+19366: //                                        IPage val6 = page;
+19367: //                                        string text90 = "input[formcontrolname='userid']";
+19368: //                                        humanMouseClicker.HumanLikeClickAndType_Play_Direct(val6, By.CssSelector(text90), iRCTC_ID);
+19369: //                                        Thread.Sleep(300);
+19370: //                                        if (!(page.Locator(text89, (PageLocatorOptions)null).InputValueAsync((LocatorInputValueOptions)null).GetAwaiter()
+19371: //                                            .GetResult() == iRCTC_ID))
+19372: //                                        {
+19373: //                                            Task.Delay(random2.Next(100, 500)).Wait();
+19374: //                                            continue;
+19375: //                                        }
+19376: //                                        break;
+19377: //                                    }
+19378: //                                }
+19379: //                                catch
+19380: //                                {
+19381: //                                }
+19382: //                                Task.Delay(random2.Next(100, 500)).Wait();
+19383: //                                try
+19384: //                                {
+19385: //                                    int num14 = 5;
+19386: //                                    string text91 = "input[formcontrolname='password']";
+19387: //                                    string text92 = text91;
+19388: //                                    string iRCTC_PWD = GenerateRandomCode(8);
+19389: //                                    for (int k = 0; k < num14; k++)
+19390: //                                    {
+19391: //                                        IPage val7 = page;
+19392: //                                        string text93 = "input[formcontrolname='password']";
+19393: //                                        humanMouseClicker.HumanLikeClickAndType_Play_Direct(val7, By.CssSelector(text93), iRCTC_PWD);
+19394: //                                        Thread.Sleep(300);
+19395: //                                        if (!(page.Locator(text92, (PageLocatorOptions)null).InputValueAsync((LocatorInputValueOptions)null).GetAwaiter().GetResult() == iRCTC_PWD))
+19396: //                                        {
+19397: //                                            Task.Delay(random2.Next(100, 500)).Wait();
+19398: //                                            continue;
+19399: //                                        }
+19400: //                                        break;
+19401: //                                    }
+19402: //                                }
+19403: //                                catch
+19404: //                                {
+19405: //                                }
+19406:                                 try
+19407:                                 {
+19408:                                     IPage val12 = page;
+19409:                                     string text100 = "button.search_btn.train_Search.train_Search_custom_hover";
+19410:                                     ClickSignInHuman(val12, text100);
+19411:                                     humanMouseClicker.HumanLikeClickWithRandomApproach_Play(val12, By.CssSelector(text100));
+19412:                                 }
+19413:                                 catch
+19414:                                 {
+19415:                                 }
+19416:                                 try { page.Dialog += async (_, d) => { try { await d.AcceptAsync(); } catch { } }; } catch { }
+19417:                                 response = "";
+19418:                                 try
+19419:                                 {
+19420:                                     int num13 = 5;
+19421:                                         Task.Delay(_vcRnd.Next(250, 500)).Wait();
+19422:                                         updTStatus.BeginInvoke(1, "Typing irctc id......", tCntrlName, null, null);
+19423:                                     string text78 = "input[formcontrolname='userid']";
+19424:                                     string selector2 = text78;
+19425:                                     string iRCTC_ID = class3_0.IRCTC_ID;
+19426:                                     for (int i = 0; i < num13; i++)
+19427:                                     {
+19428:                                         IPage page3 = this.page;
+19429:                                         string cssSelectorToFind3 = "input[formcontrolname='userid']";
+19430:                                         HumanTypeAsync(page3, cssSelectorToFind3, class3_0.IRCTC_ID);
+19431: 
+19432:                                         Thread.Sleep(300);
+19433:                                         if (!(this.page.Locator(selector2).InputValueAsync().GetAwaiter()
+19434:                                         .GetResult() == iRCTC_ID))
+19435:                                         {
+19436:                                             Task.Delay(random2.Next(100, 500)).Wait();
+19437:                                             continue;
+19438:                                         }
+19439:                                         break;
+19440:                                     }
+19441:                                 }
+19442:                                 catch
+19443:                                 {
+19444:                                 }
+19445:                                     try { page.EvaluateAsync("() => { document.querySelectorAll('span,div,p,label,small').forEach(el => { if (!el.children.length && el.textContent && el.textContent.trim().toLowerCase().startsWith('please enter valid user id')) el.style.visibility = 'hidden'; }); }").GetAwaiter().GetResult(); } catch { }
+19446:                                 Task.Delay(random2.Next(100, 500)).Wait();
+19447:                                 string status19 = "Typing irctc password...";
+19448:                                 updTStatus.BeginInvoke(1, status19, tCntrlName, null, null);
+19449:                                 try
+19450:                                 {
+19451:                                     int num14 = 5;
+19452:                                     string text79 = "input[formcontrolname='password']";
+19453:                                     string selector3 = text79;
+19454:                                     string iRCTC_PWD = class3_0.IRCTC_PWD;
+19455:                                     for (int j = 0; j < num14; j++)
+19456:                                     {
+19457:                                         IPage page5 = this.page;
+19458:                                         string cssSelectorToFind5 = "input[formcontrolname='password']";
+19459:                                         HumanTypeAsync(page5, cssSelectorToFind5, class3_0.IRCTC_PWD);
+19460:                                         ShowPasswordEye(page5);
+19461: 
+19462:                                         Thread.Sleep(300);
+19463:                                         if (!(this.page.Locator(selector3).InputValueAsync().GetAwaiter()
+19464:                                         .GetResult() == iRCTC_PWD))
+19465:                                         {
+19466:                                             Task.Delay(random2.Next(100, 500)).Wait();
+19467:                                             continue;
+19468:                                         }
+19469:                                         break;
+19470:                                     }
+19471:                                 }
+19472:                                 catch
+19473:                                 {
+19474:                                 }
+19475:                                 Task.Delay(random2.Next(100, 1300)).Wait();
+19476:                                 int r = 0;
+19477:                                 response = "";
+19478:                                 while (true)
+19479:                                 {
+19480:                                     if (!flag14)
+19481:                                     {
+19482:                                         lock (object_Click)
+19483:                                         {
+19484:                                             r++;
+19485:                                             try
+19486:                                             {
+19487:                                                 IPage page7 = this.page;
+19488:                                                 string cssSelectorToFind11 = "button.search_btn.train_Search.train_Search_custom_hover";
+19489:                                                 ClickSignInHuman(page7, cssSelectorToFind11);
+19490:                                                 humanMouseClicker.HumanLikeClickWithRandomApproach_Play(page7, By.CssSelector(cssSelectorToFind11));
+19491:                                             }
+19492:                                             catch
+19493:                                             {
+19494:                                             }
+19495:                                         }
+19496:                                         Task.Delay(random2.Next(500, 800)).Wait();
+19497:                                         string status21 = "Synchronising Login Response...";
+19498:                                         updTStatus.BeginInvoke(1, status21, tCntrlName, null, null);
+19499:                                         flag14 = WaitForResponselogin();

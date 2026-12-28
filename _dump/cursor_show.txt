@@ -1,0 +1,76 @@
+   6034:         Thread.Sleep(800);
+   6035:         humanMouse.ClickElementHuman(driver, profileKeyword, By.CssSelector(cssSelector));
+   6036:     }
+   6037:     private static readonly Random _vcRnd = new Random();
+   6038: 
+   6039:     private void CursorShowAsync(IPage page)
+   6040:     {
+   6041:         try
+   6042:         {
+   6043:             page.EvaluateAsync(@"
+   6044:             () => {
+   6045:                 if (document.getElementById('__vcursor')) return;
+   6046:                 var d = document.createElement('div');
+   6047:                 d.id = '__vcursor';
+   6048:                 d.style.cssText = 'position:fixed;left:80px;top:80px;width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,0.92);border:2px solid #111;box-shadow:0 0 0 3px rgba(0,0,0,0.22),0 2px 8px rgba(0,0,0,0.45);z-index:2147483647;pointer-events:none;transform:translate(-50%,-50%);';
+   6049:                 document.documentElement.appendChild(d);
+   6050:             }").GetAwaiter().GetResult();
+   6051:         }
+   6052:         catch { }
+   6053:     }
+   6054: 
+   6055:     private void CursorMoveAsync(IPage page, double x, double y)
+   6056:     {
+   6057:         try
+   6058:         {
+   6059:             page.EvaluateAsync(@"
+   6060:             (p) => new Promise(res => {
+   6061:                 var d = document.getElementById('__vcursor');
+   6062:                 if (!d) { res(); return; }
+   6063:                 var sx = parseFloat(d.style.left) || p.x;
+   6064:                 var sy = parseFloat(d.style.top) || p.y;
+   6065:                 var steps = 16, i = 0;
+   6066:                 function tick() {
+   6067:                     i++;
+   6068:                     var t = i / steps;
+   6069:                     var e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+   6070:                     d.style.left = (sx + (p.x - sx) * e) + 'px';
+   6071:                     d.style.top  = (sy + (p.y - sy) * e) + 'px';
+   6072:                     if (i < steps) requestAnimationFrame(tick); else res();
+   6073:                 }
+   6074:                 requestAnimationFrame(tick);
+   6075:             })", new { x, y }).GetAwaiter().GetResult();
+   6076:         }
+   6077:         catch { }
+   6078:     }
+   6079: 
+   6080:     private void HumanClickPointAsync(IPage page, double x, double y)
+   6081:     {
+   6082:         CursorShowAsync(page);
+   6083:         RealMouse.MoveToAsync(page, x + _vcRnd.Next(-25, 26), y + _vcRnd.Next(-18, 19)).GetAwaiter().GetResult();
+   6084:         Thread.Sleep(_vcRnd.Next(60, 130));
+   6085:         RealMouse.MoveToAsync(page, x, y).GetAwaiter().GetResult();
+   6086:         page.Mouse.MoveAsync((float)x, (float)y, new MouseMoveOptions { Steps = _vcRnd.Next(8, 16) }).GetAwaiter().GetResult();
+   6087:         Thread.Sleep(_vcRnd.Next(90, 210));
+   6088:         page.Mouse.DownAsync((MouseDownOptions)null).GetAwaiter().GetResult();
+   6089:         Thread.Sleep(_vcRnd.Next(45, 110));
+   6090:         page.Mouse.UpAsync((MouseUpOptions)null).GetAwaiter().GetResult();
+   6091:         Thread.Sleep(_vcRnd.Next(20, 60));
+   6092:     }
+   6093: 
+   6094:     private void HumanTypeAsync(IPage page, string cssSelector, string text)
+   6095:     {
+   6096:         try
+   6097:         {
+   6098:             ILocator f = page.Locator(cssSelector, (PageLocatorOptions)null).First;
+   6099:             f.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Visible, Timeout = 12000f }).GetAwaiter().GetResult();
+   6100:             LocatorBoundingBoxResult b = f.BoundingBoxAsync((LocatorBoundingBoxOptions)null).GetAwaiter().GetResult();
+   6101:             if (b != null) HumanClickPointAsync(page, b.X + b.Width / 2.0, b.Y + b.Height / 2.0);
+   6102:             else f.ClickAsync((LocatorClickOptions)null).GetAwaiter().GetResult();
+   6103:             Thread.Sleep(_vcRnd.Next(180, 380));
+   6104: 
+   6105:             page.Keyboard.PressAsync("Control+A").GetAwaiter().GetResult();
+   6106:             page.Keyboard.PressAsync("Backspace").GetAwaiter().GetResult();
+   6107:             Thread.Sleep(_vcRnd.Next(90, 180));
+   6108: 
+   6109:             foreach (char ch in text)

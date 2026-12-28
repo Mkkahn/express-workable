@@ -1,0 +1,145 @@
+6284:     private void CursorShowAsync(IPage page)
+6285:     {
+6286:         if (!CursorVisual) return;
+6287:         try
+6288:         {
+6289:             page.EvaluateAsync(@"
+6290:             () => {
+6291:                 if (document.getElementById('__vcursor')) return;
+6292:                 var d = document.createElement('div');
+6293:                 d.id = '__vcursor';
+6294:                 d.style.cssText = 'position:fixed;left:80px;top:80px;width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,0.92);border:2px solid #111;box-shadow:0 0 0 3px rgba(0,0,0,0.22),0 2px 8px rgba(0,0,0,0.45);z-index:2147483647;pointer-events:none;transform:translate(-50%,-50%);';
+6295:                 document.documentElement.appendChild(d);
+6296:             }").GetAwaiter().GetResult();
+6297:         }
+6298:         catch { }
+6299:     }
+6300: 
+6301:     private void CursorMoveAsync(IPage page, double x, double y)
+6302:     {
+6303:         try
+6304:         {
+6305:             page.EvaluateAsync(@"
+6306:             (p) => new Promise(res => {
+6307:                 var d = document.getElementById('__vcursor');
+6308:                 if (!d) { res(); return; }
+6309:                 var sx = parseFloat(d.style.left) || p.x;
+6310:                 var sy = parseFloat(d.style.top) || p.y;
+6311:                 var steps = 16, i = 0;
+6312:                 function tick() {
+6313:                     i++;
+6314:                     var t = i / steps;
+6315:                     var e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+6316:                     d.style.left = (sx + (p.x - sx) * e) + 'px';
+6317:                     d.style.top  = (sy + (p.y - sy) * e) + 'px';
+6318:                     if (i < steps) requestAnimationFrame(tick); else res();
+6319:                 }
+6320:                 requestAnimationFrame(tick);
+6321:             })", new { x, y }).GetAwaiter().GetResult();
+6322:         }
+6323:         catch { }
+6324:     }
+6325: 
+6326:     private void HumanClickPointAsync(IPage page, double x, double y)
+6327:     {
+6328:         try
+6329:         {
+6330:             FlowLog("CLICK", "x=" + x.ToString("F0") + " y=" + y.ToString("F0"));
+6331: 
+6332:             bool braveMoved = false;
+6333:             if (loginType == 4)
+6334:             {
+6335:                 // ---- Brave-only: real window se origin, self-calibrated scale ----
+6336:                 braveMoved = BraveCursorMoveTo(page, x + _vcRnd.Next(-25, 26), y + _vcRnd.Next(-18, 19));
+6337:                 if (braveMoved)
+6338:                 {
+6339:                     Thread.Sleep(_vcRnd.Next(60, 130));
+6340:                     BraveCursorMoveTo(page, x, y);
+6341:                 }
+6342:             }
+6343: 
+6344:             if (!braveMoved)
+6345:             {
+6346:                 RealMouse.MoveToAsync(page, x + _vcRnd.Next(-25, 26), y + _vcRnd.Next(-18, 19)).GetAwaiter().GetResult();
+6347:                 Thread.Sleep(_vcRnd.Next(60, 130));
+6348:                 RealMouse.MoveToAsync(page, x, y).GetAwaiter().GetResult();
+6349:             }
+6350: 
+6351:             page.Mouse.MoveAsync((float)x, (float)y, new MouseMoveOptions { Steps = _vcRnd.Next(8, 16) }).GetAwaiter().GetResult();
+6352:             Thread.Sleep(_vcRnd.Next(90, 210));
+6353:             page.Mouse.DownAsync((MouseDownOptions)null).GetAwaiter().GetResult();
+6354:             Thread.Sleep(_vcRnd.Next(45, 110));
+6355:             page.Mouse.UpAsync((MouseUpOptions)null).GetAwaiter().GetResult();
+6356:             Thread.Sleep(_vcRnd.Next(20, 60));
+6357:         }
+6358:         catch { }
+6359:     }
+6360: 
+6361:     private static class BraveCursorWin32
+6362:     {
+6363:         [StructLayout(LayoutKind.Sequential)]
+6364:         public struct POINT
+6365:         {
+6366:             public int X;
+6367:             public int Y;
+6368:         }
+6369: 
+6370:         [StructLayout(LayoutKind.Sequential)]
+6371:         public struct RECT
+6372:         {
+6373:             public int Left;
+6374:             public int Top;
+6375:             public int Right;
+6376:             public int Bottom;
+6377:         }
+6378: 
+6379:         [DllImport("user32.dll", SetLastError = true)]
+6380:         public static extern bool GetCursorPos(out POINT p);
+6381: 
+6382:         [DllImport("user32.dll", SetLastError = true)]
+6383:         public static extern bool SetCursorPos(int x, int y);
+6384: 
+6385:         [DllImport("user32.dll")]
+6386:         public static extern bool GetClientRect(IntPtr hWnd, out RECT r);
+6387: 
+6388:         [DllImport("user32.dll")]
+6389:         public static extern bool ClientToScreen(IntPtr hWnd, ref POINT p);
+6390: 
+6391:         [DllImport("user32.dll")]
+6392:         public static extern bool IsWindowVisible(IntPtr hWnd);
+6393: 
+6394:         [DllImport("user32.dll")]
+6395:         public static extern bool IsWindow(IntPtr hWnd);
+6396: 
+6397:         [DllImport("user32.dll")]
+6398:         public static extern bool GetWindowRect(IntPtr hWnd, out RECT r);
+6399: 
+6400:         [DllImport("user32.dll")]
+6401:         public static extern uint GetDpiForWindow(IntPtr hWnd);
+6402: 
+6403:         [DllImport("user32.dll")]
+6404:         public static extern bool IsProcessDPIAware();
+6405:     }
+6406: 
+6407:     private static IntPtr _braveHwndCache = IntPtr.Zero;
+6408: 
+6409:     private IntPtr FindBraveHwnd()
+6410:     {
+6411:         try
+6412:         {
+6413:             if (_braveHwndCache != IntPtr.Zero
+6414:                 && BraveCursorWin32.IsWindow(_braveHwndCache)
+6415:                 && BraveCursorWin32.IsWindowVisible(_braveHwndCache))
+6416:             {
+6417:                 return _braveHwndCache;
+6418:             }
+6419:         }
+6420:         catch { }
+6421: 
+6422:         IntPtr best = IntPtr.Zero;
+6423:         long bestArea = 0;
+6424:         try
+6425:         {
+6426:             foreach (Process p in Process.GetProcessesByName("brave"))
+6427:             {
+6428:                 try

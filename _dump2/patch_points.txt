@@ -1,0 +1,1038 @@
+=== HELPERS 6030-6135 ===
+   6030:         HumanMouse humanMouse = new HumanMouse();
+   6031:         IWebElement element = driver.FindElement(By.CssSelector(cssSelector));
+   6032:         IJavaScriptExecutor js = (IJavaScriptExecutor)driver;
+   6033:         js.ExecuteScript("arguments[0].scrollIntoView({block: 'center'});", element);
+   6034:         Thread.Sleep(800);
+   6035:         humanMouse.ClickElementHuman(driver, profileKeyword, By.CssSelector(cssSelector));
+   6036:     }
+   6037:     private static readonly Random _vcRnd = new Random();
+   6038: 
+   6039:     private void CursorShowAsync(IPage page)
+   6040:     {
+   6041:         try
+   6042:         {
+   6043:             page.EvaluateAsync(@"
+   6044:             () => {
+   6045:                 if (document.getElementById('__vcursor')) return;
+   6046:                 var d = document.createElement('div');
+   6047:                 d.id = '__vcursor';
+   6048:                 d.style.cssText = 'position:fixed;left:80px;top:80px;width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,0.92);border:2px solid #111;box-shadow:0 0 0 3px rgba(0,0,0,0.22),0 2px 8px rgba(0,0,0,0.45);z-index:2147483647;pointer-events:none;transform:translate(-50%,-50%);';
+   6049:                 document.documentElement.appendChild(d);
+   6050:             }").GetAwaiter().GetResult();
+   6051:         }
+   6052:         catch { }
+   6053:     }
+   6054: 
+   6055:     private void CursorMoveAsync(IPage page, double x, double y)
+   6056:     {
+   6057:         try
+   6058:         {
+   6059:             page.EvaluateAsync(@"
+   6060:             (p) => new Promise(res => {
+   6061:                 var d = document.getElementById('__vcursor');
+   6062:                 if (!d) { res(); return; }
+   6063:                 var sx = parseFloat(d.style.left) || p.x;
+   6064:                 var sy = parseFloat(d.style.top) || p.y;
+   6065:                 var steps = 16, i = 0;
+   6066:                 function tick() {
+   6067:                     i++;
+   6068:                     var t = i / steps;
+   6069:                     var e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+   6070:                     d.style.left = (sx + (p.x - sx) * e) + 'px';
+   6071:                     d.style.top  = (sy + (p.y - sy) * e) + 'px';
+   6072:                     if (i < steps) requestAnimationFrame(tick); else res();
+   6073:                 }
+   6074:                 requestAnimationFrame(tick);
+   6075:             })", new { x, y }).GetAwaiter().GetResult();
+   6076:         }
+   6077:         catch { }
+   6078:     }
+   6079: 
+   6080:     private void HumanClickPointAsync(IPage page, double x, double y)
+   6081:     {
+   6082:         CursorShowAsync(page);
+   6083:         RealMouse.MoveToAsync(page, x + _vcRnd.Next(-25, 26), y + _vcRnd.Next(-18, 19)).GetAwaiter().GetResult();
+   6084:         Thread.Sleep(_vcRnd.Next(60, 130));
+   6085:         RealMouse.MoveToAsync(page, x, y).GetAwaiter().GetResult();
+   6086:         page.Mouse.MoveAsync((float)x, (float)y, new MouseMoveOptions { Steps = _vcRnd.Next(8, 16) }).GetAwaiter().GetResult();
+   6087:         Thread.Sleep(_vcRnd.Next(90, 210));
+   6088:         page.Mouse.DownAsync((MouseDownOptions)null).GetAwaiter().GetResult();
+   6089:         Thread.Sleep(_vcRnd.Next(45, 110));
+   6090:         page.Mouse.UpAsync((MouseUpOptions)null).GetAwaiter().GetResult();
+   6091:         Thread.Sleep(_vcRnd.Next(20, 60));
+   6092:     }
+   6093: 
+   6094:     private void HumanTypeAsync(IPage page, string cssSelector, string text)
+   6095:     {
+   6096:         try
+   6097:         {
+   6098:             ILocator f = page.Locator(cssSelector, (PageLocatorOptions)null).First;
+   6099:             f.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Visible, Timeout = 12000f }).GetAwaiter().GetResult();
+   6100:             LocatorBoundingBoxResult b = f.BoundingBoxAsync((LocatorBoundingBoxOptions)null).GetAwaiter().GetResult();
+   6101:             if (b != null) HumanClickPointAsync(page, b.X + b.Width / 2.0, b.Y + b.Height / 2.0);
+   6102:             else f.ClickAsync((LocatorClickOptions)null).GetAwaiter().GetResult();
+   6103:             Thread.Sleep(_vcRnd.Next(180, 380));
+   6104: 
+   6105:             page.Keyboard.PressAsync("Control+A").GetAwaiter().GetResult();
+   6106:             page.Keyboard.PressAsync("Backspace").GetAwaiter().GetResult();
+   6107:             Thread.Sleep(_vcRnd.Next(90, 180));
+   6108: 
+   6109:             foreach (char ch in text)
+   6110:             {
+   6111:                 page.Keyboard.TypeAsync(ch.ToString(), new KeyboardTypeOptions { Delay = _vcRnd.Next(40, 120) }).GetAwaiter().GetResult();
+   6112:                 int roll = _vcRnd.Next(100);
+   6113:                 if (roll < 7)
+   6114:                 {
+   6115:                     Thread.Sleep(_vcRnd.Next(220, 520));
+   6116:                 }
+   6117:                 else if (roll < 13)
+   6118:                 {
+   6119:                     char wrong = (char)('a' + _vcRnd.Next(26));
+   6120:                     page.Keyboard.TypeAsync(wrong.ToString()).GetAwaiter().GetResult();
+   6121:                     Thread.Sleep(_vcRnd.Next(110, 230));
+   6122:                     page.Keyboard.PressAsync("Backspace").GetAwaiter().GetResult();
+   6123:                     Thread.Sleep(_vcRnd.Next(70, 150));
+   6124:                 }
+   6125:             }
+   6126:             Thread.Sleep(_vcRnd.Next(150, 300));
+   6127:         }
+   6128:         catch
+   6129:         {
+   6130:             try { page.Locator(cssSelector, (PageLocatorOptions)null).First.FillAsync(text, (LocatorFillOptions)null).GetAwaiter().GetResult(); } catch { }
+   6131:         }
+   6132:     }
+   6133: 
+   6134: 
+   6135:     private bool IRCTC_WEB_pay_chrome_3(Control control_2, Rectangle rectangle_1, string TktName, string string_87, string string_88, string tCntrlName, ref string string_90, bool bool_63, bool bool_64, bool bool_65, int int_Slot, UpdateTStatus updTStatus, string string_91, CancellationToken token)
+
+### HIT @ 7109: humanMouseClicker.HumanLikeClickWithRandomApproach_Play(val12, By.CssSelector(text100));
+   7095: //                                        {
+   7096: //                                            Task.Delay(random3.Next(100, 500)).Wait();
+   7097: //                                            continue;
+   7098: //                                        }
+   7099: //                                        break;
+   7100: //                                    }
+   7101: //                                }
+   7102: //                                catch
+   7103: //                                {
+   7104: //                                }
+   7105:                                 try
+   7106:                                 {
+   7107:                                     IPage val12 = page;
+   7108:                                     string text100 = "button.search_btn.train_Search.train_Search_custom_hover";
+   7109:                                     humanMouseClicker.HumanLikeClickWithRandomApproach_Play(val12, By.CssSelector(text100));
+   7110:                                 }
+   7111:                                 catch
+   7112:                                 {
+   7113:                                 }
+   7114:                                 try { page.Dialog += async (_, d) => { try { await d.AcceptAsync(); } catch { } }; } catch { }
+   7115:                                 response = "";
+   7116:                                 try
+   7117:                                 {
+   7118:                                     int num13 = 5;
+   7119:                                     string text88 = "input[formcontrolname='userid']";
+   7120:                                     string text89 = text88;
+   7121:                                         Task.Delay(_vcRnd.Next(250, 500)).Wait();
+   7122:                                         updTStatus.BeginInvoke(1, "Typing irctc id......", tCntrlName, null, null);
+   7123:                                     string iRCTC_ID = class3_0.IRCTC_ID;
+---
+### HIT @ 7156: HumanTypeAsync(val7, text93, class3_0.IRCTC_PWD);
+   7142:                                     try { page.EvaluateAsync("() => { document.querySelectorAll('span,div,p,label,small').forEach(el => { if (!el.children.length && el.textContent && el.textContent.trim().toLowerCase().startsWith('please enter valid user id')) el.style.visibility = 'hidden'; }); }").GetAwaiter().GetResult(); } catch { }
+   7143:                                 Task.Delay(random3.Next(100, 500)).Wait();
+   7144:                                 string status18 = "Typing irctc password...";
+   7145:                                 updTStatus.BeginInvoke(1, "Typing irctc id......", tCntrlName, null, null);
+   7146:                                 try
+   7147:                                 {
+   7148:                                     int num14 = 5;
+   7149:                                     string text91 = "input[formcontrolname='password']";
+   7150:                                     string text92 = text91;
+   7151:                                     string iRCTC_PWD = class3_0.IRCTC_PWD;
+   7152:                                     for (int k = 0; k < num14; k++)
+   7153:                                     {
+   7154:                                         IPage val7 = page;
+   7155:                                         string text93 = "input[formcontrolname='password']";
+   7156:                                         HumanTypeAsync(val7, text93, class3_0.IRCTC_PWD);
+   7157:                                         Thread.Sleep(300);
+   7158:                                         if (!(page.Locator(text92, (PageLocatorOptions)null).InputValueAsync((LocatorInputValueOptions)null).GetAwaiter()
+   7159:                                             .GetResult() == iRCTC_PWD))
+   7160:                                         {
+   7161:                                             Task.Delay(random3.Next(100, 500)).Wait();
+   7162:                                             continue;
+   7163:                                         }
+   7164:                                         break;
+   7165:                                     }
+   7166:                                 }
+   7167:                                 catch
+   7168:                                 {
+   7169:                                 }
+   7170:                                 Task.Delay(random3.Next(100, 1300)).Wait();
+---
+### HIT @ 7185: humanMouseClicker.HumanLikeClickWithRandomApproach_Play(val12, By.CssSelector(text100));
+   7171:                                 int num15 = 0;
+   7172:                                 response = "";
+   7173:                                 while (true)
+   7174:                                 {
+   7175:                                 IL_3069:
+   7176:                                     if (!flag15)
+   7177:                                     {
+   7178:                                         lock (object_Click)
+   7179:                                         {
+   7180:                                             num15++;
+   7181:                                             try
+   7182:                                             {
+   7183:                                                 IPage val12 = page;
+   7184:                                                 string text100 = "button.search_btn.train_Search.train_Search_custom_hover";
+   7185:                                                 humanMouseClicker.HumanLikeClickWithRandomApproach_Play(val12, By.CssSelector(text100));
+   7186:                                             }
+   7187:                                             catch
+   7188:                                             {
+   7189:                                             }
+   7190:                                         }
+   7191:                                         Task.Delay(random3.Next(500, 800)).Wait();
+   7192:                                         string status20 = "Synchronising Login Response...";
+   7193:                                         updTStatus.BeginInvoke(1, status20, tCntrlName, null, null);
+   7194:                                         flag15 = WaitForResponselogin();
+   7195:                                         try { System.IO.File.AppendAllText("IRLOG\\login_dbg.txt", DateTime.Now.ToString("HH:mm:ss") + " attempt=" + num15 + " respLen=" + (response == null ? -1 : response.Length) + " resp=" + (response == null ? "NULL" : (response.Length > 400 ? response.Substring(0, 400) : response)) + Environment.NewLine); } catch { }
+   7196:                                         if (!string.IsNullOrEmpty(response) && response.IndexOf("verified\":\"false") > 0)
+   7197:                                         {
+   7198:                                             updTStatus.BeginInvoke(2, "Verify IRCTC ID", tCntrlName, null, null);
+   7199:                                             return false;
+---
+### HIT @ 7500: humanMouseClicker.HumanLikeClickWithRandomApproach_Play(val16, By.CssSelector(text118));
+   7486:                                 optionText = "LADIES";
+   7487:                                 break;
+   7488:                         }
+   7489:                         IPage val16 = page;
+   7490:                         humanMouseClicker.SelectQuotaRealMouse_Play(val15, "p-dropdown#journeyQuota, p-dropdown#journeyQuota .ui-dropdown, p-dropdown[formcontrolname='journeyQuota']", optionText);
+   7491:                         string text118 = "button[type='submit'].search_btn.train_Search";
+   7492:                         flag16 = false;
+   7493:                         try
+   7494:                         {
+   7495:                             bool flag17 = humanMouseClicker.ScrollElementToCenter_Play(val16, text118);
+   7496:                             ILocator first = val16.Locator(text118, (PageLocatorOptions)null).First;
+   7497:                             int result6 = first.CountAsync().GetAwaiter().GetResult();
+   7498:                             try
+   7499:                             {
+   7500:                                 humanMouseClicker.HumanLikeClickWithRandomApproach_Play(val16, By.CssSelector(text118));
+   7501:                             }
+   7502:                             catch (Exception)
+   7503:                             {
+   7504:                             }
+   7505:                             Thread.Sleep(1000);
+   7506:                         }
+   7507:                         catch
+   7508:                         {
+   7509:                         }
+   7510:                         flag16 = PostUsingPlayWrite(page, RequestUrl, Reffral, postdata, ref response);
+   7511:                         if (response.Contains("High Load") || response.Contains("Client IP") || response.Contains("??\u0941? ??\u093f? ?\u093e?") || response.Contains("?\u0941?\u0903 ?\u094d??\u093e?"))
+   7512:                         {
+   7513:                             int num19 = random.Next(1500, 10000);
+   7514:                             double totalSeconds = TimeSpan.FromMilliseconds(num19).TotalSeconds;
+---
+### HIT @ 12687: humanMouseClicker.HumanLikeClickWithRandomApproach_Play(val12, By.CssSelector(text100));
+  12673: //                                        {
+  12674: //                                            Task.Delay(random3.Next(100, 500)).Wait();
+  12675: //                                            continue;
+  12676: //                                        }
+  12677: //                                        break;
+  12678: //                                    }
+  12679: //                                }
+  12680: //                                catch
+  12681: //                                {
+  12682: //                                }
+  12683:                                 try
+  12684:                                 {
+  12685:                                     IPage val12 = page;
+  12686:                                     string text100 = "button.search_btn.train_Search.train_Search_custom_hover";
+  12687:                                     humanMouseClicker.HumanLikeClickWithRandomApproach_Play(val12, By.CssSelector(text100));
+  12688:                                 }
+  12689:                                 catch
+  12690:                                 {
+  12691:                                 }
+  12692:                                 try { page.Dialog += async (_, d) => { try { await d.AcceptAsync(); } catch { } }; } catch { }
+  12693:                                 response = "";
+  12694:                                 try
+  12695:                                 {
+  12696:                                     int num13 = 5;
+  12697:                                         Task.Delay(_vcRnd.Next(250, 500)).Wait();
+  12698:                                         updTStatus.BeginInvoke(1, "Typing irctc id......", tCntrlName, null, null);
+  12699:                                     string text88 = "input[formcontrolname='userid']";
+  12700:                                     string text89 = text88;
+  12701:                                     string iRCTC_ID = class3_0.IRCTC_ID;
+---
+### HIT @ 12734: HumanTypeAsync(val8, text94, class3_0.IRCTC_PWD);
+  12720:                                     try { page.EvaluateAsync("() => { document.querySelectorAll('span,div,p,label,small').forEach(el => { if (!el.children.length && el.textContent && el.textContent.trim().toLowerCase().startsWith('please enter valid user id')) el.style.visibility = 'hidden'; }); }").GetAwaiter().GetResult(); } catch { }
+  12721:                                 Task.Delay(random3.Next(100, 500)).Wait();
+  12722:                                 string status18 = "Typing irctc password...";
+  12723:                                 updTStatus.BeginInvoke(1, "Typing irctc id......", tCntrlName, null, null);
+  12724:                                 try
+  12725:                                 {
+  12726:                                     int num14 = 5;
+  12727:                                     string text92 = "input[formcontrolname='password']";
+  12728:                                     string text93 = text92;
+  12729:                                     string iRCTC_PWD = class3_0.IRCTC_PWD;
+  12730:                                     for (int k = 0; k < num14; k++)
+  12731:                                     {
+  12732:                                         IPage val8 = this.page;
+  12733:                                         string text94 = "input[formcontrolname='password']";
+  12734:                                         HumanTypeAsync(val8, text94, class3_0.IRCTC_PWD);
+  12735:                                         Thread.Sleep(300);
+  12736:                                         if (!(this.page.Locator(text93, (PageLocatorOptions)null).InputValueAsync((LocatorInputValueOptions)null).GetAwaiter()
+  12737:                                             .GetResult() == iRCTC_PWD))
+  12738:                                         {
+  12739:                                             Task.Delay(random3.Next(100, 500)).Wait();
+  12740:                                             continue;
+  12741:                                         }
+  12742:                                         break;
+  12743:                                     }
+  12744:                                 }
+  12745:                                 catch
+  12746:                                 {
+  12747:                                 }
+  12748:                                 Task.Delay(random3.Next(100, 1300)).Wait();
+---
+### HIT @ 12763: humanMouseClicker.HumanLikeClickWithRandomApproach_Play(val15, By.CssSelector(text103));
+  12749:                                 int num15 = 0;
+  12750:                                 response = "";
+  12751:                                 while (true)
+  12752:                                 {
+  12753:                                 IL_317c:
+  12754:                                     if (!flag15)
+  12755:                                     {
+  12756:                                         lock (object_Click)
+  12757:                                         {
+  12758:                                             num15++;
+  12759:                                             try
+  12760:                                             {
+  12761:                                                 IPage val15 = this.page;
+  12762:                                                 string text103 = "button.search_btn.train_Search.train_Search_custom_hover";
+  12763:                                                 humanMouseClicker.HumanLikeClickWithRandomApproach_Play(val15, By.CssSelector(text103));
+  12764:                                             }
+  12765:                                             catch
+  12766:                                             {
+  12767:                                             }
+  12768:                                         }
+  12769:                                         Task.Delay(random3.Next(500, 800)).Wait();
+  12770:                                         string status20 = "Synchronising Login Response...";
+  12771:                                         updTStatus.BeginInvoke(1, status20, tCntrlName, null, null);
+  12772:                                         flag15 = WaitForResponselogin();
+  12773:                                         if (!string.IsNullOrEmpty(response) && response.IndexOf("verified\":\"false") > 0)
+  12774:                                         {
+  12775:                                             updTStatus.BeginInvoke(2, "Unverfied User Detected,", tCntrlName, null, null);
+  12776:                                             return false;
+  12777:                                         }
+---
+### HIT @ 13091: humanMouseClicker.HumanLikeClickWithRandomApproach_Play(val19, By.CssSelector(text121));
+  13077:                                 optionText = "LADIES";
+  13078:                                 break;
+  13079:                         }
+  13080:                         IPage val19 = this.page;
+  13081:                         humanMouseClicker.SelectQuotaRealMouse_Play(val18, "p-dropdown#journeyQuota, p-dropdown#journeyQuota .ui-dropdown, p-dropdown[formcontrolname='journeyQuota']", optionText);
+  13082:                         string text121 = "button[type='submit'].search_btn.train_Search";
+  13083:                         flag16 = false;
+  13084:                         try
+  13085:                         {
+  13086:                             bool flag17 = humanMouseClicker.ScrollElementToCenter_Play(val19, text121);
+  13087:                             ILocator first = val19.Locator(text121, (PageLocatorOptions)null).First;
+  13088:                             int result6 = first.CountAsync().GetAwaiter().GetResult();
+  13089:                             try
+  13090:                             {
+  13091:                                 humanMouseClicker.HumanLikeClickWithRandomApproach_Play(val19, By.CssSelector(text121));
+  13092:                             }
+  13093:                             catch (Exception)
+  13094:                             {
+  13095:                             }
+  13096:                             Thread.Sleep(1000);
+  13097:                         }
+  13098:                         catch
+  13099:                         {
+  13100:                         }
+  13101:                         flag16 = PostUsingPlayWrite(this.page, RequestUrl, Reffral, postdata, ref response);
+  13102:                         string value14 = "trainBtwnStnsList";
+  13103:                         if (response.Contains(value14))
+  13104:                         {
+  13105:                             if (flag16)
+---
+### HIT @ 18876: humanMouseClicker.HumanLikeClickWithRandomApproach_Play(val12, By.CssSelector(text100));
+  18862: //                                        {
+  18863: //                                            Task.Delay(random2.Next(100, 500)).Wait();
+  18864: //                                            continue;
+  18865: //                                        }
+  18866: //                                        break;
+  18867: //                                    }
+  18868: //                                }
+  18869: //                                catch
+  18870: //                                {
+  18871: //                                }
+  18872:                                 try
+  18873:                                 {
+  18874:                                     IPage val12 = page;
+  18875:                                     string text100 = "button.search_btn.train_Search.train_Search_custom_hover";
+  18876:                                     humanMouseClicker.HumanLikeClickWithRandomApproach_Play(val12, By.CssSelector(text100));
+  18877:                                 }
+  18878:                                 catch
+  18879:                                 {
+  18880:                                 }
+  18881:                                 try { page.Dialog += async (_, d) => { try { await d.AcceptAsync(); } catch { } }; } catch { }
+  18882:                                 response = "";
+  18883:                                 try
+  18884:                                 {
+  18885:                                     int num13 = 5;
+  18886:                                         Task.Delay(_vcRnd.Next(250, 500)).Wait();
+  18887:                                         updTStatus.BeginInvoke(1, "Typing irctc id......", tCntrlName, null, null);
+  18888:                                     string text78 = "input[formcontrolname='userid']";
+  18889:                                     string selector2 = text78;
+  18890:                                     string iRCTC_ID = class3_0.IRCTC_ID;
+---
+### HIT @ 18924: HumanTypeAsync(page5, cssSelectorToFind5, class3_0.IRCTC_PWD);
+  18910:                                     try { page.EvaluateAsync("() => { document.querySelectorAll('span,div,p,label,small').forEach(el => { if (!el.children.length && el.textContent && el.textContent.trim().toLowerCase().startsWith('please enter valid user id')) el.style.visibility = 'hidden'; }); }").GetAwaiter().GetResult(); } catch { }
+  18911:                                 Task.Delay(random2.Next(100, 500)).Wait();
+  18912:                                 string status19 = "Typing irctc password...";
+  18913:                                 updTStatus.BeginInvoke(1, status19, tCntrlName, null, null);
+  18914:                                 try
+  18915:                                 {
+  18916:                                     int num14 = 5;
+  18917:                                     string text79 = "input[formcontrolname='password']";
+  18918:                                     string selector3 = text79;
+  18919:                                     string iRCTC_PWD = class3_0.IRCTC_PWD;
+  18920:                                     for (int j = 0; j < num14; j++)
+  18921:                                     {
+  18922:                                         IPage page5 = this.page;
+  18923:                                         string cssSelectorToFind5 = "input[formcontrolname='password']";
+  18924:                                         HumanTypeAsync(page5, cssSelectorToFind5, class3_0.IRCTC_PWD);
+  18925: 
+  18926:                                         Thread.Sleep(300);
+  18927:                                         if (!(this.page.Locator(selector3).InputValueAsync().GetAwaiter()
+  18928:                                         .GetResult() == iRCTC_PWD))
+  18929:                                         {
+  18930:                                             Task.Delay(random2.Next(100, 500)).Wait();
+  18931:                                             continue;
+  18932:                                         }
+  18933:                                         break;
+  18934:                                     }
+  18935:                                 }
+  18936:                                 catch
+  18937:                                 {
+  18938:                                 }
+---
+### HIT @ 18953: humanMouseClicker.HumanLikeClickWithRandomApproach_Play(page7, By.CssSelector(cssSelectorToFind11));
+  18939:                                 Task.Delay(random2.Next(100, 1300)).Wait();
+  18940:                                 int r = 0;
+  18941:                                 response = "";
+  18942:                                 while (true)
+  18943:                                 {
+  18944:                                     if (!flag14)
+  18945:                                     {
+  18946:                                         lock (object_Click)
+  18947:                                         {
+  18948:                                             r++;
+  18949:                                             try
+  18950:                                             {
+  18951:                                                 IPage page7 = this.page;
+  18952:                                                 string cssSelectorToFind11 = "button.search_btn.train_Search.train_Search_custom_hover";
+  18953:                                                 humanMouseClicker.HumanLikeClickWithRandomApproach_Play(page7, By.CssSelector(cssSelectorToFind11));
+  18954:                                             }
+  18955:                                             catch
+  18956:                                             {
+  18957:                                             }
+  18958:                                         }
+  18959:                                         Task.Delay(random2.Next(500, 800)).Wait();
+  18960:                                         string status21 = "Synchronising Login Response...";
+  18961:                                         updTStatus.BeginInvoke(1, status21, tCntrlName, null, null);
+  18962:                                         flag14 = WaitForResponselogin();
+  18963:                                         if (!string.IsNullOrEmpty(response) && response.IndexOf("verified\":\"false") > 0)
+  18964:                                         {
+  18965:                                             updTStatus.BeginInvoke(2, "Verify IRCTC ID", tCntrlName, null, null);
+  18966:                                             return false;
+  18967:                                         }
+---
+### HIT @ 23973: humanMouseClicker.HumanLikeClickWithRandomApproach_Play(val12, By.CssSelector(text100));
+  23959: //                                        {
+  23960: //                                            Task.Delay(random2.Next(100, 500)).Wait();
+  23961: //                                            continue;
+  23962: //                                        }
+  23963: //                                        break;
+  23964: //                                    }
+  23965: //                                }
+  23966: //                                catch
+  23967: //                                {
+  23968: //                                }
+  23969:                                 try
+  23970:                                 {
+  23971:                                     IPage val12 = page;
+  23972:                                     string text100 = "button.search_btn.train_Search.train_Search_custom_hover";
+  23973:                                     humanMouseClicker.HumanLikeClickWithRandomApproach_Play(val12, By.CssSelector(text100));
+  23974:                                 }
+  23975:                                 catch
+  23976:                                 {
+  23977:                                 }
+  23978:                                 try { page.Dialog += async (_, d) => { try { await d.AcceptAsync(); } catch { } }; } catch { }
+  23979:                                 response = "";
+  23980:                                 try
+  23981:                                 {
+  23982:                                     int num13 = 5;
+  23983:                                     string text78 = "input[formcontrolname='userid']";
+  23984:                                     string selector2 = text78;
+  23985:                                         Task.Delay(_vcRnd.Next(250, 500)).Wait();
+  23986:                                         updTStatus.BeginInvoke(1, "Typing irctc id......", tCntrlName, null, null);
+  23987:                                     string iRCTC_ID = class3_0.IRCTC_ID;
+---
+### HIT @ 24021: HumanTypeAsync(page5, cssSelectorToFind5, class3_0.IRCTC_PWD);
+  24007:                                     try { page.EvaluateAsync("() => { document.querySelectorAll('span,div,p,label,small').forEach(el => { if (!el.children.length && el.textContent && el.textContent.trim().toLowerCase().startsWith('please enter valid user id')) el.style.visibility = 'hidden'; }); }").GetAwaiter().GetResult(); } catch { }
+  24008:                                 Task.Delay(random2.Next(100, 500)).Wait();
+  24009:                                 string status19 = "Typing irctc password...";
+  24010:                                 updTStatus.BeginInvoke(1, status19, tCntrlName, null, null);
+  24011:                                 try
+  24012:                                 {
+  24013:                                     int num14 = 5;
+  24014:                                     string text79 = "input[formcontrolname='password']";
+  24015:                                     string selector3 = text79;
+  24016:                                     string iRCTC_PWD = class3_0.IRCTC_PWD;
+  24017:                                     for (int j = 0; j < num14; j++)
+  24018:                                     {
+  24019:                                         IPage page5 = this.page;
+  24020:                                         string cssSelectorToFind5 = "input[formcontrolname='password']";
+  24021:                                         HumanTypeAsync(page5, cssSelectorToFind5, class3_0.IRCTC_PWD);
+  24022:                                         Thread.Sleep(300);
+  24023:                                         if (!(this.page.Locator(selector3).InputValueAsync().GetAwaiter()
+  24024:                                             .GetResult() == iRCTC_PWD))
+  24025:                                         {
+  24026:                                             Task.Delay(random2.Next(100, 500)).Wait();
+  24027:                                             continue;
+  24028:                                         }
+  24029:                                         break;
+  24030:                                     }
+  24031:                                 }
+  24032:                                 catch
+  24033:                                 {
+  24034:                                 }
+  24035:                                 Task.Delay(random2.Next(100, 1300)).Wait();
+---
+### HIT @ 24049: humanMouseClicker.HumanLikeClickWithRandomApproach_Play(page7, By.CssSelector(cssSelectorToFind11));
+  24035:                                 Task.Delay(random2.Next(100, 1300)).Wait();
+  24036:                                 int r = 0;
+  24037:                                 response = "";
+  24038:                                 while (true)
+  24039:                                 {
+  24040:                                     if (!flag14)
+  24041:                                     {
+  24042:                                         lock (object_Click)
+  24043:                                         {
+  24044:                                             r++;
+  24045:                                             try
+  24046:                                             {
+  24047:                                                 IPage page7 = this.page;
+  24048:                                                 string cssSelectorToFind11 = "button.search_btn.train_Search.train_Search_custom_hover";
+  24049:                                                 humanMouseClicker.HumanLikeClickWithRandomApproach_Play(page7, By.CssSelector(cssSelectorToFind11));
+  24050:                                             }
+  24051:                                             catch
+  24052:                                             {
+  24053:                                             }
+  24054:                                         }
+  24055:                                         Task.Delay(random2.Next(500, 800)).Wait();
+  24056:                                         string status21 = "Synchronising Login Response...";
+  24057:                                         updTStatus.BeginInvoke(1, status21, tCntrlName, null, null);
+  24058:                                         flag14 = WaitForResponselogin();
+  24059:                                         if (!string.IsNullOrEmpty(response) && response.IndexOf("verified\":\"false") > 0)
+  24060:                                         {
+  24061:                                             updTStatus.BeginInvoke(2, "Verify IRCTC ID", tCntrlName, null, null);
+  24062:                                             return false;
+  24063:                                         }
+---
+### HIT @ 28956: HumanTypeAsync(page5, cssSelectorToFind5, class3_0.IRCTC_PWD);
+  28942:                                 }
+  28943:                                 Task.Delay(random2.Next(100, 500)).Wait();
+  28944:                                 String status19 = "Typing irctc password...";
+  28945:                                 updTStatus.BeginInvoke(1, status19, tCntrlName, null, null);
+  28946:                                 try
+  28947:                                 {
+  28948:                                     int num14 = 5;
+  28949:                                     string text79 = "input[formcontrolname='password']";
+  28950:                                     string selector3 = text79;
+  28951:                                     string iRCTC_PWD = class3_0.IRCTC_PWD;
+  28952:                                     for (int j = 0; j < num14; j++)
+  28953:                                     {
+  28954:                                         IPage page5 = this.page;
+  28955:                                         string cssSelectorToFind5 = "input[formcontrolname='password']";
+  28956:                                         HumanTypeAsync(page5, cssSelectorToFind5, class3_0.IRCTC_PWD);
+  28957:                                         Thread.Sleep(300);
+  28958:                                         if (!(this.page.Locator(selector3).InputValueAsync().GetAwaiter()
+  28959:                                             .GetResult() == iRCTC_PWD))
+  28960:                                         {
+  28961:                                             Task.Delay(random2.Next(100, 500)).Wait();
+  28962:                                             continue;
+  28963:                                         }
+  28964:                                         break;
+  28965:                                     }
+  28966:                                 }
+  28967:                                 catch
+  28968:                                 {
+  28969:                                 }
+  28970:                                 Task.Delay(random2.Next(100, 1300)).Wait();
+---
+### HIT @ 28984: humanMouseClicker.HumanLikeClickWithRandomApproach_Play(page7, By.CssSelector(cssSelectorToFind11));
+  28970:                                 Task.Delay(random2.Next(100, 1300)).Wait();
+  28971:                                 int r = 0;
+  28972:                                 response = "";
+  28973:                                 while (true)
+  28974:                                 {
+  28975:                                     if (!flag14)
+  28976:                                     {
+  28977:                                         lock (object_Click)
+  28978:                                         {
+  28979:                                             r++;
+  28980:                                             try
+  28981:                                             {
+  28982:                                                 IPage page7 = this.page;
+  28983:                                                 string cssSelectorToFind11 = "button.search_btn.train_Search.train_Search_custom_hover";
+  28984:                                                 humanMouseClicker.HumanLikeClickWithRandomApproach_Play(page7, By.CssSelector(cssSelectorToFind11));
+  28985:                                             }
+  28986:                                             catch
+  28987:                                             {
+  28988:                                             }
+  28989:                                         }
+  28990:                                         Task.Delay(random2.Next(500, 800)).Wait();
+  28991:                                         string status21 = "Synchronising Login Response...";
+  28992:                                         updTStatus.BeginInvoke(1, status21, tCntrlName, null, null);
+  28993:                                         flag14 = WaitForResponselogin();
+  28994:                                         if (!string.IsNullOrEmpty(response) && response.IndexOf("verified\":\"false") > 0)
+  28995:                                         {
+  28996:                                             updTStatus.BeginInvoke(2, "Verify IRCTC ID", tCntrlName, null, null);
+  28997:                                             return false;
+  28998:                                         }
+---
+### HIT @ 33850: humanMouseClicker.HumanLikeClickWithRandomApproach_Play(page7, By.CssSelector(cssSelectorToFind11));
+  33836: //                                            Task.Delay(random2.Next(100, 500)).Wait();
+  33837: //                                            continue;
+  33838: //                                        }
+  33839: //                                        break;
+  33840: //                                    }
+  33841: //                                }
+  33842: //                                catch
+  33843: //                                {
+  33844: //                                }
+  33845:                                 Task.Delay(random2.Next(500, 3000)).Wait();
+  33846:                                 try
+  33847:                                 {
+  33848:                                     IPage page7 = this.page;
+  33849:                                     string cssSelectorToFind11 = "button.search_btn.train_Search.train_Search_custom_hover";
+  33850:                                     humanMouseClicker.HumanLikeClickWithRandomApproach_Play(page7, By.CssSelector(cssSelectorToFind11));
+  33851:                                 }
+  33852:                                 catch
+  33853:                                 {
+  33854:                                 }
+  33855:                                 try { page.Dialog += async (_, d) => { try { await d.AcceptAsync(); } catch { } }; } catch { }
+  33856:                                 try { page.EvaluateAsync("() => { const b = [...document.querySelectorAll('button')].find(x => x.offsetParent && x.textContent.trim().toUpperCase() === 'OK'); if (b) b.click(); }").GetAwaiter().GetResult(); } catch { }
+  33857:                                 Task.Delay(random2.Next(500, 1500)).Wait();
+  33858:                                 response = "";
+  33859:                                 try
+  33860:                                 {
+  33861:                                     int num13 = 5;
+  33862:                                     string text78 = "input[formcontrolname='userid']";
+  33863:                                     string selector2 = text78;
+  33864:                                     string iRCTC_ID = class3_0.IRCTC_ID;
+---
+### HIT @ 33897: HumanTypeAsync(page5, cssSelectorToFind5, class3_0.IRCTC_PWD);
+  33883:                                     try { page.EvaluateAsync("() => { document.querySelectorAll('span,div,p,label,small').forEach(el => { if (!el.children.length && el.textContent && el.textContent.trim().toLowerCase().startsWith('please enter valid user id')) el.style.visibility = 'hidden'; }); }").GetAwaiter().GetResult(); } catch { }
+  33884:                                 Task.Delay(random2.Next(100, 500)).Wait();
+  33885:                                 String status19 = "Typing irctc password...";
+  33886:                                 updTStatus.BeginInvoke(1, status19, tCntrlName, null, null);
+  33887:                                 try
+  33888:                                 {
+  33889:                                     int num14 = 5;
+  33890:                                     string text79 = "input[formcontrolname='password']";
+  33891:                                     string selector3 = text79;
+  33892:                                     string iRCTC_PWD = class3_0.IRCTC_PWD;
+  33893:                                     for (int j = 0; j < num14; j++)
+  33894:                                     {
+  33895:                                         IPage page5 = this.page;
+  33896:                                         string cssSelectorToFind5 = "input[formcontrolname='password']";
+  33897:                                         HumanTypeAsync(page5, cssSelectorToFind5, class3_0.IRCTC_PWD);
+  33898:                                         Thread.Sleep(300);
+  33899:                                         if (!(this.page.Locator(selector3).InputValueAsync().GetAwaiter()
+  33900:                                             .GetResult() == iRCTC_PWD))
+  33901:                                         {
+  33902:                                             Task.Delay(random2.Next(100, 500)).Wait();
+  33903:                                             continue;
+  33904:                                         }
+  33905:                                         break;
+  33906:                                     }
+  33907:                                 }
+  33908:                                 catch
+  33909:                                 {
+  33910:                                 }
+  33911:                                 Task.Delay(random2.Next(100, 1300)).Wait();
+---
+### HIT @ 33925: humanMouseClicker.HumanLikeClickWithRandomApproach_Play(page7, By.CssSelector(cssSelectorToFind11));
+  33911:                                 Task.Delay(random2.Next(100, 1300)).Wait();
+  33912:                                 int r = 0;
+  33913:                                 response = "";
+  33914:                                 while (true)
+  33915:                                 {
+  33916:                                     if (!flag14)
+  33917:                                     {
+  33918:                                         lock (object_Click)
+  33919:                                         {
+  33920:                                             r++;
+  33921:                                             try
+  33922:                                             {
+  33923:                                                 IPage page7 = this.page;
+  33924:                                                 string cssSelectorToFind11 = "button.search_btn.train_Search.train_Search_custom_hover";
+  33925:                                                 humanMouseClicker.HumanLikeClickWithRandomApproach_Play(page7, By.CssSelector(cssSelectorToFind11));
+  33926:                                             }
+  33927:                                             catch
+  33928:                                             {
+  33929:                                             }
+  33930:                                         }
+  33931:                                         Task.Delay(random2.Next(500, 800)).Wait();
+  33932:                                         string status21 = "Synchronising Login Response...";
+  33933:                                         updTStatus.BeginInvoke(1, status21, tCntrlName, null, null);
+  33934:                                         flag14 = WaitForResponselogin();
+  33935:                                         if (!string.IsNullOrEmpty(response) && response.IndexOf("verified\":\"false") > 0)
+  33936:                                         {
+  33937:                                             updTStatus.BeginInvoke(2, "Verify IRCTC ID", tCntrlName, null, null);
+  33938:                                             return false;
+  33939:                                         }
+---
+### HIT @ 38932: humanMouseClicker.HumanLikeClickWithRandomApproach_Play(val12, By.CssSelector(text100));
+  38918: //                                        {
+  38919: //                                            Task.Delay(random2.Next(100, 500)).Wait();
+  38920: //                                            continue;
+  38921: //                                        }
+  38922: //                                        break;
+  38923: //                                    }
+  38924: //                                }
+  38925: //                                catch
+  38926: //                                {
+  38927: //                                }
+  38928:                                 try
+  38929:                                 {
+  38930:                                     IPage val12 = page;
+  38931:                                     string text100 = "button.search_btn.train_Search.train_Search_custom_hover";
+  38932:                                     humanMouseClicker.HumanLikeClickWithRandomApproach_Play(val12, By.CssSelector(text100));
+  38933:                                 }
+  38934:                                 catch
+  38935:                                 {
+  38936:                                 }
+  38937:                                 try { page.Dialog += async (_, d) => { try { await d.AcceptAsync(); } catch { } }; } catch { }
+  38938:                                 try { page.EvaluateAsync("() => { const b = [...document.querySelectorAll('button')].find(x => x.offsetParent && x.textContent.trim().toUpperCase() === 'OK'); if (b) b.click(); }").GetAwaiter().GetResult(); } catch { }
+  38939:                                 string status18 = "Login Manually On Browser..";
+  38940:                                 response = "";
+  38941:                                 try
+  38942:                                 {
+  38943:                                     int num13 = 5;
+  38944:                                     string text78 = "input[formcontrolname='userid']";
+  38945:                                     string selector2 = text78;
+  38946:                                         Task.Delay(_vcRnd.Next(250, 500)).Wait();
+---
+### HIT @ 38982: HumanTypeAsync(page5, cssSelectorToFind5, class3_0.IRCTC_PWD);
+  38968:                                     try { page.EvaluateAsync("() => { document.querySelectorAll('span,div,p,label,small').forEach(el => { if (!el.children.length && el.textContent && el.textContent.trim().toLowerCase().startsWith('please enter valid user id')) el.style.visibility = 'hidden'; }); }").GetAwaiter().GetResult(); } catch { }
+  38969:                                 Task.Delay(random2.Next(100, 500)).Wait();
+  38970:                                 string status19 = "Typing irctc password...";
+  38971:                                 updTStatus.BeginInvoke(1, status19, tCntrlName, null, null);
+  38972:                                 try
+  38973:                                 {
+  38974:                                     int num14 = 5;
+  38975:                                     string text79 = "input[formcontrolname='password']";
+  38976:                                     string selector3 = text79;
+  38977:                                     string iRCTC_PWD = class3_0.IRCTC_PWD;
+  38978:                                     for (int j = 0; j < num14; j++)
+  38979:                                     {
+  38980:                                         IPage page5 = this.page;
+  38981:                                         string cssSelectorToFind5 = "input[formcontrolname='password']";
+  38982:                                         HumanTypeAsync(page5, cssSelectorToFind5, class3_0.IRCTC_PWD);
+  38983:                                         Thread.Sleep(300);
+  38984:                                         if (!(this.page.Locator(selector3).InputValueAsync().GetAwaiter()
+  38985:                                             .GetResult() == iRCTC_PWD))
+  38986:                                         {
+  38987:                                             Task.Delay(random2.Next(100, 500)).Wait();
+  38988:                                             continue;
+  38989:                                         }
+  38990:                                         break;
+  38991:                                     }
+  38992:                                 }
+  38993:                                 catch
+  38994:                                 {
+  38995:                                 }
+  38996:                                 Task.Delay(random2.Next(1000, 2000)).Wait();
+---
+### HIT @ 43784: humanMouseClicker.HumanLikeClickWithRandomApproach_Play(val12, By.CssSelector(text100));
+  43770: //                                        {
+  43771: //                                            Task.Delay(random2.Next(100, 500)).Wait();
+  43772: //                                            continue;
+  43773: //                                        }
+  43774: //                                        break;
+  43775: //                                    }
+  43776: //                                }
+  43777: //                                catch
+  43778: //                                {
+  43779: //                                }
+  43780:                                 try
+  43781:                                 {
+  43782:                                     IPage val12 = page;
+  43783:                                     string text100 = "button.search_btn.train_Search.train_Search_custom_hover";
+  43784:                                     humanMouseClicker.HumanLikeClickWithRandomApproach_Play(val12, By.CssSelector(text100));
+  43785:                                 }
+  43786:                                 catch
+  43787:                                 {
+  43788:                                 }
+  43789:                                 try { page.Dialog += async (_, d) => { try { await d.AcceptAsync(); } catch { } }; } catch { }
+  43790:                                 try { page.EvaluateAsync("() => { const b = [...document.querySelectorAll('button')].find(x => x.offsetParent && x.textContent.trim().toUpperCase() === 'OK'); if (b) b.click(); }").GetAwaiter().GetResult(); } catch { }
+  43791:                                 string status18 = "Login Manually On Browser..";
+  43792:                                 response = "";
+  43793:                                 try
+  43794:                                 {
+  43795:                                     int num13 = 5;
+  43796:                                     string text78 = "input[formcontrolname='userid']";
+  43797:                                     string selector2 = text78;
+  43798:                                         Task.Delay(_vcRnd.Next(250, 500)).Wait();
+---
+### HIT @ 43834: HumanTypeAsync(page5, cssSelectorToFind5, class3_0.IRCTC_PWD);
+  43820:                                     try { page.EvaluateAsync("() => { document.querySelectorAll('span,div,p,label,small').forEach(el => { if (!el.children.length && el.textContent && el.textContent.trim().toLowerCase().startsWith('please enter valid user id')) el.style.visibility = 'hidden'; }); }").GetAwaiter().GetResult(); } catch { }
+  43821:                                 Task.Delay(random2.Next(100, 500)).Wait();
+  43822:                                 string status19 = "Typing irctc password...";
+  43823:                                 updTStatus.BeginInvoke(1, status19, tCntrlName, null, null);
+  43824:                                 try
+  43825:                                 {
+  43826:                                     int num14 = 5;
+  43827:                                     string text79 = "input[formcontrolname='password']";
+  43828:                                     string selector3 = text79;
+  43829:                                     string iRCTC_PWD = class3_0.IRCTC_PWD;
+  43830:                                     for (int j = 0; j < num14; j++)
+  43831:                                     {
+  43832:                                         IPage page5 = this.page;
+  43833:                                         string cssSelectorToFind5 = "input[formcontrolname='password']";
+  43834:                                         HumanTypeAsync(page5, cssSelectorToFind5, class3_0.IRCTC_PWD);
+  43835:                                         Thread.Sleep(300);
+  43836:                                         if (!(this.page.Locator(selector3).InputValueAsync().GetAwaiter()
+  43837:                                             .GetResult() == iRCTC_PWD))
+  43838:                                         {
+  43839:                                             Task.Delay(random2.Next(100, 500)).Wait();
+  43840:                                             continue;
+  43841:                                         }
+  43842:                                         break;
+  43843:                                     }
+  43844:                                 }
+  43845:                                 catch
+  43846:                                 {
+  43847:                                 }
+  43848:                                 Task.Delay(random2.Next(1000, 2000)).Wait();
+---
+### HIT @ 48641: humanMouseClicker.HumanLikeClickWithRandomApproach_Play(val12, By.CssSelector(text100));
+  48627: //                                        {
+  48628: //                                            Task.Delay(random2.Next(100, 500)).Wait();
+  48629: //                                            continue;
+  48630: //                                        }
+  48631: //                                        break;
+  48632: //                                    }
+  48633: //                                }
+  48634: //                                catch
+  48635: //                                {
+  48636: //                                }
+  48637:                                 try
+  48638:                                 {
+  48639:                                     IPage val12 = page;
+  48640:                                     string text100 = "button.search_btn.train_Search.train_Search_custom_hover";
+  48641:                                     humanMouseClicker.HumanLikeClickWithRandomApproach_Play(val12, By.CssSelector(text100));
+  48642:                                 }
+  48643:                                 catch
+  48644:                                 {
+  48645:                                 }
+  48646:                                 try { page.Dialog += async (_, d) => { try { await d.AcceptAsync(); } catch { } }; } catch { }
+  48647:                                 try { page.EvaluateAsync("() => { const b = [...document.querySelectorAll('button')].find(x => x.offsetParent && x.textContent.trim().toUpperCase() === 'OK'); if (b) b.click(); }").GetAwaiter().GetResult(); } catch { }
+  48648:                                 string status18 = "Login Manually On Browser..";
+  48649:                                 response = "";
+  48650:                                 try
+  48651:                                 {
+  48652:                                     int num13 = 5;
+  48653:                                     string text78 = "input[formcontrolname='userid']";
+  48654:                                     string selector2 = text78;
+  48655:                                         Task.Delay(_vcRnd.Next(250, 500)).Wait();
+---
+### HIT @ 48691: HumanTypeAsync(page5, cssSelectorToFind5, class3_0.IRCTC_PWD);
+  48677:                                     try { page.EvaluateAsync("() => { document.querySelectorAll('span,div,p,label,small').forEach(el => { if (!el.children.length && el.textContent && el.textContent.trim().toLowerCase().startsWith('please enter valid user id')) el.style.visibility = 'hidden'; }); }").GetAwaiter().GetResult(); } catch { }
+  48678:                                 Task.Delay(random2.Next(100, 500)).Wait();
+  48679:                                 string status19 = "Typing irctc password...";
+  48680:                                 updTStatus.BeginInvoke(1, status19, tCntrlName, null, null);
+  48681:                                 try
+  48682:                                 {
+  48683:                                     int num14 = 5;
+  48684:                                     string text79 = "input[formcontrolname='password']";
+  48685:                                     string selector3 = text79;
+  48686:                                     string iRCTC_PWD = class3_0.IRCTC_PWD;
+  48687:                                     for (int j = 0; j < num14; j++)
+  48688:                                     {
+  48689:                                         IPage page5 = this.page;
+  48690:                                         string cssSelectorToFind5 = "input[formcontrolname='password']";
+  48691:                                         HumanTypeAsync(page5, cssSelectorToFind5, class3_0.IRCTC_PWD);
+  48692:                                         Thread.Sleep(300);
+  48693:                                         if (!(this.page.Locator(selector3).InputValueAsync().GetAwaiter()
+  48694:                                             .GetResult() == iRCTC_PWD))
+  48695:                                         {
+  48696:                                             Task.Delay(random2.Next(100, 500)).Wait();
+  48697:                                             continue;
+  48698:                                         }
+  48699:                                         break;
+  48700:                                     }
+  48701:                                 }
+  48702:                                 catch
+  48703:                                 {
+  48704:                                 }
+  48705:                                 Task.Delay(random2.Next(1000, 2000)).Wait();
+---
+### HIT @ 55845: array23[2] = newCaptcha.Base64Encode(class3_0.IRCTC_PWD);
+  55831:                     text62 = "NA";
+  55832:                     bool flag16 = true;
+  55833:                     if (flag16)
+  55834:                     {
+  55835:                         DateTime.UtcNow.AddMinutes(5.0);
+  55836:                         DateTime dateTime4 = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+  55837:                         long num15 = (long)(DateTime.UtcNow - dateTime4).TotalMilliseconds;
+  55838:                         string text82 = text62;
+  55839:                         string text83 = class3_0._greq;
+  55840:                         string text84 = "AAAAAAAAAAAAAAAA";
+  55841:                         string substring = (text82 + text83 + text84).Substring(0, 16);
+  55842:                         string[] array23 = new string[5] { class3_0.IRCTC_ID, null, null, null, null };
+  55843:                         string text85 = "#UP#";
+  55844:                         array23[1] = text85;
+  55845:                         array23[2] = newCaptcha.Base64Encode(class3_0.IRCTC_PWD);
+  55846:                         string text86 = "#UP#";
+  55847:                         array23[3] = text86;
+  55848:                         array23[4] = num15.ToString();
+  55849:                         string text87 = encrypt(string.Concat(array23), substring);
+  55850:                         string requestUrl2 = "https://www.contents.irctc.co.in/authprovider/webmtoken";
+  55851:                         RequestUrl = requestUrl2;
+  55852:                         string[] array24 = new string[7];
+  55853:                         string text88 = "grant_type=password&data=";
+  55854:                         array24[0] = text88;
+  55855:                         array24[1] = text87;
+  55856:                         string text89 = "&encodedPwd=true&captcha=";
+  55857:                         array24[2] = text89;
+  55858:                         array24[3] = text62;
+  55859:                         string text90 = "&uid=";
+---
+### HIT @ 55868: byte[] bytes = uTF.GetBytes(iRCTC_ID + text92 + class3_0.IRCTC_PWD);
+  55854:                         array24[0] = text88;
+  55855:                         array24[1] = text87;
+  55856:                         string text89 = "&encodedPwd=true&captcha=";
+  55857:                         array24[2] = text89;
+  55858:                         array24[3] = text62;
+  55859:                         string text90 = "&uid=";
+  55860:                         array24[4] = text90;
+  55861:                         array24[5] = greq;
+  55862:                         string text91 = "&otpLogin=false&lso=";
+  55863:                         array24[6] = text91;
+  55864:                         postdata = string.Concat(array24);
+  55865:                         Encoding uTF = Encoding.UTF8;
+  55866:                         string iRCTC_ID = class3_0.IRCTC_ID;
+  55867:                         string text92 = ":";
+  55868:                         byte[] bytes = uTF.GetBytes(iRCTC_ID + text92 + class3_0.IRCTC_PWD);
+  55869:                         _Authrization = Convert.ToBase64String(bytes);
+  55870:                         string variable3 = "clientID";
+  55871:                         Environment.GetEnvironmentVariable(variable3, EnvironmentVariableTarget.Process);
+  55872:                         num7 = 0;
+  55873:                         while (true)
+  55874:                         {
+  55875:                         IL_2244:
+  55876:                             if (isAPP)
+  55877:                             {
+  55878:                                 string text93 = "hgty7h65j78ktgwqwq";
+  55879:                                 sensor_EncKey = text93;
+  55880:                                 string variable4 = "clientID";
+  55881:                                 clientID = Environment.GetEnvironmentVariable(variable4, EnvironmentVariableTarget.Process);
+  55882:                                 if (string.IsNullOrEmpty(sensor_data))
+---
+### HIT @ 59806: array23[2] = newCaptcha.Base64Encode(class3_0.IRCTC_PWD);
+  59792:                     text62 = "NA";
+  59793:                     bool flag16 = true;
+  59794:                     if (flag16)
+  59795:                     {
+  59796:                         DateTime.UtcNow.AddMinutes(5.0);
+  59797:                         DateTime dateTime4 = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+  59798:                         long num15 = (long)(DateTime.UtcNow - dateTime4).TotalMilliseconds;
+  59799:                         string text82 = text62;
+  59800:                         string text83 = class3_0._greq;
+  59801:                         string text84 = "AAAAAAAAAAAAAAAA";
+  59802:                         string substring = (text82 + text83 + text84).Substring(0, 16);
+  59803:                         string[] array23 = new string[5] { class3_0.IRCTC_ID, null, null, null, null };
+  59804:                         string text85 = "#UP#";
+  59805:                         array23[1] = text85;
+  59806:                         array23[2] = newCaptcha.Base64Encode(class3_0.IRCTC_PWD);
+  59807:                         string text86 = "#UP#";
+  59808:                         array23[3] = text86;
+  59809:                         array23[4] = num15.ToString();
+  59810:                         string text87 = encrypt(string.Concat(array23), substring);
+  59811:                         string requestUrl2 = "https://www.contents.irctc.co.in/authprovider/webmtoken";
+  59812:                         RequestUrl = requestUrl2;
+  59813:                         string[] array24 = new string[7];
+  59814:                         string text88 = "grant_type=password&data=";
+  59815:                         array24[0] = text88;
+  59816:                         array24[1] = text87;
+  59817:                         string text89 = "&encodedPwd=true&captcha=";
+  59818:                         array24[2] = text89;
+  59819:                         array24[3] = text62;
+  59820:                         string text90 = "&uid=";
+---
+### HIT @ 59829: byte[] bytes = uTF.GetBytes(iRCTC_ID + text92 + class3_0.IRCTC_PWD);
+  59815:                         array24[0] = text88;
+  59816:                         array24[1] = text87;
+  59817:                         string text89 = "&encodedPwd=true&captcha=";
+  59818:                         array24[2] = text89;
+  59819:                         array24[3] = text62;
+  59820:                         string text90 = "&uid=";
+  59821:                         array24[4] = text90;
+  59822:                         array24[5] = greq;
+  59823:                         string text91 = "&otpLogin=false&lso=";
+  59824:                         array24[6] = text91;
+  59825:                         postdata = string.Concat(array24);
+  59826:                         Encoding uTF = Encoding.UTF8;
+  59827:                         string iRCTC_ID = class3_0.IRCTC_ID;
+  59828:                         string text92 = ":";
+  59829:                         byte[] bytes = uTF.GetBytes(iRCTC_ID + text92 + class3_0.IRCTC_PWD);
+  59830:                         _Authrization = Convert.ToBase64String(bytes);
+  59831:                         string variable3 = "clientID";
+  59832:                         Environment.GetEnvironmentVariable(variable3, EnvironmentVariableTarget.Process);
+  59833:                         num7 = 0;
+  59834:                         while (true)
+  59835:                         {
+  59836:                         IL_2244:
+  59837:                             if (isAPP)
+  59838:                             {
+  59839:                                 string text93 = "hgty7h65j78ktgwqwq";
+  59840:                                 sensor_EncKey = text93;
+  59841:                                 string variable4 = "clientID";
+  59842:                                 clientID = Environment.GetEnvironmentVariable(variable4, EnvironmentVariableTarget.Process);
+  59843:                                 if (string.IsNullOrEmpty(sensor_data))
+---
+### HIT @ 65589: humanMouseClicker.HumanLikeClickWithRandomApproach_Play(page7, By.CssSelector(cssSelectorToFind11));
+  65575:                         Task.Delay(random2.Next(100, 1300)).Wait();
+  65576:                         int r = 0;
+  65577:                         response = "";
+  65578:                         while (true)
+  65579:                         {
+  65580:                             if (!flag14)
+  65581:                             {
+  65582:                                 lock (object_Click)
+  65583:                                 {
+  65584:                                     r++;
+  65585:                                     try
+  65586:                                     {
+  65587:                                         IPage page7 = this.page;
+  65588:                                         string cssSelectorToFind11 = "button.search_btn.train_Search.train_Search_custom_hover";
+  65589:                                         humanMouseClicker.HumanLikeClickWithRandomApproach_Play(page7, By.CssSelector(cssSelectorToFind11));
+  65590:                                     }
+  65591:                                     catch
+  65592:                                     {
+  65593:                                     }
+  65594:                                 }
+  65595:                                 string status21 = "Synchronising Login Response...";
+  65596:                                 flag14 = WaitForResponselogin();
+  65597:                             }
+  65598:                             else
+  65599:                             {
+  65600:                                 UndetectedChromeDriver undetectedChromeDriver6 = driver;
+  65601:                                 string cssSelectorToFind12 = "button.search_btn.train_Search.train_Search_custom_hover";
+  65602:                                 IWebElement element2 = undetectedChromeDriver6.FindElement(By.CssSelector(cssSelectorToFind12));
+  65603:                                 WebDriverNew webDriverNew4 = chrome;
+---

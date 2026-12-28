@@ -1,0 +1,141 @@
+5466: result = IRCTC_WEB_Login_Edge_1(control_2, rectangle_1, TktName, string_87, string_88, tCntrlName, ref string_90, bool_63, bool_64, bool_65, int_Slot, updTStatus, string_91, token);
+5471: result = IRCTC_WEB_Login_brave_1(control_2, rectangle_1, TktName, string_87, string_88, tCntrlName, ref string_90, bool_63, bool_64, bool_65, int_Slot, updTStatus, string_91, token);
+5489: result = IRCTC_WEB_Login_Edge_2(control_2, rectangle_1, TktName, string_87, string_88, tCntrlName, ref string_90, bool_63, bool_64, bool_65, int_Slot, updTStatus, string_91, token);
+5494: result = IRCTC_WEB_Login_brave_2(control_2, rectangle_1, TktName, string_87, string_88, tCntrlName, ref string_90, bool_63, bool_64, bool_65, int_Slot, updTStatus, string_91, token);
+5502: result = IRCTC_WEB_pay_chrome_3(control_2, rectangle_1, TktName, string_87, string_88, tCntrlName, ref string_90, bool_63, bool_64, bool_65, int_Slot, updTStatus, string_91, token);
+5512: result = IRCTC_WEB_Login_Edge_3(control_2, rectangle_1, TktName, string_87, string_88, tCntrlName, ref string_90, bool_63, bool_64, bool_65, int_Slot, updTStatus, string_91, token);
+5521: result = IRCTC_WEB_Login_brave_3(control_2, rectangle_1, TktName, string_87, string_88, tCntrlName, ref string_90, bool_63, bool_64, bool_65, int_Slot, updTStatus, string_91, token);
+6039: private void CursorShowAsync(IPage page)
+6055: private void CursorMoveAsync(IPage page, double x, double y)
+6080: private void HumanClickPointAsync(IPage page, double x, double y)
+6082: CursorShowAsync(page);
+6094: private void HumanTypeAsync(IPage page, string cssSelector, string text)
+6101: if (b != null) HumanClickPointAsync(page, b.X + b.Width / 2.0, b.Y + b.Height / 2.0);
+6135: private bool IRCTC_WEB_pay_chrome_3(Control control_2, Rectangle rectangle_1, string TktName, string string_87, string string_88, string tCntrlName, ref string string_90, bool bool_63, bool bool_64, bool bool_65, int int_Slot, UpdateTStatus updTStatus, string string_91, CancellationToken token)
+6927: CursorShowAsync(page);
+6951: if (eb != null) HumanClickPointAsync(page, eb.X + eb.Width / 2.0, eb.Y + eb.Height / 2.0);
+6978: if (ob != null) HumanClickPointAsync(page, ob.X + ob.Width / 2.0, ob.Y + ob.Height / 2.0);
+6989: foreach (string cand in new string[] { "#loginStart", "a.loginText", "a[href*='login']", "//header//a[.//img]", "//nav//a[.//img]" })
+7002: if (ib != null) HumanClickPointAsync(page, ib.X + ib.Width / 2.0, ib.Y + ib.Height / 2.0);
+7085: //                                    string text91 = "input[formcontrolname='password']";
+7091: //                                        string text93 = "input[formcontrolname='password']";
+7108: string text100 = "button.search_btn.train_Search.train_Search_custom_hover";
+7128: HumanTypeAsync(val6, text90, class3_0.IRCTC_ID);
+7149: string text91 = "input[formcontrolname='password']";
+7155: string text93 = "input[formcontrolname='password']";
+7156: HumanTypeAsync(val7, text93, class3_0.IRCTC_PWD);
+7184: string text100 = "button.search_btn.train_Search.train_Search_custom_hover";
+7242: string text101 = "button.search_btn.train_Search.train_Search_custom_hover";
+11711: private bool IRCTC_WEB_Login_Edge_3(Control control_2, Rectangle rectangle_1, string TktName, string string_87, string string_88, string tCntrlName, ref string string_90, bool bool_63, bool bool_64, bool bool_65, int int_Slot, UpdateTStatus updTStatus, string string_91, CancellationToken token)
+12506: CursorShowAsync(val);
+12530: if (eb != null) HumanClickPointAsync(val, eb.X + eb.Width / 2.0, eb.Y + eb.Height / 2.0);
+12557: if (ob != null) HumanClickPointAsync(val, ob.X + ob.Width / 2.0, ob.Y + ob.Height / 2.0);
+12568: foreach (string cand in new string[] { "#loginStart", "a.loginText", "a[href*='login']", "//header//a[.//img]", "//nav//a[.//img]" })
+12581: if (ib != null) HumanClickPointAsync(val, ib.X + ib.Width / 2.0, ib.Y + ib.Height / 2.0);
+12663: //                                    string text91 = "input[formcontrolname='password']";
+12669: //                                        string text93 = "input[formcontrolname='password']";
+12686: string text100 = "button.search_btn.train_Search.train_Search_custom_hover";
+12706: HumanTypeAsync(val6, text90, class3_0.IRCTC_ID);
+12727: string text92 = "input[formcontrolname='password']";
+12733: string text94 = "input[formcontrolname='password']";
+12734: HumanTypeAsync(val8, text94, class3_0.IRCTC_PWD);
+12762: string text103 = "button.search_btn.train_Search.train_Search_custom_hover";
+12819: string text104 = "button.search_btn.train_Search.train_Search_custom_hover";
+17882: private bool IRCTC_WEB_Login_Edge_1(Control control_2, Rectangle rectangle_1, string TktName, string string_87, string string_88, string tCntrlName, ref string string_90, bool bool_63, bool bool_64, bool bool_65, int int_Slot, UpdateTStatus updTStatus, string string_91, CancellationToken token)
+18694: CursorShowAsync(page);
+18718: if (eb != null) HumanClickPointAsync(page, eb.X + eb.Width / 2.0, eb.Y + eb.Height / 2.0);
+18745: if (ob != null) HumanClickPointAsync(page, ob.X + ob.Width / 2.0, ob.Y + ob.Height / 2.0);
+18756: foreach (string cand in new string[] { "#loginStart", "a.loginText", "a[href*='login']", "//header//a[.//img]", "//nav//a[.//img]" })
+18769: if (ib != null) HumanClickPointAsync(page, ib.X + ib.Width / 2.0, ib.Y + ib.Height / 2.0);
+18852: //                                    string text91 = "input[formcontrolname='password']";
+18858: //                                        string text93 = "input[formcontrolname='password']";
+18875: string text100 = "button.search_btn.train_Search.train_Search_custom_hover";
+18895: HumanTypeAsync(page3, cssSelectorToFind3, class3_0.IRCTC_ID);
+18917: string text79 = "input[formcontrolname='password']";
+18923: string cssSelectorToFind5 = "input[formcontrolname='password']";
+18924: HumanTypeAsync(page5, cssSelectorToFind5, class3_0.IRCTC_PWD);
+18952: string cssSelectorToFind11 = "button.search_btn.train_Search.train_Search_custom_hover";
+19012: string cssSelectorToFind12 = "button.search_btn.train_Search.train_Search_custom_hover";
+23002: private bool IRCTC_WEB_Login_Edge_2(Control control_2, Rectangle rectangle_1, string TktName, string string_87, string string_88, string tCntrlName, ref string string_90, bool bool_63, bool bool_64, bool bool_65, int int_Slot, UpdateTStatus updTStatus, string string_91, CancellationToken token)
+23791: CursorShowAsync(page);
+23815: if (eb != null) HumanClickPointAsync(page, eb.X + eb.Width / 2.0, eb.Y + eb.Height / 2.0);
+23842: if (ob != null) HumanClickPointAsync(page, ob.X + ob.Width / 2.0, ob.Y + ob.Height / 2.0);
+23853: foreach (string cand in new string[] { "#loginStart", "a.loginText", "a[href*='login']", "//header//a[.//img]", "//nav//a[.//img]" })
+23866: if (ib != null) HumanClickPointAsync(page, ib.X + ib.Width / 2.0, ib.Y + ib.Height / 2.0);
+23949: //                                    string text91 = "input[formcontrolname='password']";
+23955: //                                        string text93 = "input[formcontrolname='password']";
+23972: string text100 = "button.search_btn.train_Search.train_Search_custom_hover";
+23992: HumanTypeAsync(page3, cssSelectorToFind3, class3_0.IRCTC_ID);
+24014: string text79 = "input[formcontrolname='password']";
+24020: string cssSelectorToFind5 = "input[formcontrolname='password']";
+24021: HumanTypeAsync(page5, cssSelectorToFind5, class3_0.IRCTC_PWD);
+24048: string cssSelectorToFind11 = "button.search_btn.train_Search.train_Search_custom_hover";
+24108: string cssSelectorToFind12 = "button.search_btn.train_Search.train_Search_custom_hover";
+28929: HumanTypeAsync(page3, cssSelectorToFind3, class3_0.IRCTC_ID);
+28949: string text79 = "input[formcontrolname='password']";
+28955: string cssSelectorToFind5 = "input[formcontrolname='password']";
+28956: HumanTypeAsync(page5, cssSelectorToFind5, class3_0.IRCTC_PWD);
+28983: string cssSelectorToFind11 = "button.search_btn.train_Search.train_Search_custom_hover";
+29043: string cssSelectorToFind12 = "button.search_btn.train_Search.train_Search_custom_hover";
+33824: //                                    string text79 = "input[formcontrolname='password']";
+33830: //                                        string cssSelectorToFind5 = "input[formcontrolname='password']";
+33849: string cssSelectorToFind11 = "button.search_btn.train_Search.train_Search_custom_hover";
+33869: HumanTypeAsync(page3, cssSelectorToFind3, class3_0.IRCTC_ID);
+33890: string text79 = "input[formcontrolname='password']";
+33896: string cssSelectorToFind5 = "input[formcontrolname='password']";
+33897: HumanTypeAsync(page5, cssSelectorToFind5, class3_0.IRCTC_PWD);
+33924: string cssSelectorToFind11 = "button.search_btn.train_Search.train_Search_custom_hover";
+33984: string cssSelectorToFind12 = "button.search_btn.train_Search.train_Search_custom_hover";
+37970: private bool IRCTC_WEB_Login_brave_1(Control control_2, Rectangle rectangle_1, string TktName, string string_87, string string_88, string tCntrlName, ref string string_90, bool bool_63, bool bool_64, bool bool_65, int int_Slot, UpdateTStatus updTStatus, string string_91, CancellationToken token)
+38750: CursorShowAsync(page);
+38774: if (eb != null) HumanClickPointAsync(page, eb.X + eb.Width / 2.0, eb.Y + eb.Height / 2.0);
+38801: if (ob != null) HumanClickPointAsync(page, ob.X + ob.Width / 2.0, ob.Y + ob.Height / 2.0);
+38812: foreach (string cand in new string[] { "#loginStart", "a.loginText", "a[href*='login']", "//header//a[.//img]", "//nav//a[.//img]" })
+38825: if (ib != null) HumanClickPointAsync(page, ib.X + ib.Width / 2.0, ib.Y + ib.Height / 2.0);
+38908: //                                    string text91 = "input[formcontrolname='password']";
+38914: //                                        string text93 = "input[formcontrolname='password']";
+38931: string text100 = "button.search_btn.train_Search.train_Search_custom_hover";
+38954: HumanTypeAsync(page3, cssSelectorToFind3, class3_0.IRCTC_ID);
+38975: string text79 = "input[formcontrolname='password']";
+38981: string cssSelectorToFind5 = "input[formcontrolname='password']";
+38982: HumanTypeAsync(page5, cssSelectorToFind5, class3_0.IRCTC_PWD);
+39005: string cssSelectorToFind = "button.search_btn.train_Search.train_Search_custom_hover";
+39032: string cssSelectorToFind12 = "button.search_btn.train_Search.train_Search_custom_hover";
+42822: private bool IRCTC_WEB_Login_brave_2(Control control_2, Rectangle rectangle_1, string TktName, string string_87, string string_88, string tCntrlName, ref string string_90, bool bool_63, bool bool_64, bool bool_65, int int_Slot, UpdateTStatus updTStatus, string string_91, CancellationToken token)
+43602: CursorShowAsync(page);
+43626: if (eb != null) HumanClickPointAsync(page, eb.X + eb.Width / 2.0, eb.Y + eb.Height / 2.0);
+43653: if (ob != null) HumanClickPointAsync(page, ob.X + ob.Width / 2.0, ob.Y + ob.Height / 2.0);
+43664: foreach (string cand in new string[] { "#loginStart", "a.loginText", "a[href*='login']", "//header//a[.//img]", "//nav//a[.//img]" })
+43677: if (ib != null) HumanClickPointAsync(page, ib.X + ib.Width / 2.0, ib.Y + ib.Height / 2.0);
+43760: //                                    string text91 = "input[formcontrolname='password']";
+43766: //                                        string text93 = "input[formcontrolname='password']";
+43783: string text100 = "button.search_btn.train_Search.train_Search_custom_hover";
+43806: HumanTypeAsync(page3, cssSelectorToFind3, class3_0.IRCTC_ID);
+43827: string text79 = "input[formcontrolname='password']";
+43833: string cssSelectorToFind5 = "input[formcontrolname='password']";
+43834: HumanTypeAsync(page5, cssSelectorToFind5, class3_0.IRCTC_PWD);
+43857: string cssSelectorToFind = "button.search_btn.train_Search.train_Search_custom_hover";
+43884: string cssSelectorToFind12 = "button.search_btn.train_Search.train_Search_custom_hover";
+47679: private bool IRCTC_WEB_Login_brave_3(Control control_2, Rectangle rectangle_1, string TktName, string string_87, string string_88, string tCntrlName, ref string string_90, bool bool_63, bool bool_64, bool bool_65, int int_Slot, UpdateTStatus updTStatus, string string_91, CancellationToken token)
+48459: CursorShowAsync(page);
+48483: if (eb != null) HumanClickPointAsync(page, eb.X + eb.Width / 2.0, eb.Y + eb.Height / 2.0);
+48510: if (ob != null) HumanClickPointAsync(page, ob.X + ob.Width / 2.0, ob.Y + ob.Height / 2.0);
+48521: foreach (string cand in new string[] { "#loginStart", "a.loginText", "a[href*='login']", "//header//a[.//img]", "//nav//a[.//img]" })
+48534: if (ib != null) HumanClickPointAsync(page, ib.X + ib.Width / 2.0, ib.Y + ib.Height / 2.0);
+48617: //                                    string text91 = "input[formcontrolname='password']";
+48623: //                                        string text93 = "input[formcontrolname='password']";
+48640: string text100 = "button.search_btn.train_Search.train_Search_custom_hover";
+48663: HumanTypeAsync(page3, cssSelectorToFind3, class3_0.IRCTC_ID);
+48684: string text79 = "input[formcontrolname='password']";
+48690: string cssSelectorToFind5 = "input[formcontrolname='password']";
+48691: HumanTypeAsync(page5, cssSelectorToFind5, class3_0.IRCTC_PWD);
+48714: string cssSelectorToFind = "button.search_btn.train_Search.train_Search_custom_hover";
+48741: string cssSelectorToFind12 = "button.search_btn.train_Search.train_Search_custom_hover";
+65505: string text79 = "input[formcontrolname='password']";
+65513: string cssSelectorToFind5 = "input[formcontrolname='password']";
+65519: string cssSelectorToFind6 = "input[formcontrolname='password']";
+65588: string cssSelectorToFind11 = "button.search_btn.train_Search.train_Search_custom_hover";
+65601: string cssSelectorToFind12 = "button.search_btn.train_Search.train_Search_custom_hover";
+76714: string text8 = "KeyExchangeAlgorithm: ";
+76715: string text9 = sslStream.KeyExchangeAlgorithm.ToString();
+76717: Console.WriteLine(text8 + text9 + text10 + sslStream.KeyExchangeStrength);

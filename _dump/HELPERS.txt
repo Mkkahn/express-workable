@@ -1,0 +1,535 @@
+===== CLICKRANDOM 282 =====
+282:     internal void HumanLikeClickWithRandomApproach_Play(IPage page, By locator)
+283: 	{
+284: 		try
+285: 		{
+286: 			string text = locator.ToString();
+287: 			string oldValue = "By.CssSelector: ";
+288: 			string text2 = text.Replace(oldValue, "");
+289: 			IElementHandle result = page.QuerySelectorAsync(text2).GetAwaiter().GetResult();
+290: 			if (result == null)
+291: 			{
+292: 				string text3 = "Element not found: ";
+293: 				Console.WriteLine(text3 + text2);
+294: 				return;
+295: 			}
+296: 			POINT accurateScreenCoordinates_Play = GetAccurateScreenCoordinates_Play(page, result);
+297: 			int x = accurateScreenCoordinates_Play.X;
+298: 			int y = accurateScreenCoordinates_Play.Y;
+299: 			GetCursorPos(out var lpPoint);
+300: 			VerifyCoordinates_Play(page, result, x, y);
+301: 			HumanMoveToPosition(lpPoint.X, lpPoint.Y, x, y);
+302: 			GetCursorPos(out var _);
+303: 			Thread.Sleep(rnd.Next(100, 250));
+304: 			if (IsElementUnderCursor_Play(page, result, x, y))
+305: 			{
+306: 				mouse_event(2, x, y, 0, 0);
+307: 				Thread.Sleep(rnd.Next(30, 100));
+308: 				mouse_event(4, x, y, 0, 0);
+309: 			}
+310: 			else
+311: 			{
+312: 				string expression = "el => el.click()";
+313: 				page.EvaluateAsync(expression, result).GetAwaiter().GetResult();
+314: 			}
+315: 		}
+316: 		catch
+317: 		{
+318: 			try
+319: 			{
+320: 				string text4 = locator.ToString();
+321: 				string oldValue2 = "By.CssSelector: ";
+322: 				string selector = text4.Replace(oldValue2, "");
+323: 				IElementHandle result2 = page.QuerySelectorAsync(selector).GetAwaiter().GetResult();
+324: 				if (result2 != null)
+325: 				{
+326: 					string expression2 = "el => el.click()";
+327: 					page.EvaluateAsync(expression2, result2).GetAwaiter().GetResult();
+328: 				}
+329: 			}
+330: 			catch
+331: 			{
+332: 			}
+333: 		}
+334: 	}
+335: 
+336: 	[DllImport("user32.dll")]
+337: 	public static extern void keybd_event(byte bVk, byte bScan, int dwFlags, int dwExtraInfo);
+338: 
+339: 	internal void HumanLikeClickAndPaste(IWebDriver driver, By locator, string text)
+340: 	{
+341: 		try
+342: 		{
+343: 			IWebElement webElement = driver.FindElement(locator);
+344: 			IJavaScriptExecutor javaScriptExecutor = (IJavaScriptExecutor)driver;
+345: 			POINT accurateScreenCoordinates = GetAccurateScreenCoordinates(driver, webElement);
+346: 			int x = accurateScreenCoordinates.X;
+347: 			int y = accurateScreenCoordinates.Y;
+348: 			GetCursorPos(out var lpPoint);
+349: 			VerifyCoordinates(driver, webElement, x, y);
+350: 			HumanMoveToPosition(lpPoint.X, lpPoint.Y, x, y);
+351: 			GetCursorPos(out var _);
+===== SELECTQUOTA 1172 =====
+1172:     internal bool SelectQuotaRealMouse_Play(IPage page, string dropdownSelector, string optionText, int timeout = 10000)
+1173:     {
+1174:         try
+1175:         {
+1176:             ILocator first = page.Locator(dropdownSelector, (PageLocatorOptions)null).First;
+1177:             first.WaitForAsync(new LocatorWaitForOptions
+1178:             {
+1179:                 State = (WaitForSelectorState)2,
+1180:                 Timeout = timeout
+1181:             }).GetAwaiter().GetResult();
+1182:             first.EvaluateAsync("\r\n            el => {\r\n                el.scrollIntoView({\r\n                    behavior: 'instant',\r\n                    block: 'center',\r\n                    inline: 'center'\r\n                });\r\n            }\r\n        ", (object)null, (LocatorEvaluateOptions)null).GetAwaiter().GetResult();
+1183:             Thread.Sleep(500);
+1184:             LocatorBoundingBoxResult result = first.BoundingBoxAsync((LocatorBoundingBoxOptions)null).GetAwaiter().GetResult();
+1185:             if (result == null)
+1186:             {
+1187:                 Console.WriteLine("Quota field BoundingBox not found.");
+1188:                 return false;
+1189:             }
+1190:             float num = result.X + result.Width / 2f;
+1191:             float num2 = result.Y + result.Height / 2f;
+1192:             Console.WriteLine($"Quota Field => X:{num} Y:{num2}");
+1193:             page.Mouse.MoveAsync(num, num2, new MouseMoveOptions
+1194:             {
+1195:                 Steps = 25
+1196:             }).GetAwaiter().GetResult();
+1197:             Thread.Sleep(rnd.Next(180, 350));
+1198:             page.Mouse.DownAsync((MouseDownOptions)null).GetAwaiter().GetResult();
+1199:             Thread.Sleep(rnd.Next(60, 130));
+1200:             page.Mouse.UpAsync((MouseUpOptions)null).GetAwaiter().GetResult();
+1201:             Thread.Sleep(rnd.Next(500, 800));
+1202:             ILocator last = page.Locator(".ui-dropdown-panel:visible, .p-dropdown-panel:visible, .p-select-overlay:visible", (PageLocatorOptions)null).Last;
+1203:             last.WaitForAsync(new LocatorWaitForOptions
+1204:             {
+1205:                 State = (WaitForSelectorState)2,
+1206:                 Timeout = timeout
+1207:             }).GetAwaiter().GetResult();
+1208:             Thread.Sleep(300);
+1209:             ILocator val = last.Locator("li[role='option'], [role='option'], .ui-dropdown-item, .p-dropdown-item, .p-select-option", (LocatorLocatorOptions)null);
+1210:             int result2 = val.CountAsync().GetAwaiter().GetResult();
+1211:             ILocator val2 = null;
+1212:             for (int i = 0; i < result2; i++)
+1213:             {
+1214:                 ILocator val3 = val.Nth(i);
+1215:                 try
+1216:                 {
+1217:                     if (val3.IsVisibleAsync((LocatorIsVisibleOptions)null).GetAwaiter().GetResult())
+1218:                     {
+1219:                         string text = val3.InnerTextAsync((LocatorInnerTextOptions)null).GetAwaiter().GetResult()
+1220:                             .Trim();
+1221:                         Console.WriteLine("Quota Option: [" + text + "]");
+1222:                         if (text.Equals(optionText.Trim(), StringComparison.OrdinalIgnoreCase))
+1223:                         {
+1224:                             val2 = val3;
+1225:                             break;
+1226:                         }
+1227:                     }
+1228:                 }
+1229:                 catch
+1230:                 {
+1231:                 }
+1232:             }
+1233:             if (val2 == null)
+1234:             {
+1235:                 Console.WriteLine("Quota option not found: " + optionText);
+1236:                 return false;
+1237:             }
+1238:             val2.ScrollIntoViewIfNeededAsync((LocatorScrollIntoViewIfNeededOptions)null).GetAwaiter().GetResult();
+1239:             Thread.Sleep(rnd.Next(150, 300));
+1240:             LocatorBoundingBoxResult result3 = val2.BoundingBoxAsync((LocatorBoundingBoxOptions)null).GetAwaiter().GetResult();
+1241:             if (result3 == null)
+1242:             {
+1243:                 Console.WriteLine("Quota option BoundingBox not found.");
+1244:                 return false;
+1245:             }
+1246:             float num3 = result3.X + result3.Width / 2f;
+1247:             float num4 = result3.Y + result3.Height / 2f;
+1248:             Console.WriteLine("Quota Option Click => " + $"{optionText} X:{num3} Y:{num4}");
+1249:             page.Mouse.MoveAsync(num3, num4, new MouseMoveOptions
+1250:             {
+1251:                 Steps = 25
+1252:             }).GetAwaiter().GetResult();
+1253:             Thread.Sleep(rnd.Next(180, 350));
+1254:             page.Mouse.DownAsync((MouseDownOptions)null).GetAwaiter().GetResult();
+1255:             Thread.Sleep(rnd.Next(60, 130));
+1256:             page.Mouse.UpAsync((MouseUpOptions)null).GetAwaiter().GetResult();
+1257:             Thread.Sleep(700);
+1258:             string text2 = first.InnerTextAsync((LocatorInnerTextOptions)null).GetAwaiter().GetResult()
+1259:                 .Trim();
+1260:             Console.WriteLine("Selected Quota: " + text2);
+1261:             if (text2.IndexOf(optionText.Trim(), StringComparison.OrdinalIgnoreCase) >= 0)
+1262:             {
+1263:                 return true;
+1264:             }
+1265:             Console.WriteLine("Quota select nahi hua, retry kar raha hoon...");
+1266:             Thread.Sleep(500);
+1267:             result = first.BoundingBoxAsync((LocatorBoundingBoxOptions)null).GetAwaiter().GetResult();
+1268:             if (result == null)
+1269:             {
+1270:                 return false;
+1271:             }
+1272:             num = result.X + result.Width / 2f + (float)rnd.Next(-3, 4);
+1273:             num2 = result.Y + result.Height / 2f + (float)rnd.Next(-2, 3);
+1274:             page.Mouse.MoveAsync(num, num2, new MouseMoveOptions
+1275:             {
+1276:                 Steps = 20
+1277:             }).GetAwaiter().GetResult();
+1278:             Thread.Sleep(200);
+1279:             page.Mouse.ClickAsync(num, num2, (MouseClickOptions)null).GetAwaiter().GetResult();
+1280:             Thread.Sleep(500);
+1281:             last = page.Locator(".ui-dropdown-panel:visible, .p-dropdown-panel:visible, .p-select-overlay:visible", (PageLocatorOptions)null).Last;
+1282:             last.WaitForAsync(new LocatorWaitForOptions
+1283:             {
+1284:                 State = (WaitForSelectorState)2,
+1285:                 Timeout = 3000f
+1286:             }).GetAwaiter().GetResult();
+1287:             val2 = last.Locator("li[role='option'], [role='option'], .ui-dropdown-item, .p-dropdown-item, .p-select-option", (LocatorLocatorOptions)null).Filter(new LocatorFilterOptions
+1288:             {
+1289:                 HasTextString = optionText
+1290:             }).First;
+1291:             val2.WaitForAsync(new LocatorWaitForOptions
+1292:             {
+1293:                 State = (WaitForSelectorState)2,
+1294:                 Timeout = 3000f
+1295:             }).GetAwaiter().GetResult();
+1296:             val2.ScrollIntoViewIfNeededAsync((LocatorScrollIntoViewIfNeededOptions)null).GetAwaiter().GetResult();
+1297:             Thread.Sleep(200);
+1298:             result3 = val2.BoundingBoxAsync((LocatorBoundingBoxOptions)null).GetAwaiter().GetResult();
+1299:             if (result3 == null)
+1300:             {
+1301:                 return false;
+1302:             }
+1303:             num3 = result3.X + result3.Width / 2f + (float)rnd.Next(-3, 4);
+1304:             num4 = result3.Y + result3.Height / 2f + (float)rnd.Next(-2, 3);
+1305:             page.Mouse.MoveAsync(num3, num4, new MouseMoveOptions
+1306:             {
+1307:                 Steps = 22
+1308:             }).GetAwaiter().GetResult();
+1309:             Thread.Sleep(rnd.Next(150, 300));
+1310:             page.Mouse.DownAsync((MouseDownOptions)null).GetAwaiter().GetResult();
+1311:             Thread.Sleep(rnd.Next(60, 120));
+1312:             page.Mouse.UpAsync((MouseUpOptions)null).GetAwaiter().GetResult();
+1313:             Thread.Sleep(700);
+1314:             text2 = first.InnerTextAsync((LocatorInnerTextOptions)null).GetAwaiter().GetResult()
+1315:                 .Trim();
+1316:             Console.WriteLine("Final Quota: " + text2);
+1317:             return text2.IndexOf(optionText.Trim(), StringComparison.OrdinalIgnoreCase) >= 0;
+1318:         }
+1319:         catch (Exception ex)
+1320:         {
+1321:             Console.WriteLine("SelectQuotaRealMouse_Play Error: " + ex.ToString());
+1322:             return false;
+1323:         }
+1324:     }
+1325: 
+1326:     internal bool SetDateHuman_Play(IPage page, string selector, string value, int timeout = 15000)
+1327:     {
+1328:         try
+1329:         {
+1330:             if (!DateTime.TryParseExact(value, "dd/MM/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out var result))
+1331:             {
+1332:                 Console.WriteLine("Invalid date: " + value);
+1333:                 return false;
+1334:             }
+1335:             Console.WriteLine("Target Date: " + result.ToString("dd/MM/yyyy"));
+1336:             ILocator first = page.Locator(selector, (PageLocatorOptions)null).First;
+1337:             first.WaitForAsync(new LocatorWaitForOptions
+1338:             {
+1339:                 State = (WaitForSelectorState)2,
+1340:                 Timeout = timeout
+1341:             }).GetAwaiter().GetResult();
+1342:             first.EvaluateAsync("\r\n            el => el.scrollIntoView({\r\n                behavior: 'instant',\r\n                block: 'center',\r\n                inline: 'center'\r\n            });\r\n        ", (object)null, (LocatorEvaluateOptions)null).GetAwaiter().GetResult();
+1343:             Thread.Sleep(400);
+1344:             LocatorBoundingBoxResult result2 = first.BoundingBoxAsync((LocatorBoundingBoxOptions)null).GetAwaiter().GetResult();
+1345:             if (result2 == null)
+1346:             {
+1347:                 Console.WriteLine("Date input box not found.");
+1348:                 return false;
+1349:             }
+1350:             float num = result2.X + result2.Width / 2f;
+1351:             float num2 = result2.Y + result2.Height / 2f;
+1352:             page.Mouse.MoveAsync(num, num2, new MouseMoveOptions
+1353:             {
+1354:                 Steps = 25
+1355:             }).GetAwaiter().GetResult();
+1356:             Thread.Sleep(rnd.Next(150, 350));
+1357:             page.Mouse.DownAsync((MouseDownOptions)null).GetAwaiter().GetResult();
+1358:             Thread.Sleep(rnd.Next(60, 120));
+1359:             page.Mouse.UpAsync((MouseUpOptions)null).GetAwaiter().GetResult();
+1360:             Thread.Sleep(700);
+1361:             ILocator last = page.Locator(".ui-datepicker:visible, .p-datepicker:visible", (PageLocatorOptions)null).Last;
+1362:             last.WaitForAsync(new LocatorWaitForOptions
+1363:             {
+1364:                 State = (WaitForSelectorState)2,
+1365:                 Timeout = 7000f
+1366:             }).GetAwaiter().GetResult();
+1367:             bool flag = false;
+1368:             for (int i = 1; i <= 36; i++)
+1369:             {
+1370:                 last = page.Locator(".ui-datepicker:visible, .p-datepicker:visible", (PageLocatorOptions)null).Last;
+1371:                 last.WaitForAsync(new LocatorWaitForOptions
+===== SETDATE 1326 =====
+1326:     internal bool SetDateHuman_Play(IPage page, string selector, string value, int timeout = 15000)
+1327:     {
+1328:         try
+1329:         {
+1330:             if (!DateTime.TryParseExact(value, "dd/MM/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out var result))
+1331:             {
+1332:                 Console.WriteLine("Invalid date: " + value);
+1333:                 return false;
+1334:             }
+1335:             Console.WriteLine("Target Date: " + result.ToString("dd/MM/yyyy"));
+1336:             ILocator first = page.Locator(selector, (PageLocatorOptions)null).First;
+1337:             first.WaitForAsync(new LocatorWaitForOptions
+1338:             {
+1339:                 State = (WaitForSelectorState)2,
+1340:                 Timeout = timeout
+1341:             }).GetAwaiter().GetResult();
+1342:             first.EvaluateAsync("\r\n            el => el.scrollIntoView({\r\n                behavior: 'instant',\r\n                block: 'center',\r\n                inline: 'center'\r\n            });\r\n        ", (object)null, (LocatorEvaluateOptions)null).GetAwaiter().GetResult();
+1343:             Thread.Sleep(400);
+1344:             LocatorBoundingBoxResult result2 = first.BoundingBoxAsync((LocatorBoundingBoxOptions)null).GetAwaiter().GetResult();
+1345:             if (result2 == null)
+1346:             {
+1347:                 Console.WriteLine("Date input box not found.");
+1348:                 return false;
+1349:             }
+1350:             float num = result2.X + result2.Width / 2f;
+1351:             float num2 = result2.Y + result2.Height / 2f;
+1352:             page.Mouse.MoveAsync(num, num2, new MouseMoveOptions
+1353:             {
+1354:                 Steps = 25
+1355:             }).GetAwaiter().GetResult();
+1356:             Thread.Sleep(rnd.Next(150, 350));
+1357:             page.Mouse.DownAsync((MouseDownOptions)null).GetAwaiter().GetResult();
+1358:             Thread.Sleep(rnd.Next(60, 120));
+1359:             page.Mouse.UpAsync((MouseUpOptions)null).GetAwaiter().GetResult();
+1360:             Thread.Sleep(700);
+1361:             ILocator last = page.Locator(".ui-datepicker:visible, .p-datepicker:visible", (PageLocatorOptions)null).Last;
+1362:             last.WaitForAsync(new LocatorWaitForOptions
+1363:             {
+1364:                 State = (WaitForSelectorState)2,
+1365:                 Timeout = 7000f
+1366:             }).GetAwaiter().GetResult();
+1367:             bool flag = false;
+1368:             for (int i = 1; i <= 36; i++)
+1369:             {
+1370:                 last = page.Locator(".ui-datepicker:visible, .p-datepicker:visible", (PageLocatorOptions)null).Last;
+1371:                 last.WaitForAsync(new LocatorWaitForOptions
+1372:                 {
+1373:                     State = (WaitForSelectorState)2,
+1374:                     Timeout = 5000f
+1375:                 }).GetAwaiter().GetResult();
+1376:                 string text = "";
+1377:                 try
+1378:                 {
+1379:                     ILocator first2 = last.Locator(".ui-datepicker-title, .p-datepicker-title", (LocatorLocatorOptions)null).First;
+1380:                     if (first2.CountAsync().GetAwaiter().GetResult() > 0)
+1381:                     {
+1382:                         text = first2.InnerTextAsync((LocatorInnerTextOptions)null).GetAwaiter().GetResult()
+1383:                             .Trim();
+1384:                     }
+1385:                 }
+1386:                 catch
+1387:                 {
+1388:                 }
+1389:                 if (string.IsNullOrWhiteSpace(text))
+1390:                 {
+1391:                     try
+1392:                     {
+1393:                         text = last.EvaluateAsync<string>("\r\n                            el => {\r\n                                let title =\r\n                                    el.querySelector(\r\n                                        '.ui-datepicker-title, .p-datepicker-title'\r\n                                    );\r\n\r\n                                return title\r\n                                    ? title.innerText.trim()\r\n                                    : '';\r\n                            }\r\n                        ", (object)null, (LocatorEvaluateOptions)null).GetAwaiter().GetResult();
+1394:                     }
+1395:                     catch
+1396:                     {
+1397:                     }
+1398:                 }
+1399:                 Console.WriteLine($"Month Attempt {i}: " + $"Current=[{text}] Target=[{result:MMMM yyyy}]");
+1400:                 DateTime result3;
+1401:                 bool flag2 = DateTime.TryParseExact(text, new string[2] { "MMMM yyyy", "MMM yyyy" }, CultureInfo.InvariantCulture, DateTimeStyles.None, out result3);
+1402:                 if (!flag2)
+1403:                 {
+1404:                     try
+1405:                     {
+1406:                         string result4 = last.InnerTextAsync((LocatorInnerTextOptions)null).GetAwaiter().GetResult();
+1407:                         string[] array = new string[12]
+1408:                         {
+1409:                         "January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+1410:                         "November", "December"
+1411:                         };
+1412:                         string[] array2 = array;
+1413:                         foreach (string value2 in array2)
+1414:                         {
+1415:                             if (result4.IndexOf(value2, StringComparison.OrdinalIgnoreCase) >= 0)
+1416:                             {
+1417:                                 string value3 = result.Year.ToString();
+1418:                                 if (result4.Contains(value3))
+1419:                                 {
+1420:                                     result3 = new DateTime(result.Year, Array.IndexOf(array, value2) + 1, 1);
+1421:                                     flag2 = true;
+1422:                                     break;
+1423:                                 }
+1424:                             }
+1425:                         }
+1426:                     }
+1427:                     catch
+1428:                     {
+1429:                     }
+1430:                 }
+1431:                 if (flag2 && result3.Year == result.Year && result3.Month == result.Month)
+1432:                 {
+1433:                     flag = true;
+1434:                     Console.WriteLine("Target month found: " + result.ToString("MMMM yyyy"));
+1435:                     break;
+1436:                 }
+1437:                 bool flag3 = !flag2 || result.Year > result3.Year || (result.Year == result3.Year && result.Month > result3.Month);
+1438:                 string text2 = (flag3 ? ".ui-datepicker-next:visible, .p-datepicker-next:visible" : ".ui-datepicker-prev:visible, .p-datepicker-prev:visible");
+1439:                 ILocator last2 = page.Locator(text2, (PageLocatorOptions)null).Last;
+1440:                 last2.WaitForAsync(new LocatorWaitForOptions
+1441:                 {
+1442:                     State = (WaitForSelectorState)2,
+1443:                     Timeout = 5000f
+1444:                 }).GetAwaiter().GetResult();
+1445:                 last2.EvaluateAsync("\r\n                el => el.scrollIntoView({\r\n                    behavior: 'instant',\r\n                    block: 'center',\r\n                    inline: 'center'\r\n                });\r\n            ", (object)null, (LocatorEvaluateOptions)null).GetAwaiter().GetResult();
+1446:                 Thread.Sleep(250);
+1447:                 LocatorBoundingBoxResult result5 = last2.BoundingBoxAsync((LocatorBoundingBoxOptions)null).GetAwaiter().GetResult();
+1448:                 if (result5 == null)
+1449:                 {
+1450:                     Console.WriteLine("Navigation button bounding box missing.");
+1451:                     continue;
+1452:                 }
+1453:                 float num3 = result5.X + result5.Width / 2f;
+1454:                 float num4 = result5.Y + result5.Height / 2f;
+1455:                 Console.WriteLine("Mouse " + (flag3 ? "NEXT" : "PREVIOUS") + " => " + $"X:{num3} Y:{num4}");
+===== TYPESELECT 1621 =====
+1621:     internal bool HumanLikeClickAndTypeselect_new(IPage page, string selector, string text)
+1622:     {
+1623:         for (int i = 1; i <= 3; i++)
+1624:         {
+1625:             try
+1626:             {
+1627:                 ILocator first = page.Locator(selector, (PageLocatorOptions)null).First;
+1628:                 first.WaitForAsync(new LocatorWaitForOptions
+1629:                 {
+1630:                     State = (WaitForSelectorState)2,
+1631:                     Timeout = 10000f
+1632:                 }).GetAwaiter().GetResult();
+1633:                 first.ScrollIntoViewIfNeededAsync((LocatorScrollIntoViewIfNeededOptions)null).GetAwaiter().GetResult();
+1634:                 Thread.Sleep(300);
+1635:                 LocatorBoundingBoxResult result = first.BoundingBoxAsync((LocatorBoundingBoxOptions)null).GetAwaiter().GetResult();
+1636:                 if (result == null || result.Width <= 0f || result.Height <= 0f)
+1637:                 {
+1638:                     throw new Exception("Input BoundingBox not available.");
+1639:                 }
+1640:                 int num = Math.Max(5, (int)Math.Min(15.0, (double)result.Width * 0.2));
+1641:                 int num2 = Math.Max(3, (int)Math.Min(8.0, (double)result.Height * 0.2));
+1642:                 int num3 = (int)result.X + num;
+1643:                 int num4 = (int)(result.X + result.Width) - num;
+1644:                 int num5 = (int)result.Y + num2;
+1645:                 int num6 = (int)(result.Y + result.Height) - num2;
+1646:                 if (num4 <= num3)
+1647:                 {
+1648:                     num3 = (num4 = (int)(result.X + result.Width / 2f));
+1649:                 }
+1650:                 if (num6 <= num5)
+1651:                 {
+1652:                     num5 = (num6 = (int)(result.Y + result.Height / 2f));
+1653:                 }
+1654:                 int num7 = rnd.Next(num3, num4 + 1);
+1655:                 int num8 = rnd.Next(num5, num6 + 1);
+1656:                 POINT playwrightScreenCoordinates = GetPlaywrightScreenCoordinates(page, num7, num8);
+1657:                 int x = playwrightScreenCoordinates.X;
+1658:                 int y = playwrightScreenCoordinates.Y;
+1659:                 Console.WriteLine($"Attempt {i}: " + $"Viewport=({num7},{num8}) " + $"Screen=({x},{y})");
+1660:                 GetCursorPos(out var lpPoint);
+1661:                 HumanMoveToPosition(lpPoint.X, lpPoint.Y, x, y);
+1662:                 Thread.Sleep(rnd.Next(150, 300));
+1663:                 GetCursorPos(out var lpPoint2);
+1664:                 int num9 = Math.Abs(lpPoint2.X - x);
+1665:                 int num10 = Math.Abs(lpPoint2.Y - y);
+1666:                 if (num9 > 8 || num10 > 8)
+1667:                 {
+1668:                     Console.WriteLine("Cursor target miss. " + $"Target=({x},{y}) " + $"Actual=({lpPoint2.X},{lpPoint2.Y})");
+1669:                     Thread.Sleep(rnd.Next(400, 700));
+1670:                     continue;
+1671:                 }
+1672:                 mouse_event(2, lpPoint2.X, lpPoint2.Y, 0, 0);
+1673:                 Thread.Sleep(rnd.Next(40, 90));
+1674:                 mouse_event(4, lpPoint2.X, lpPoint2.Y, 0, 0);
+1675:                 Thread.Sleep(300);
+1676:                 first.PressAsync("Control+A", (LocatorPressOptions)null).GetAwaiter().GetResult();
+1677:                 Thread.Sleep(100);
+1678:                 first.PressAsync("Backspace", (LocatorPressOptions)null).GetAwaiter().GetResult();
+1679:                 Thread.Sleep(200);
+1680:                 foreach (char c in text)
+1681:                 {
+1682:                     page.Keyboard.TypeAsync(c.ToString(), (KeyboardTypeOptions)null).GetAwaiter().GetResult();
+1683:                     Thread.Sleep(rnd.Next(70, 140));
+1684:                 }
+1685:                 Thread.Sleep(1000);
+1686:                 ILocator first2 = page.Locator(".p-autocomplete-item:visible, .ui-autocomplete-item:visible, li[role='option']:visible", (PageLocatorOptions)null).First;
+1687:                 bool flag = false;
+1688:                 try
+1689:                 {
+1690:                     first2.WaitForAsync(new LocatorWaitForOptions
+1691:                     {
+1692:                         State = (WaitForSelectorState)2,
+1693:                         Timeout = 3000f
+1694:                     }).GetAwaiter().GetResult();
+1695:                     flag = true;
+1696:                 }
+1697:                 catch
+1698:                 {
+1699:                     flag = false;
+1700:                 }
+1701:                 if (flag)
+1702:                 {
+1703:                     try
+1704:                     {
+1705:                         LocatorBoundingBoxResult result2 = first2.BoundingBoxAsync((LocatorBoundingBoxOptions)null).GetAwaiter().GetResult();
+1706:                         if (result2 != null && result2.Width > 0f && result2.Height > 0f)
+1707:                         {
+1708:                             int viewportX = (int)(result2.X + result2.Width / 2f);
+1709:                             int viewportY = (int)(result2.Y + result2.Height / 2f);
+1710:                             POINT playwrightScreenCoordinates2 = GetPlaywrightScreenCoordinates(page, viewportX, viewportY);
+1711:                             GetCursorPos(out var lpPoint3);
+1712:                             HumanMoveToPosition(lpPoint3.X, lpPoint3.Y, playwrightScreenCoordinates2.X, playwrightScreenCoordinates2.Y);
+1713:                             Thread.Sleep(rnd.Next(150, 300));
+1714:                             GetCursorPos(out var lpPoint4);
+1715:                             mouse_event(2, lpPoint4.X, lpPoint4.Y, 0, 0);
+1716:                             Thread.Sleep(rnd.Next(40, 90));
+1717:                             mouse_event(4, lpPoint4.X, lpPoint4.Y, 0, 0);
+1718:                         }
+1719:                         else
+1720:                         {
+1721:                             first2.ClickAsync((LocatorClickOptions)null).GetAwaiter().GetResult();
+1722:                         }
+1723:                     }
+1724:                     catch
+1725:                     {
+1726:                         first2.EvaluateAsync("el => el.click()", (object)null, (LocatorEvaluateOptions)null).GetAwaiter().GetResult();
+1727:                     }
+1728:                     Thread.Sleep(500);
+1729:                 }
+1730:                 else
+1731:                 {
+1732:                     first.PressAsync("Enter", (LocatorPressOptions)null).GetAwaiter().GetResult();
+1733:                     Thread.Sleep(500);
+1734:                 }
+1735:                 string value = first.InputValueAsync((LocatorInputValueOptions)null).GetAwaiter().GetResult()
+1736:                     .Trim();
+1737:                 if (string.IsNullOrWhiteSpace(value))
+1738:                 {
+1739:                     continue;
+1740:                 }
+1741:                 return true;
+1742:             }
+1743:             catch (Exception ex)
+1744:             {
+1745:                 Console.WriteLine($"Autocomplete attempt {i}/3: " + ex.ToString());
+1746:                 Thread.Sleep(rnd.Next(700, 1000));
+1747:             }
+1748:         }
+1749:         return false;
+1750:     }
+===== DONE =====

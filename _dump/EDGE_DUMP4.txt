@@ -1,0 +1,163 @@
+===== ENDPOINTS/NAV 18416..23539 =====
+19026: string requestUrl = "https://www.irctc.co.in/eticketing/protected/mapps1/loginCaptcha";
+19146: _httpRequest("https://www.irctc.co.in/eticketing/protected/mapps1/recentTxnsDetails", null, Reffral, "Plain123Other", bool_63: false, Proxy_, ref cookie_, bool_64: true, bool_65: true, 180000, 180000, ref baseResp, ref errormsg, ref Exception_);
+19729: string requestUrl2 = "https://www.irctc.co.in/eticketing/protected/mapps1/altAvlEnq/TC";
+19749: string requestUrl3 = "https://www.irctc.co.in/eticketing/protected/mapps1/altAvlEnq/TC";
+19962: string requestUrl4 = "https://www.irctc.co.in/eticketing/protected/mapps1/allLapAvlEnq";
+20031: RequestUrl = "https://www.irctc.co.in/eticketing/protected/mapps1/avlFareenquiry/" + class3_0.TRAIN_NO + "/" + reference7a.ToString(text533a) + "/" + class3_0.SRC_STN + "/" + class3_0.DEST_STN + "/" + ticketclass + "/" + class3_0.TKT_QUOTA + "/N";
+20624: string requestUrl5 = "https://www.irctc.co.in/eticketing/protected/mapps1/allLapAvlFareEnq/Y";
+21119: string requestUrl6 = "https://www.irctc.co.in/eticketing/protected/mapps1/addonServices";
+21518: string text263 = "https://www.irctc.co.in/eticketing/protected/mapps1/bookingInitPayment/";
+22732: string text438 = "https://www.wps.irctc.co.in/eticketing/protected/mapps1/bookingData/";
+22736: string text440 = "https://www.wps.irctc.co.in/eticketing/protected/mapps1/verifyPayment/";
+22749: string text443 = "https://www.wps.irctc.co.in/eticketing/protected/mapps1/verifyPayment/";
+23110: string text508 = "https://www.irctc.co.in/eticketing/protected/mapps1/recentTxnsDetails";
+===== PSGN NAV 20600 =====
+20600:                                             string text167 = "Wait For Pax Submit IN - ";
+20601:                                             updTStatus.BeginInvoke(1, text167 + text166, tCntrlName, null, null);
+20602:                                             Application.DoEvents();
+20603:                                             Thread.Sleep(100);
+20604:                                         }
+20605:                                     }
+20606:                                     num17 = 0;
+20607:                                     bool flag23;
+20608:                                     bool flag24;
+20609:                                     cip = 0;
+20610:                                     while (true)
+20611:                                     {
+20612:                                         num17++;
+20613:                                         string request_Type2 = "passenger";
+20614:                                         Request_Type = request_Type2;
+20615:                                         string status38 = "Passenger";
+20616:                                         Status = status38;
+20617:                                         stopwatch2 = new Stopwatch();
+20618:                                         stopwatch2.Start();
+20619:                                         Dictionary<string, string> dictionary6 = dictionary_TimeP;
+20620:                                         string key9 = "Passenger";
+20621:                                         now = DateAndTime.Now;
+20622:                                         string text168 = "mm:ss:fff";
+20623:                                         dictionary6[key9] = now.ToString(text168);
+20624:                                         string requestUrl5 = "https://www.irctc.co.in/eticketing/protected/mapps1/allLapAvlFareEnq/Y";
+20625:                                         RequestUrl = requestUrl5;
+20626:                                         string reffral5 = "https://www.irctc.co.in/nget/booking/psgninput";
+20627:                                         Reffral = reffral5;
+20628:                                         bool flag22 = false;
+20629:                                         string accept_Language2 = "en-US,en;q=0.0";
+20630:                                         Accept_Language = accept_Language2;
+20631:                                         updTStatus.BeginInvoke(1, "Sending Passenger Data.....", tCntrlName, null, null);
+20632:                                         flag22 = PostUsingPlayWrite(this.page, RequestUrl, Reffral, postdata, ref response);
+20633:                                         if (response.Contains("Invalid access token"))
+20634:                                         {
+20635:                                             errorLog(RequestUrl, postdata, response);
+20636:                                             updTStatus.BeginInvoke(1, "Invalid access token,PLs Relogin", tCntrlName, null, null);
+20637:                                             return false;
+20638:                                         }
+20639:                                         if (response.Contains("High Load") || response.Contains("We are experiencing") || response.Contains("???? ???? ???") || response.Contains("???? ??????"))
+20640:                                         {
+20641:                                             errorLog(RequestUrl, postdata, response);
+20642:                                             var delay = randomsleep.Next(1000, 3500);
+20643:                                             var seconds = TimeSpan.FromMilliseconds(delay).TotalSeconds;
+20644:                                             updTStatus.BeginInvoke(1, $"High Load Retry in - {seconds:F1} Sec", tCntrlName, null, null);
+20645:                                             Thread.Sleep(delay);
+20646:                                             continue;
+20647:                                         }
+20648:                                         if (response.Contains("Client IP") || response.Contains("Access Denied"))
+20649:                                         {
+20650:                                             errorLog(RequestUrl, postdata, response);
+20651:                                             cip++;
+20652:                                             var delay = randomsleep.Next(1000, 35000);
+20653:                                             var seconds = TimeSpan.FromMilliseconds(delay).TotalSeconds;
+20654:                                             if (cip > 3)
+20655:                                             {
+20656:                                                 updTStatus.BeginInvoke(1, "IP Blocked", tCntrlName, null, null);
+20657:                                                 return false;
+20658:                                             }
+20659:                                             updTStatus.BeginInvoke(1, $"IP Blocked Retry in - {seconds:F1} Sec", tCntrlName, null, null);
+20660:                                             Thread.Sleep(delay);
+20661:                                             continue;
+20662:                                         }
+20663:                                         if (response.Contains("This site is currently unreachable"))
+20664:                                         {
+20665:                                             errorLog(RequestUrl, postdata, response);
+20666:                                             int sleep = randomsleep.Next(700, 1500);
+20667:                                             var seconds = TimeSpan.FromMilliseconds(sleep).TotalSeconds;
+20668:                                             updTStatus.BeginInvoke(1, $"This site is currently Retry in - {seconds:F1} Sec", tCntrlName, null, null);
+20669:                                             if (num17 > 50)
+20670:                                             {
+20671:                                                 updTStatus.BeginInvoke(1, "This site is currently", tCntrlName, null, null);
+20672:                                                 return false;
+20673:                                             }
+20674:                                             Thread.Sleep(sleep);
+20675:                                             continue;
+20676:                                         }
+20677:                                         if (response.Contains("Unable to perform Transaction"))
+20678:                                         {
+20679:                                             errorLog(RequestUrl, postdata, response);
+20680:                                             int sleep = randomsleep.Next(1000, 3000);
+20681:                                             var seconds = TimeSpan.FromMilliseconds(sleep).TotalSeconds;
+20682:                                             if (num17 > 5)
+20683:                                             {
+20684:                                                 updTStatus.BeginInvoke(1, "Unable to perform Transaction", tCntrlName, null, null);
+20685:                                                 return false;
+20686:                                             }
+20687:                                             updTStatus.BeginInvoke(1, $"Unable to perform Retry in - {seconds:F1} Sec", tCntrlName, null, null);
+20688:                                             Thread.Sleep(sleep);
+20689:                                             continue;
+20690:                                         }
+20691:                                         if (response.Contains("An error occurred while processing your request"))
+20692:                                         {
+20693:                                             errorLog(RequestUrl, postdata, response);
+20694:                                             int sleep = randomsleep.Next(3500, 8000);
+20695:                                             var seconds = TimeSpan.FromMilliseconds(sleep).TotalSeconds;
+20696:                                             updTStatus.BeginInvoke(1, $"An error occurred Retry in - {seconds:F1} Sec", tCntrlName, null, null);
+20697:                                             if (num17 > 5)
+20698:                                             {
+20699:                                                 updTStatus.BeginInvoke(1, "An error occurred while processing", tCntrlName, null, null);
+20700:                                                 return false;
+20701:                                             }
+20702:                                             Thread.Sleep(sleep);
+20703:                                             continue;
+20704:                                         }
+20705:                                         string text169 = response;
+20706:                                         string value52 = "There seems to be a connection issue";
+20707:                                         if (text169.Contains(value52))
+20708:                                         {
+20709:                                             errorLog(RequestUrl, postdata, response);
+20710:                                             if (num17 > 4)
+20711:                                             {
+20712:                                                 goto end_IL_45ee;
+20713:                                             }
+20714:                                             string status39 = "Retry Passenger Data....";
+20715:                                             updTStatus.BeginInvoke(1, status39, tCntrlName, null, null);
+20716:                                             Application.DoEvents();
+20717:                                             Thread.Sleep(clsMain.random.Next(25000, 30000));
+20718:                                             continue;
+20719:                                         }
+20720:                                         if (flag22)
+20721:                                         {
+20722:                                             bool A_ = false;
+20723:                                             flag23 = false;
+20724:                                             flag24 = false;
+20725:                                             BankID = GetBankID(text3, ref A_);
+20726:                                             string text172 = response;
+20727:                                             string value55 = "bankDetailDTO";
+20728:                                             bool flag25 = text172.IndexOf(value55) > 0;
+20729:                                             string text173 = response;
+20730:                                             string value56 = "baseFare";
+20731:                                             bool flag26 = flag25 | (text173.IndexOf(value56) > 0);
+20732:                                             string text174 = response;
+20733:                                             string value57 = "captchaTime";
+20734:                                             if (flag26 | (text174.IndexOf(value57) > 0))
+20735:                                             {
+20736:                                                 break;
+20737:                                             }
+20738:                                             string text175 = response;
+20739:                                             string value58 = "availablityStatus";
+20740:                                             if (text175.IndexOf(value58) <= 0)
+===== HELPER DEFS =====
+C:\Projects\express\NEXUS.IRCommDLL\HumanMouseClicker.cs:282: internal void HumanLikeClickWithRandomApproach_Play(IPage page, By locator)
+C:\Projects\express\NEXUS.IRCommDLL\HumanMouseClicker.cs:1152: internal bool ScrollElementToCenter_Play(IPage page, string selector, int timeout = 10000)
+C:\Projects\express\NEXUS.IRCommDLL\HumanMouseClicker.cs:1172: internal bool SelectQuotaRealMouse_Play(IPage page, string dropdownSelector, string optionText, int timeout = 10000)
+C:\Projects\express\NEXUS.IRCommDLL\HumanMouseClicker.cs:1326: internal bool SetDateHuman_Play(IPage page, string selector, string value, int timeout = 15000)
+C:\Projects\express\NEXUS.IRCommDLL\HumanMouseClicker.cs:1621: internal bool HumanLikeClickAndTypeselect_new(IPage page, string selector, string text)
+===== DONE =====

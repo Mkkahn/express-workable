@@ -1,0 +1,265 @@
+===== NAV MAP 18416..23539 =====
+18449: minmPsgnInputTime2 = 36000.0;
+18450: minmPsgnInputTime4 = 46000.0;
+18451: minmPsgnInputTime6 = 30000.0;
+19903: SourceDestination_Correction(response);
+19951: minmPsgnInputTime2 += int_LessPasengerTime;
+19988: string text121 = "\"}],\"clusterFlag\":\"N\",\"gnToCkOpted\":false,\"bookingInitTime\":0,\"bookingConfirmChoice\":1,\"onwardFlag\":\"N\",\"autoUpgradationSelected\":false,\"reservationMode\":\"WS_TA_B2C\",\"generalistChildConfirm\":false,\"cod\":\"false\",\"mainJourneyPnr\":\"\",\"moreThanOneDay\":false,\"returnJourney\":false,\"connectingJourney\":false,\"wsUserLogin\":\"\",\"ftBooking\":false,\"paymentType\":1,\"bookNowPressTimeDiff\":0,\"bookingChoice\":1,\"loyaltyRedemptionBooking\":false,\"tktAddress\":{\"postOffice\":\"\",\"addressFlag\":0,\"phoneNumber\":0,\"city\":\"\",\"address\":\"\",\"street\":\"\",\"colony\":\"\",\"stateName\":\"\",\"pinCode\":0,\"phoneExt\":0,\"validRegdAddress\":false,\"country\":\"\"}}";
+19991: string reffral3 = "https://www.irctc.co.in/nget/booking/train-list";
+20338: string reffral4 = "https://www.irctc.co.in/nget/booking/train-list";
+20357: if (!response.Contains("minPsgnInputTime"))
+20400: string string_2 = "minPsgnInputTime";
+20408: double.TryParse(array2AA[0], out minmPsgnInputTime1);
+20409: double.TryParse(array2AA[1], out minmPsgnInputTime2);
+20410: double.TryParse(array2AA[2], out minmPsgnInputTime3);
+20411: double.TryParse(array2AA[3], out minmPsgnInputTime4);
+20412: double.TryParse(array2AA[4], out minmPsgnInputTime5);
+20413: double.TryParse(array2AA[5], out minmPsgnInputTime6);
+20500: if (minmPsgnInputTime1 < availtime4)
+20502: minmPsgnInputTime1 = availtime4;
+20504: if (minmPsgnInputTime2 < availtime4)
+20506: minmPsgnInputTime2 = availtime4;
+20508: if (minmPsgnInputTime3 < availtime4)
+20510: minmPsgnInputTime3 = availtime4;
+20512: if (minmPsgnInputTime4 < availtime4)
+20514: minmPsgnInputTime4 = availtime4;
+20516: if (minmPsgnInputTime5 < availtime4)
+20518: minmPsgnInputTime5 = availtime4;
+20520: if (minmPsgnInputTime6 < availtime4)
+20522: minmPsgnInputTime6 = availtime4;
+20526: minmPsgnInputTime2 = minmPsgnInputTime1;
+20530: minmPsgnInputTime2 = minmPsgnInputTime3;
+20534: minmPsgnInputTime2 = minmPsgnInputTime4;
+20538: minmPsgnInputTime2 = minmPsgnInputTime5;
+20542: minmPsgnInputTime2 = minmPsgnInputTime6;
+20567: minmPsgnInputTime2 -= num25;
+20571: minmPsgnInputTime2 -= num26;
+20576: minmPsgnInputTime2 -= num27;
+20584: if ((int)minmPsgnInputTime2 - (int)(DateTime.Now - dateTime_2).TotalMilliseconds > 0)
+20588: num29 = (int)(minmPsgnInputTime2 - (double)num29);
+20626: string reffral5 = "https://www.irctc.co.in/nget/booking/psgninput";
+21516: string reffral8 = "https://www.irctc.co.in/nget/booking/train-list";
+23408: string text556 = " <ErrorDestination>";
+===== EDGE3 UI FILL 13480 =====
+13480:                                             }
+13481:                                             try
+13482:                                             {
+13483:                                                 if (this.page != null)
+13484:                                                 {
+13485:                                                     this.page.CloseAsync((PageCloseOptions)null).GetAwaiter().GetResult();
+13486:                                                 }
+13487:                                             }
+13488:                                             catch
+13489:                                             {
+13490:                                             }
+13491:                                         }
+13492:                                         goto end_IL_2106;
+13493:                                     }
+13494:                                     break;
+13495:                                 }
+13496:                                 break;
+13497:                             end_IL_2106:;
+13498:                             }
+13499:                             catch (Exception)
+13500:                             {
+13501:                                 try
+13502:                                 {
+13503:                                     WindowSlots.Remove(num2);
+13504:                                 }
+13505:                                 catch
+13506:                                 {
+13507:                                 }
+13508:                                 try
+13509:                                 {
+13510:                                     if (driver != null)
+13511:                                     {
+13512:                                         ((WebDriver)driver).Close();
+13513:                                     }
+13514:                                 }
+13515:                                 catch
+13516:                                 {
+13517:                                 }
+13518:                             }
+13519:                         }
+13520:                     }
+13521:                     string text106 = "";
+13522:                     for (long num17 = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(); num17 > 0; num17 /= 36)
+13523:                     {
+13524:                         int index = (int)(num17 % 36);
+13525:                         text106 = Base36Chars[index] + text106;
+13526:                     }
+13527:                     class3_0.TransactionID = text106;
+13528:                     Task.Delay(clsMain.random.Next(2000, 2500)).Wait();
+13529:                     int num18 = 0;
+13530:                     string status23 = "Checking Trains On Root...";
+13531:                     updTStatus.BeginInvoke(1, status23, tCntrlName, null, null);
+13532:                     while (true)
+13533:                     {
+13534:                         Stopwatch stopwatch2 = new Stopwatch();
+13535:                         stopwatch2.Start();
+13536:                         response = null;
+13537:                         Res_Received = false;
+13538:                         Dictionary<string, string> dictionary4 = dictionary_TimeP;
+13539:                         string key6 = "FindTrain";
+13540:                         DateTime now = DateAndTime.Now;
+13541:                         string text107 = "mm:ss:fff";
+13542:                         dictionary4[key6] = now.ToString(text107);
+13543:                         num18++;
+13544:                         string reffral2 = "https://www.irctc.co.in/nget/train-search";
+13545:                         Reffral = reffral2;
+13546:                         string requestUrl2 = "https://www.irctc.co.in/eticketing/protected/mapps1/altAvlEnq/TC";
+13547:                         RequestUrl = requestUrl2;
+13548:                         string[] array19 = new string[9];
+13549:                         string text108 = "{\"srcStn\":\"";
+13550:                         array19[0] = text108;
+13551:                         array19[1] = class3_0.SRC_STN;
+13552:                         string text109 = "\",\"destStn\":\"";
+13553:                         array19[2] = text109;
+13554:                         array19[3] = class3_0.DEST_STN;
+13555:                         string text110 = "\",\"jrnyClass\":\"\",\"jrnyDate\":\"";
+13556:                         array19[4] = text110;
+13557:                         ref DateTime reference = ref class3_0.dateTime_0;
+13558:                         string text111 = "yyyMMdd";
+13559:                         array19[5] = reference.ToString(text111);
+13560:                         string text112 = "\",\"quotaCode\":\"";
+13561:                         array19[6] = text112;
+13562:                         array19[7] = class3_0.TKT_QUOTA;
+13563:                         string text113 = "\",\"currentBooking\":\"false\",\"flexiFlag\":false,\"handicapFlag\":false,\"ticketType\":\"E\",\"loyaltyRedemptionBooking\":false,\"ftBooking\":false}";
+13564:                         array19[8] = text113;
+13565:                         postdata = string.Concat(array19);
+13566:                         string requestUrl3 = "https://www.irctc.co.in/eticketing/protected/mapps1/altAvlEnq/TC";
+13567:                         RequestUrl = requestUrl3;
+13568:                         string[] array20 = new string[11];
+13569:                         string text114 = "{\"concessionBooking\":false,\"srcStn\":\"";
+13570:                         array20[0] = text114;
+13571:                         array20[1] = class3_0.SRC_STN;
+13572:                         string text115 = "\",\"destStn\":\"";
+13573:                         array20[2] = text115;
+13574:                         array20[3] = class3_0.DEST_STN;
+13575:                         string text116 = "\",\"jrnyClass\":\"";
+13576:                         array20[4] = text116;
+13577:                         array20[5] = class3_0.TKT_CLASS;
+13578:                         string text117 = "\",\"jrnyDate\":\"";
+13579:                         array20[6] = text117;
+13580:                         ref DateTime reference2 = ref class3_0.dateTime_0;
+13581:                         string text118 = "yyyMMdd";
+13582:                         array20[7] = reference2.ToString(text118);
+13583:                         string text119 = "\",\"quotaCode\":\"";
+13584:                         array20[8] = text119;
+13585:                         array20[9] = class3_0.TKT_QUOTA;
+13586:                         string text120 = "\",\"currentBooking\":\"false\",\"flexiFlag\":false,\"handicapFlag\":false,\"ticketType\":\"E\",\"loyaltyRedemptionBooking\":false,\"ftBooking\":false}";
+13587:                         array20[10] = text120;
+13588:                         postdata = string.Concat(array20);
+13589:                         string status24 = "Getting Train List";
+13590:                         Status = status24;
+13591:                         bool flag16 = false;
+13592:                         IPage val18 = this.page;
+13593:                         humanMouseClicker.HumanLikeClickAndTypeselect_new(val18, "p-autocomplete[formcontrolname='origin'] input", class3_0.SRC_STN);
+13594:                         humanMouseClicker.HumanLikeClickAndTypeselect_new(val18, "p-autocomplete[formcontrolname='destination'] input", class3_0.DEST_STN);
+13595:                         string text25A = class3_0.dateTime_0.ToString("dd/MM/yyyy").Replace("-", "/");
+13596:                         humanMouseClicker.SetDateHuman_Play(val18, "p-calendar#jDate input, p-calendar[formcontrolname='journeyDate'] input", text25A);
+13597:                         string optionText = "";
+13598:                         switch (class3_0.TKT_QUOTA)
+13599:                         {
+13600:                             case "GN":
+13601:                                 optionText = "GENERAL";
+13602:                                 break;
+13603:                             case "TQ":
+13604:                             case "CK":
+13605:                                 optionText = "TATKAL";
+13606:                                 break;
+13607:                             case "PT":
+13608:                                 optionText = "PREMIUM TATKAL";
+13609:                                 break;
+13610:                             case "LD":
+13611:                                 optionText = "LADIES";
+13612:                                 break;
+13613:                         }
+13614:                         IPage val19 = this.page;
+13615:                         humanMouseClicker.SelectQuotaRealMouse_Play(val18, "p-dropdown#journeyQuota, p-dropdown#journeyQuota .ui-dropdown, p-dropdown[formcontrolname='journeyQuota']", optionText);
+13616:                         string text121 = "button[type='submit'].search_btn.train_Search";
+13617:                         flag16 = false;
+13618:                         try
+13619:                         {
+13620:                             bool flag17 = humanMouseClicker.ScrollElementToCenter_Play(val19, text121);
+13621:                             ILocator first = val19.Locator(text121, (PageLocatorOptions)null).First;
+13622:                             int result6 = first.CountAsync().GetAwaiter().GetResult();
+13623:                             try
+13624:                             {
+13625:                                 humanMouseClicker.HumanLikeClickWithRandomApproach_Play(val19, By.CssSelector(text121));
+13626:                             }
+13627:                             catch (Exception)
+13628:                             {
+13629:                             }
+13630:                             Thread.Sleep(1000);
+13631:                         }
+13632:                         catch
+13633:                         {
+13634:                         }
+13635:                         flag16 = PostUsingPlayWrite(this.page, RequestUrl, Reffral, postdata, ref response);
+13636:                         string value14 = "trainBtwnStnsList";
+13637:                         if (response.Contains(value14))
+13638:                         {
+13639:                             if (flag16)
+13640:                             {
+13641:                                 string text122 = response;
+13642:                                 string value15 = "Your login activity is not completed successfuly";
+13643:                                 if (text122.Contains(value15))
+13644:                                 {
+13645:                                     string string_98 = "TBL_USER";
+13646:                                     string string_99 = "UserState";
+13647:                                     string text123 = "InCompleteProfile||";
+13648:                                     Class11.smethod_1(string_98, string_99, text123 + class3_0.string_3, class3_0.IRCTC_ID);
+13649:                                     string status25 = "Verify IRCTC ID";
+13650:                                     updTStatus.BeginInvoke(2, status25, tCntrlName, null, null);
+13651:                                     return false;
+13652:                                 }
+13653:                                 string text124 = response;
+13654:                                 string text125 = response;
+13655:                                 string value16 = "timeStamp";
+13656:                                 string text126 = text124.Substring(text125.IndexOf(value16) + 23);
+13657:                                 string text127 = text126;
+13658:                                 string text128 = text126;
+13659:                                 string value17 = "\"";
+13660:                                 text126 = text127.Substring(0, text128.IndexOf(value17));
+13661:                                 int_TimeDiff = (int)new TimeSpan(DateTime.Parse(text126).Ticks - DateTime.Now.Ticks).TotalMilliseconds;
+13662:                                 string text129 = response;
+13663:                                 string value18 = "trainBtwnStnsList";
+13664:                                 if (!text129.Contains(value18))
+13665:                                 {
+13666:                                     if (num18 >= 3)
+13667:                                     {
+13668:                                         string string_100 = response;
+13669:                                         string string_101 = "errorMessage";
+13670:                                         string string_102 = "\"";
+13671:                                         updTStatus.BeginInvoke(2, GetString_(string_100, string_101, string_102), tCntrlName, null, null);
+13672:                                         return false;
+13673:                                     }
+13674:                                     continue;
+13675:                                 }
+13676:                                 string v = "FindTrain";
+13677:                                 Lock0(v, stopwatch2, response);
+13678:                                 string string_103 = response;
+13679:                                 string string_104 = "timeStamp";
+13680:                                 dateTime_3 = DateTime.Parse(GetString(string_103, string_104));
+13681:                                 string variable7 = "SwitchDEST";
+13682:                                 bool flag18 = Convert.ToBoolean(Environment.GetEnvironmentVariable(variable7));
+13683:                                 string variable8 = "SwitchSRC";
+13684:                                 bool flag19 = Convert.ToBoolean(Environment.GetEnvironmentVariable(variable8));
+13685:                                 DEST_STN = class3_0.DEST_STN;
+13686:                                 if (flag18 || flag19)
+13687:                                 {
+13688:                                     GetStationList();
+13689:                                     SwitchStation(class3_0.dic_SwitchStation, int_Pair);
+13690:                                 }
+13691:                                 while (true)
+13692:                                 {
+13693:                                     Task.Delay(clsMain.random.Next(2000, 2500)).Wait();
+13694:                                     SourceDestination_Correction(response);
+13695:                                     chrome.Web2 = true;
+13696:                                     int num19 = 9;
+13697:                                     int num20 = 0;
+13698:                                     Method_GetBookingHRS();
+13699:                                     if (class3_0.TKT_ISADV & (DateTime.Now.Hour < int_BookHRS))
+13700:                                     {
+===== DONE =====

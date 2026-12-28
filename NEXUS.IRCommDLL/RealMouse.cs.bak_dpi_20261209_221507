@@ -1,0 +1,162 @@
+﻿using System;
+using System.Runtime.InteropServices;
+using System.Threading;
+using System.Threading.Tasks;
+using Microsoft.Playwright;
+
+namespace NEXUS.IRCommDLL
+{
+    internal static class RealMouse
+    {
+        public static bool Enabled = true;
+        public static bool Overshoot = true;
+        public static double ScaleOverride = 0.0;
+        public static int Speed = 1;
+
+        [DllImport("user32.dll", SetLastError = true)]
+        private static extern bool SetCursorPos(int x, int y);
+
+        [DllImport("user32.dll", SetLastError = true)]
+        private static extern bool GetCursorPos(out POINT p);
+
+        [DllImport("user32.dll")]
+        private static extern bool IsProcessDPIAware();
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct POINT { public int X; public int Y; }
+
+        private static readonly Random R = new Random();
+        private static readonly object Gate = new object();
+
+        private const string InfoJs = @"
+        () => [
+            window.screenX + (window.outerWidth - window.innerWidth) / 2,
+            window.screenY + (window.outerHeight - window.innerHeight),
+            window.innerWidth,
+            window.innerHeight,
+            window.devicePixelRatio || 1
+        ]";
+
+        private struct Frame { public int OriginX, OriginY; public double Scale, Vw, Vh; }
+
+        private static Frame? _frame;
+        private static Frame? GetFrame() { lock (Gate) { return _frame; } }
+
+        private static async Task<bool> RefreshFrameAsync(IPage page)
+        {
+            try
+            {
+                double[] info = await page.EvaluateAsync<double[]>(InfoJs).ConfigureAwait(false);
+                if (info == null || info.Length < 5) return false;
+                double scale = ScaleOverride > 0 ? ScaleOverride : (IsProcessDPIAware() ? info[4] : 1.0);
+                if (scale <= 0.1) scale = 1.0;
+                lock (Gate)
+                {
+                    _frame = new Frame
+                    {
+                        OriginX = (int)Math.Round(info[0]),
+                        OriginY = (int)Math.Round(info[1]),
+                        Scale = scale,
+                        Vw = info[2],
+                        Vh = info[3]
+                    };
+                }
+                return true;
+            }
+            catch { return false; }
+        }
+
+        private static void Glide(Frame f, double sx, double sy, double ex, double ey, int steps, int perStep, double bendMax)
+        {
+            double dx = ex - sx, dy = ey - sy;
+            double len = Math.Sqrt(dx * dx + dy * dy);
+            double nx = len > 0.001 ? -dy / len : 0;
+            double ny = len > 0.001 ? dx / len : 0;
+            double b1 = R.Next((int)-bendMax, (int)bendMax + 1);
+            double b2 = R.Next((int)-bendMax, (int)bendMax + 1);
+            double c1x = sx + dx / 3 + nx * b1, c1y = sy + dy / 3 + ny * b1;
+            double c2x = sx + 2 * dx / 3 + nx * b2, c2y = sy + 2 * dy / 3 + ny * b2;
+
+            for (int i = 1; i <= steps; i++)
+            {
+                double t = (double)i / steps;
+                double e = t < 0.5 ? 2 * t * t : 1 - Math.Pow(-2 * t + 2, 2) / 2;
+                double m = 1 - e;
+                double vx = m * m * m * sx + 3 * m * m * e * c1x + 3 * m * e * e * c2x + e * e * e * ex + R.Next(-1, 2);
+                double vy = m * m * m * sy + 3 * m * m * e * c1y + 3 * m * e * e * c2y + e * e * e * ey + R.Next(-1, 2);
+                SetCursorPos((int)Math.Round((f.OriginX + vx) * f.Scale), (int)Math.Round((f.OriginY + vy) * f.Scale));
+                Thread.Sleep(Math.Max(1, perStep));
+            }
+        }
+
+        public static async Task MoveToAsync(IPage page, double viewportX, double viewportY)
+        {
+            if (!Enabled || page == null) return;
+            try
+            {
+                if (!await RefreshFrameAsync(page).ConfigureAwait(false)) return;
+                Frame f = GetFrame().Value;
+
+                POINT cur;
+                GetCursorPos(out cur);
+                double startX = cur.X / f.Scale - f.OriginX;
+                double startY = cur.Y / f.Scale - f.OriginY;
+
+                if (startX < 2 || startY < 2 || startX > f.Vw - 2 || startY > f.Vh - 2)
+                {
+                    startX = R.Next((int)(f.Vw * 0.15), Math.Max((int)(f.Vw * 0.85), (int)(f.Vw * 0.15) + 2));
+                    startY = R.Next((int)(f.Vh * 0.20), Math.Max((int)(f.Vh * 0.80), (int)(f.Vh * 0.20) + 2));
+                }
+
+                double dx = viewportX - startX, dy = viewportY - startY;
+                double len = Math.Sqrt(dx * dx + dy * dy);
+
+                double overX = viewportX, overY = viewportY;
+                bool doOver = Overshoot && len > 55;
+                if (doOver)
+                {
+                    double ux = len > 0.001 ? dx / len : 0, uy = len > 0.001 ? dy / len : 0;
+                    double ov = R.Next(6, 20);
+                    overX = viewportX + ux * ov + R.Next(-4, 5);
+                    overY = viewportY + uy * ov + R.Next(-4, 5);
+                }
+
+                int steps = R.Next(20, 34) * Speed;
+                int perStep = R.Next(7, 13);
+                double bendMax = Math.Min(70.0, len * 0.35);
+                Glide(f, startX, startY, overX, overY, steps, perStep, bendMax);
+
+                if (doOver)
+                {
+                    int s2 = R.Next(5, 10) * Speed;
+                    Glide(f, overX, overY, viewportX, viewportY, s2, R.Next(9, 16), 3.0);
+                }
+
+                int jit = R.Next(2, 5);
+                for (int i = 0; i < jit; i++)
+                {
+                    SetCursorPos((int)Math.Round((f.OriginX + viewportX + R.Next(-1, 2)) * f.Scale),
+                                 (int)Math.Round((f.OriginY + viewportY + R.Next(-1, 2)) * f.Scale));
+                    Thread.Sleep(R.Next(16, 40));
+                }
+                SetCursorPos((int)Math.Round((f.OriginX + viewportX) * f.Scale),
+                             (int)Math.Round((f.OriginY + viewportY) * f.Scale));
+            }
+            catch { }
+        }
+
+        public static async Task ClickAsync(IPage page, double x, double y)
+        {
+            if (page == null) return;
+            await MoveToAsync(page, x, y).ConfigureAwait(false);
+            try { await page.Mouse.MoveAsync((float)x, (float)y, new MouseMoveOptions { Steps = R.Next(4, 9) }).ConfigureAwait(false); } catch { }
+            Thread.Sleep(R.Next(75, 165));
+            try { await page.Mouse.DownAsync((MouseDownOptions)null).ConfigureAwait(false); } catch { }
+            Thread.Sleep(R.Next(55, 110));
+            try { await page.Mouse.UpAsync((MouseUpOptions)null).ConfigureAwait(false); } catch { }
+            Thread.Sleep(R.Next(35, 80));
+            int dir = R.Next(0, 2) == 0 ? -1 : 1;
+            await MoveToAsync(page, x + dir * R.Next(3, 9), y + R.Next(-3, 4)).ConfigureAwait(false);
+        }
+    }
+}

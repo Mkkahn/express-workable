@@ -1,0 +1,544 @@
+===== AFTERLOGIN 19560 =====
+19560:                                         num15++;
+19561:                                         if (!playwright_Automation.invalidCaptcha)
+19562:                                         {
+19563:                                             if (!playwright_Automation.invalidUser)
+19564:                                             {
+19565:                                                 if (!playwright_Automation.ipBlock_onLogin)
+19566:                                                 {
+19567:                                                     if (string.IsNullOrEmpty(_Authrization) | string.IsNullOrEmpty(csrf_token) | string.IsNullOrEmpty(greq) | string.IsNullOrEmpty(bmiyek))
+19568:                                                     {
+19569:                                                         Task.Delay(2500).Wait();
+19570:                                                     }
+19571:                                                     else
+19572:                                                     {
+19573:                                                         string authrization = _Authrization;
+19574:                                                         string value13 = "Bearer";
+19575:                                                         if (authrization.Contains(value13))
+19576:                                                         {
+19577:                                                             hideWindow(rect);
+19578:                                                             goto end_IL_191a;
+19579:                                                         }
+19580:                                                         Task.Delay(2500).Wait();
+19581:                                                     }
+19582:                                                     if (num15 <= 200 || flag14)
+19583:                                                     {
+19584:                                                         if (!(num15 > 600 && flag14))
+19585:                                                         {
+19586:                                                             continue;
+19587:                                                         }
+19588:                                                         try
+19589:                                                         {
+19590:                                                             WindowSlots.Remove(num2);
+19591:                                                         }
+19592:                                                         catch
+19593:                                                         {
+19594:                                                         }
+19595:                                                         try
+19596:                                                         {
+19597:                                                             if (driver != null)
+19598:                                                             {
+19599:                                                                 driver.Close();
+19600:                                                             }
+19601:                                                         }
+19602:                                                         catch
+19603:                                                         {
+19604:                                                         }
+19605:                                                         goto end_IL_20d2;
+19606:                                                     }
+19607:                                                     try
+19608:                                                     {
+19609:                                                         WindowSlots.Remove(num2);
+19610:                                                     }
+19611:                                                     catch
+19612:                                                     {
+19613:                                                     }
+19614:                                                     try
+19615:                                                     {
+19616:                                                         if (driver != null)
+19617:                                                         {
+19618:                                                             driver.Close();
+19619:                                                         }
+19620:                                                     }
+19621:                                                     catch
+19622:                                                     {
+19623:                                                     }
+19624:                                                     goto end_IL_20d2;
+19625:                                                 }
+19626:                                                 try
+19627:                                                 {
+19628:                                                     if (this.page != null)
+19629:                                                     {
+19630:                                                         this.page.CloseAsync().GetAwaiter().GetResult();
+19631:                                                     }
+19632:                                                     string status22 = "IP Block";
+19633:                                                     updTStatus.BeginInvoke(2, status22, tCntrlName, null, null);
+19634:                                                     return false;
+19635:                                                 }
+19636:                                                 catch
+19637:                                                 {
+19638:                                                 }
+19639:                                                 try
+19640:                                                 {
+19641:                                                     WindowSlots.Remove(num2);
+19642:                                                 }
+19643:                                                 catch
+19644:                                                 {
+19645:                                                 }
+19646:                                                 try
+19647:                                                 {
+19648:                                                     if (this.page != null)
+19649:                                                     {
+19650:                                                         this.page.CloseAsync().GetAwaiter().GetResult();
+19651:                                                     }
+19652:                                                 }
+19653:                                                 catch
+19654:                                                 {
+19655:                                                 }
+19656:                                                 goto end_IL_20d2;
+19657:                                             }
+19658:                                             string string_98 = "TBL_USER";
+19659:                                             string string_99 = "UserState";
+19660:                                             string text83 = "InvalidUser||";
+19661:                                             Class11.smethod_1(string_98, string_99, text83 + class3_0.string_3, class3_0.IRCTC_ID);
+19662:                                             string status24 = "Invalid User or Password";
+19663:                                             updTStatus.BeginInvoke(2, status24, tCntrlName, null, null);
+19664:                                             if (this.page != null)
+19665:                                             {
+19666:                                                 this.page.CloseAsync().GetAwaiter().GetResult();
+19667:                                             }
+19668:                                             return false;
+19669:                                         }
+19670:                                         playwright_Automation.invalidCaptcha = false;
+19671:                                         Task.Delay(500).Wait();
+19672:                                         break;
+19673:                                     }
+19674:                                     continue;
+19675:                                 end_IL_20d2:
+19676:                                     break;
+19677:                                 }
+19678:                             }
+19679:                             catch (Exception)
+19680:                             {
+19681:                                 try
+19682:                                 {
+19683:                                     WindowSlots.Remove(num2);
+19684:                                 }
+19685:                                 catch
+19686:                                 {
+19687:                                 }
+19688:                                 try
+19689:                                 {
+19690:                                     if (driver != null)
+19691:                                     {
+19692:                                         driver.Close();
+19693:                                     }
+19694:                                 }
+19695:                                 catch
+19696:                                 {
+19697:                                 }
+19698:                             }
+19699:                             continue;
+19700:                         end_IL_191a:
+19701:                             break;
+19702:                         }
+19703:                     }
+19704:                     string text84 = "";
+19705:                     for (long num16 = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(); num16 > 0L; num16 /= 36L)
+19706:                     {
+19707:                         int index = (int)(num16 % 36L);
+19708:                         text84 = Base36Chars[index] + text84;
+19709:                     }
+19710:                     class3_0.TransactionID = text84;
+19711:                     Task.Delay(clsMain.random.Next(2000, 2500)).Wait();
+19712:                     int num17 = 0;
+19713:                     string status25 = "Checking Trains On Root...";
+19714:                     updTStatus.BeginInvoke(1, status25, tCntrlName, null, null);
+19715:                     while (true)
+19716:                     {
+19717:                         Stopwatch stopwatch2 = new Stopwatch();
+19718:                         stopwatch2.Start();
+19719:                         response = null;
+19720:                         Res_Received = false;
+19721:                         Dictionary<string, string> dictionary3 = dictionary_TimeP;
+19722:                         string key6 = "FindTrain";
+19723:                         DateTime now = DateAndTime.Now;
+19724:                         string text85 = "mm:ss:fff";
+19725:                         dictionary3[key6] = now.ToString(text85);
+19726:                         num17++;
+19727:                         string reffral2 = "https://www.irctc.co.in/nget/train-search";
+19728:                         Reffral = reffral2;
+19729:                         string requestUrl2 = "https://www.irctc.co.in/eticketing/protected/mapps1/altAvlEnq/TC";
+===== SEARCHFILL 19720 =====
+19720:                         Res_Received = false;
+19721:                         Dictionary<string, string> dictionary3 = dictionary_TimeP;
+19722:                         string key6 = "FindTrain";
+19723:                         DateTime now = DateAndTime.Now;
+19724:                         string text85 = "mm:ss:fff";
+19725:                         dictionary3[key6] = now.ToString(text85);
+19726:                         num17++;
+19727:                         string reffral2 = "https://www.irctc.co.in/nget/train-search";
+19728:                         Reffral = reffral2;
+19729:                         string requestUrl2 = "https://www.irctc.co.in/eticketing/protected/mapps1/altAvlEnq/TC";
+19730:                         RequestUrl = requestUrl2;
+19731:                         string[] array19 = new string[9];
+19732:                         string text86 = "{\"srcStn\":\"";
+19733:                         array19[0] = text86;
+19734:                         array19[1] = class3_0.SRC_STN;
+19735:                         string text87 = "\",\"destStn\":\"";
+19736:                         array19[2] = text87;
+19737:                         array19[3] = class3_0.DEST_STN;
+19738:                         string text88 = "\",\"jrnyClass\":\"\",\"jrnyDate\":\"";
+19739:                         array19[4] = text88;
+19740:                         ref DateTime reference = ref class3_0.dateTime_0;
+19741:                         string text89 = "yyyMMdd";
+19742:                         array19[5] = reference.ToString(text89);
+19743:                         string text90 = "\",\"quotaCode\":\"";
+19744:                         array19[6] = text90;
+19745:                         array19[7] = class3_0.TKT_QUOTA;
+19746:                         string text91 = "\",\"currentBooking\":\"false\",\"flexiFlag\":false,\"handicapFlag\":false,\"ticketType\":\"E\",\"loyaltyRedemptionBooking\":false,\"ftBooking\":false}";
+19747:                         array19[8] = text91;
+19748:                         postdata = string.Concat(array19);
+19749:                         string requestUrl3 = "https://www.irctc.co.in/eticketing/protected/mapps1/altAvlEnq/TC";
+19750:                         RequestUrl = requestUrl3;
+19751:                         string[] array20 = new string[11];
+19752:                         string text92 = "{\"concessionBooking\":false,\"srcStn\":\"";
+19753:                         array20[0] = text92;
+19754:                         array20[1] = class3_0.SRC_STN;
+19755:                         string text93 = "\",\"destStn\":\"";
+19756:                         array20[2] = text93;
+19757:                         array20[3] = class3_0.DEST_STN;
+19758:                         string text94 = "\",\"jrnyClass\":\"";
+19759:                         array20[4] = text94;
+19760:                         array20[5] = class3_0.TKT_CLASS;
+19761:                         string text95 = "\",\"jrnyDate\":\"";
+19762:                         array20[6] = text95;
+19763:                         ref DateTime reference2 = ref class3_0.dateTime_0;
+19764:                         string text96 = "yyyMMdd";
+19765:                         array20[7] = reference2.ToString(text96);
+19766:                         string text97 = "\",\"quotaCode\":\"";
+19767:                         array20[8] = text97;
+19768:                         array20[9] = class3_0.TKT_QUOTA;
+19769:                         string text98 = "\",\"currentBooking\":\"false\",\"flexiFlag\":false,\"handicapFlag\":false,\"ticketType\":\"E\",\"loyaltyRedemptionBooking\":false,\"ftBooking\":false}";
+19770:                         array20[10] = text98;
+19771:                         postdata = string.Concat(array20);
+19772:                         string status26 = "Getting Train List";
+19773:                         Status = status26;
+19774:                         bool flag15 = false;
+19775:                         flag15 = PostUsingPlayWrite(this.page, RequestUrl, Reffral, postdata, ref response);
+19776:                         if (response.Contains("Invalid access token"))
+19777:                         {
+19778:                             updTStatus.BeginInvoke(1, "Invalid access token,PLs Relogin", tCntrlName, null, null);
+19779:                             return false;
+19780:                         }
+19781:                         if (response.Contains("High Load") || response.Contains("We are experiencing") || response.Contains("???? ???? ???") || response.Contains("???? ??????"))
+19782:                         {
+19783:                             errorLog(RequestUrl, postdata, response);
+19784:                             var delay = randomsleep.Next(1000, 3500);
+19785:                             var seconds = TimeSpan.FromMilliseconds(delay).TotalSeconds;
+19786:                             updTStatus.BeginInvoke(1, $"High Load Retry in - {seconds:F1} Sec", tCntrlName, null, null);
+19787:                             Thread.Sleep(delay);
+19788:                             continue;
+19789:                         }
+19790:                         if (response.Contains("Client IP") || response.Contains("Access Denied"))
+19791:                         {
+19792:                             var delay = randomsleep.Next(1000, 35000);
+19793:                             var seconds = TimeSpan.FromMilliseconds(delay).TotalSeconds;
+19794:                             if (num17 > 5)
+19795:                             {
+19796:                                 updTStatus.BeginInvoke(1, "IP Blocked", tCntrlName, null, null);
+19797:                                 return false;
+19798:                             }
+19799:                             updTStatus.BeginInvoke(1, $"IP Blocked Retry in - {seconds:F1} Sec", tCntrlName, null, null);
+19800:                             Thread.Sleep(delay);
+19801:                             continue;
+19802:                         }
+19803:                         if (response.Contains("This site is currently unreachable"))
+19804:                         {
+19805:                             errorLog(RequestUrl, postdata, response);
+19806:                             int sleep = randomsleep.Next(700, 1500);
+19807:                             var seconds = TimeSpan.FromMilliseconds(sleep).TotalSeconds;
+19808:                             updTStatus.BeginInvoke(1, $"This site is currently Retry in - {seconds:F1} Sec", tCntrlName, null, null);
+19809:                             if (num17 > 50)
+19810:                             {
+19811:                                 updTStatus.BeginInvoke(1, "This site is currently", tCntrlName, null, null);
+19812:                                 return false;
+19813:                             }
+19814:                             Thread.Sleep(sleep);
+19815:                             continue;
+19816:                         }
+19817:                         if (response.Contains("Unable to perform Transaction"))
+19818:                         {
+19819:                             errorLog(RequestUrl, postdata, response);
+19820:                             int sleep = randomsleep.Next(1000, 3000);
+19821:                             var seconds = TimeSpan.FromMilliseconds(sleep).TotalSeconds;
+19822:                             if (num17 > 5)
+19823:                             {
+19824:                                 updTStatus.BeginInvoke(1, "Unable to perform Transaction", tCntrlName, null, null);
+19825:                                 return false;
+19826:                             }
+19827:                             updTStatus.BeginInvoke(1, $"Unable to perform Retry in - {seconds:F1} Sec", tCntrlName, null, null);
+19828:                             Thread.Sleep(sleep);
+19829:                             continue;
+19830:                         }
+19831:                         if (response.Contains("An error occurred while processing your request"))
+19832:                         {
+19833:                             int sleep = randomsleep.Next(3500, 8000);
+19834:                             var seconds = TimeSpan.FromMilliseconds(sleep).TotalSeconds;
+19835:                             updTStatus.BeginInvoke(1, $"An error occurred Retry in - {seconds:F1} Sec", tCntrlName, null, null);
+19836:                             if (num17 > 5)
+19837:                             {
+19838:                                 updTStatus.BeginInvoke(1, "An error occurred while processing", tCntrlName, null, null);
+19839:                                 return false;
+19840:                             }
+19841:                             Thread.Sleep(sleep);
+19842:                             continue;
+19843:                         }
+19844:                         string text99 = response;
+19845:                         string value14 = "trainBtwnStnsList";
+19846:                         if (text99.Contains(value14))
+19847:                         {
+19848:                             if (flag15)
+19849:                             {
+19850:                                 string text100 = response;
+19851:                                 string value15 = "Your login activity is not completed successfuly";
+19852:                                 if (text100.Contains(value15))
+19853:                                 {
+19854:                                     string string_100 = "TBL_USER";
+19855:                                     string string_101 = "UserState";
+19856:                                     string text101 = "InCompleteProfile||";
+19857:                                     Class11.smethod_1(string_100, string_101, text101 + class3_0.string_3, class3_0.IRCTC_ID);
+19858:                                     string status27 = "Verify IRCTC ID";
+19859:                                     updTStatus.BeginInvoke(2, status27, tCntrlName, null, null);
+19860:                                     return false;
+19861:                                 }
+19862:                                 string text102 = response;
+19863:                                 string text103 = response;
+19864:                                 string value16 = "timeStamp";
+19865:                                 string text104 = text102.Substring(text103.IndexOf(value16) + 23);
+19866:                                 string text105 = text104;
+19867:                                 string text106 = text104;
+19868:                                 string value17 = "\"";
+19869:                                 text104 = text105.Substring(0, text106.IndexOf(value17));
+19870:                                 int_TimeDiff = (int)new TimeSpan(DateTime.Parse(text104).Ticks - DateTime.Now.Ticks).TotalMilliseconds;
+19871:                                 string text107 = response;
+19872:                                 string value18 = "trainBtwnStnsList";
+19873:                                 if (!text107.Contains(value18))
+19874:                                 {
+19875:                                     if (num17 >= 3)
+19876:                                     {
+19877:                                         string string_102 = response;
+19878:                                         string string_103 = "errorMessage";
+19879:                                         string string_104 = "\"";
+19880:                                         updTStatus.BeginInvoke(2, GetString_(string_102, string_103, string_104), tCntrlName, null, null);
+19881:                                         return false;
+19882:                                     }
+19883:                                     continue;
+19884:                                 }
+19885:                                 string v = "FindTrain";
+19886:                                 Lock0(v, stopwatch2, response);
+19887:                                 string string_105 = response;
+19888:                                 string string_106 = "timeStamp";
+19889:                                 dateTime_3 = DateTime.Parse(GetString(string_105, string_106));
+19890:                                 string variable7 = "SwitchDEST";
+19891:                                 bool flag16 = Convert.ToBoolean(Environment.GetEnvironmentVariable(variable7));
+19892:                                 string variable8 = "SwitchSRC";
+19893:                                 bool flag17 = Convert.ToBoolean(Environment.GetEnvironmentVariable(variable8));
+19894:                                 DEST_STN = class3_0.DEST_STN;
+19895:                                 if (flag16 || flag17)
+19896:                                 {
+19897:                                     GetStationList();
+19898:                                     SwitchStation(class3_0.dic_SwitchStation, int_Pair);
+19899:                                 }
+19900:                                 while (true)
+19901:                                 {
+19902:                                     Task.Delay(clsMain.random.Next(2000, 2500)).Wait();
+19903:                                     SourceDestination_Correction(response);
+19904:                                     chrome.Web2 = true;
+19905:                                     int num18 = 9;
+19906:                                     int num19 = 0;
+19907:                                     Method_GetBookingHRS();
+19908:                                     if (class3_0.TKT_ISADV & (DateTime.Now.Hour < int_BookHRS))
+19909:                                     {
+19910:                                         string status28 = "Waiting for Check Availbalty...";
+19911:                                         updTStatus.BeginInvoke(1, status28, tCntrlName, null, null);
+19912:                                         DateTime dateTime4 = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day, int_BookHRS, 0, 0, 0);
+19913:                                         TimeSpan timeSpan = new TimeSpan(dateTime4.Ticks - DateTime.Now.Ticks);
+19914:                                         int num20 = (int)timeSpan.TotalMilliseconds - int_TimeDiff;
+19915:                                         int num21 = 0;
+19916:                                         num21 = availtime3 + clsMain.random.Next(50, 300);
+19917:                                         num20 -= num21;
+19918:                                         if (num20 > 0)
+19919:                                         {
+19920:                                             Application.DoEvents();
+19921:                                             Thread.Sleep(num20);
+19922:                                         }
+19923:                                     }
+19924:                                     string tKT_QUOTA7 = class3_0.TKT_QUOTA;
+19925:                                     string text110 = "CK";
+19926:                                     if (!(tKT_QUOTA7 == text110))
+19927:                                     {
+19928:                                         string tKT_QUOTA8 = class3_0.TKT_QUOTA;
+19929:                                         string text111 = "PT";
+19930:                                         if (!(tKT_QUOTA8 == text111))
+19931:                                         {
+19932:                                             string tKT_QUOTA9 = class3_0.TKT_QUOTA;
+19933:                                             string text112 = "TQ";
+19934:                                             if (!(tKT_QUOTA9 == text112))
+19935:                                             {
+19936:                                                 goto IL_2e77;
+19937:                                             }
+19938:                                         }
+19939:                                     }
+19940:                                     if (!AadharVerifyied)
+19941:                                     {
+19942:                                         string status30 = "Aadhaar authentication Faield";
+19943:                                         updTStatus.BeginInvoke(2, status30, tCntrlName, null, null);
+19944:                                         return false;
+19945:                                     }
+19946:                                     goto IL_2e77;
+19947:                                 IL_4397:
+19948:                                     unable = true;
+19949:                                     if (int_LessPasengerTime > 0.0)
+19950:                                     {
+19951:                                         minmPsgnInputTime2 += int_LessPasengerTime;
+19952:                                     }
+19953:                                     continue;
+19954:                                 IL_2e77:
+19955:                                     string status31 = "Checking Avl Seats...";
+19956:                                     updTStatus.BeginInvoke(1, status31, tCntrlName, null, null);
+19957:                                     num17 = 0;
+19958:                                     int num23 = 0;
+19959:                                     string status32 = "Checking Avl Seats...";
+19960:                                     Status = status32;
+19961:                                     postdata = class3_0.AvailablityPost(ref RequestUrl, isAPP: false, int_Pair, previusDay: false);
+19962:                                     string requestUrl4 = "https://www.irctc.co.in/eticketing/protected/mapps1/allLapAvlEnq";
+19963:                                     RequestUrl = requestUrl4;
+19964:                                     string[] array21 = new string[15];
+19965:                                     string text113 = "{\"alternateAvlInputDTO\":[{\"concessionPassengers\":false,\"reasonType\":\"\",\"avlClasses\":[\"";
+19966:                                     array21[0] = text113;
+19967:                                     array21[1] = class3_0.TKT_CLASS;
+19968:                                     string text114 = "\"],\"jrnyClass\":\"";
+19969:                                     array21[2] = text114;
+19970:                                     array21[3] = class3_0.TKT_CLASS;
+19971:                                     string text115 = "\",\"quotaCode\":\"";
+19972:                                     array21[4] = text115;
+19973:                                     array21[5] = class3_0.TKT_QUOTA;
+19974:                                     string text116 = "\",\"jpFlag\":false,\"concessionBooking\":false,\"jrnyDate\":\"";
+19975:                                     array21[6] = text116;
+19976:                                     ref DateTime reference3 = ref class3_0.dateTime_0;
+19977:                                     string text117 = "yyyMMdd";
+19978:                                     array21[7] = reference3.ToString(text117);
+19979:                                     string text118 = "\",\"loyaltyBooking\":false,\"srcStn\":\"";
+19980:                                     array21[8] = text118;
+19981:                                     array21[9] = class3_0.SRC_STN;
+19982:                                     string text119 = "\",\"returnTicket\":false,\"trainNo\":\"";
+19983:                                     array21[10] = text119;
+19984:                                     array21[11] = class3_0.TRAIN_NO;
+19985:                                     string text120 = "\",\"ftBooking\":false,\"destStn\":\"";
+19986:                                     array21[12] = text120;
+19987:                                     array21[13] = class3_0.DEST_STN;
+19988:                                     string text121 = "\"}],\"clusterFlag\":\"N\",\"gnToCkOpted\":false,\"bookingInitTime\":0,\"bookingConfirmChoice\":1,\"onwardFlag\":\"N\",\"autoUpgradationSelected\":false,\"reservationMode\":\"WS_TA_B2C\",\"generalistChildConfirm\":false,\"cod\":\"false\",\"mainJourneyPnr\":\"\",\"moreThanOneDay\":false,\"returnJourney\":false,\"connectingJourney\":false,\"wsUserLogin\":\"\",\"ftBooking\":false,\"paymentType\":1,\"bookNowPressTimeDiff\":0,\"bookingChoice\":1,\"loyaltyRedemptionBooking\":false,\"tktAddress\":{\"postOffice\":\"\",\"addressFlag\":0,\"phoneNumber\":0,\"city\":\"\",\"address\":\"\",\"street\":\"\",\"colony\":\"\",\"stateName\":\"\",\"pinCode\":0,\"phoneExt\":0,\"validRegdAddress\":false,\"country\":\"\"}}";
+19989:                                     array21[14] = text121;
+19990:                                     postdata = string.Concat(array21);
+19991:                                     string reffral3 = "https://www.irctc.co.in/nget/booking/train-list";
+19992:                                     Reffral = reffral3;
+19993:                                     bool changeavail = false;
+19994:                                     int cip = 0;
+19995:                                     while (true)
+19996:                                     {
+19997:                                         num17++;
+19998:                                         num23++;
+19999:                                         Stopwatch stopwatch3 = new Stopwatch();
+20000:                                         stopwatch3.Start();
+20001:                                         stopwatch2 = new Stopwatch();
+20002:                                         stopwatch2.Start();
+20003:                                         response = null;
+20004:                                         Dictionary<string, string> dictionary4 = dictionary_TimeP;
+20005:                                         string key7 = "Availablity";
+20006:                                         now = DateAndTime.Now;
+20007:                                         string text122 = "mm:ss:fff";
+20008:                                         dictionary4[key7] = now.ToString(text122);
+20009:                                         bool flag19 = false;
+20010:                                         string text123 = "en-US,en;q=0.";
+20011:                                         Accept_Language = text123 + num18;
+20012:                                         updTStatus.BeginInvoke(1, "Checking Avl Seats...", tCntrlName, null, null);
+20013:                                         ref DateTime reference7a = ref class3_0.dateTime_0;
+20014:                                         string text533a = "yyyMMdd";
+20015:                                         string ticketclass = class3_0.TKT_CLASS;
+20016:                                         if (changeavail)
+20017:                                         {
+20018:                                             if (class3_0.TKT_CLASS == "3A")
+20019:                                             {
+===== CLASSLIST 20000 =====
+20000:                                         stopwatch3.Start();
+20001:                                         stopwatch2 = new Stopwatch();
+20002:                                         stopwatch2.Start();
+20003:                                         response = null;
+20004:                                         Dictionary<string, string> dictionary4 = dictionary_TimeP;
+20005:                                         string key7 = "Availablity";
+20006:                                         now = DateAndTime.Now;
+20007:                                         string text122 = "mm:ss:fff";
+20008:                                         dictionary4[key7] = now.ToString(text122);
+20009:                                         bool flag19 = false;
+20010:                                         string text123 = "en-US,en;q=0.";
+20011:                                         Accept_Language = text123 + num18;
+20012:                                         updTStatus.BeginInvoke(1, "Checking Avl Seats...", tCntrlName, null, null);
+20013:                                         ref DateTime reference7a = ref class3_0.dateTime_0;
+20014:                                         string text533a = "yyyMMdd";
+20015:                                         string ticketclass = class3_0.TKT_CLASS;
+20016:                                         if (changeavail)
+20017:                                         {
+20018:                                             if (class3_0.TKT_CLASS == "3A")
+20019:                                             {
+20020:                                                 ticketclass = "2A";
+20021:                                             }
+20022:                                             else if (class3_0.TKT_CLASS == "2A")
+20023:                                             {
+20024:                                                 ticketclass = "SL";
+20025:                                             }
+20026:                                             else if (class3_0.TKT_CLASS == "SL")
+20027:                                             {
+20028:                                                 ticketclass = "3A";
+20029:                                             }
+20030:                                         }
+20031:                                         RequestUrl = "https://www.irctc.co.in/eticketing/protected/mapps1/avlFareenquiry/" + class3_0.TRAIN_NO + "/" + reference7a.ToString(text533a) + "/" + class3_0.SRC_STN + "/" + class3_0.DEST_STN + "/" + ticketclass + "/" + class3_0.TKT_QUOTA + "/N";
+20032:                                         postdata = "{" + "\"paymentFlag\":\"N\"," + "\"concessionBooking\":false," + "\"ftBooking\":false," + "\"loyaltyRedemptionBooking\":false," + "\"ticketType\":\"E\"," + "\"quotaCode\":\"" + class3_0.TKT_QUOTA + "\"," + "\"moreThanOneDay\":true," + "\"returnJourney\":false," + "\"trainNumber\":\"" + class3_0.TRAIN_NO + "\"," + "\"fromStnCode\":\"" + class3_0.SRC_STN + "\"," + "\"toStnCode\":\"" + class3_0.DEST_STN + "\"," + "\"isLogedinReq\":true," + "\"journeyDate\":\"" + reference7a.ToString(text533a) + "\"," + "\"classCode\":\"" + ticketclass + "\"" + "}";
+20033:                                         flag19 = PostUsingPlayWrite(this.page, RequestUrl, Reffral, postdata, ref response);
+20034:                                         if (response.Contains("Invalid access token"))
+20035:                                         {
+20036:                                             updTStatus.BeginInvoke(1, "Invalid access token,PLs Relogin", tCntrlName, null, null);
+20037:                                             return false;
+20038:                                         }
+20039:                                         if (response.Contains("High Load") || response.Contains("We are experiencing") || response.Contains("???? ???? ???") || response.Contains("???? ??????"))
+20040:                                         {
+20041:                                             errorLog(RequestUrl, postdata, response);
+20042:                                             var delay = randomsleep.Next(1000, 3500);
+20043:                                             var seconds = TimeSpan.FromMilliseconds(delay).TotalSeconds;
+20044:                                             updTStatus.BeginInvoke(1, $"High Load Retry in - {seconds:F1} Sec", tCntrlName, null, null);
+20045:                                             Thread.Sleep(delay);
+20046:                                             continue;
+20047:                                         }
+20048:                                         if (response.Contains("Client IP") || response.Contains("Access Denied"))
+20049:                                         {
+20050:                                             cip++;
+20051:                                             var delay = randomsleep.Next(1000, 35000);
+20052:                                             var seconds = TimeSpan.FromMilliseconds(delay).TotalSeconds;
+20053:                                             if (cip > 3)
+20054:                                             {
+20055:                                                 updTStatus.BeginInvoke(1, "IP Blocked", tCntrlName, null, null);
+20056:                                                 return false;
+20057:                                             }
+20058:                                             updTStatus.BeginInvoke(1, $"IP Blocked Retry in - {seconds:F1} Sec", tCntrlName, null, null);
+20059:                                             Thread.Sleep(delay);
+20060:                                             continue;
+20061:                                         }
+20062:                                         if (response.Contains("This site is currently unreachable"))
+20063:                                         {
+20064:                                             errorLog(RequestUrl, postdata, response);
+20065:                                             int sleep = randomsleep.Next(700, 1500);
+20066:                                             var seconds = TimeSpan.FromMilliseconds(sleep).TotalSeconds;
+20067:                                             updTStatus.BeginInvoke(1, $"This site is currently Retry in - {seconds:F1} Sec", tCntrlName, null, null);
+20068:                                             if (num17 > 50)
+20069:                                             {
+===== DONE =====

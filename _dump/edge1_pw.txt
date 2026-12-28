@@ -1,0 +1,130 @@
+19440:                                     }
+19441:                                 }
+19442:                                 catch
+19443:                                 {
+19444:                                 }
+19445:                                     try { page.EvaluateAsync("() => { document.querySelectorAll('span,div,p,label,small').forEach(el => { if (!el.children.length && el.textContent && el.textContent.trim().toLowerCase().startsWith('please enter valid user id')) el.style.visibility = 'hidden'; }); }").GetAwaiter().GetResult(); } catch { }
+19446:                                 Task.Delay(random2.Next(100, 500)).Wait();
+19447:                                 string status19 = "Typing irctc password...";
+19448:                                 updTStatus.BeginInvoke(1, status19, tCntrlName, null, null);
+19449:                                 try
+19450:                                 {
+19451:                                     int num14 = 5;
+19452:                                     string text79 = "input[formcontrolname='password']";
+19453:                                     string selector3 = text79;
+19454:                                     string iRCTC_PWD = class3_0.IRCTC_PWD;
+19455:                                     for (int j = 0; j < num14; j++)
+19456:                                     {
+19457:                                         IPage page5 = this.page;
+19458:                                         string cssSelectorToFind5 = "input[formcontrolname='password']";
+19459:                                         HumanTypeAsync(page5, cssSelectorToFind5, class3_0.IRCTC_PWD);
+19460:                                         ShowPasswordEye(page5);
+19461: 
+19462:                                         Thread.Sleep(300);
+19463:                                         if (!(this.page.Locator(selector3).InputValueAsync().GetAwaiter()
+19464:                                         .GetResult() == iRCTC_PWD))
+19465:                                         {
+19466:                                             Task.Delay(random2.Next(100, 500)).Wait();
+19467:                                             continue;
+19468:                                         }
+19469:                                         break;
+19470:                                     }
+19471:                                 }
+19472:                                 catch
+19473:                                 {
+19474:                                 }
+19475:                                 Task.Delay(random2.Next(100, 1300)).Wait();
+19476:                                 int r = 0;
+19477:                                 response = "";
+19478:                                 while (true)
+19479:                                 {
+19480:                                     if (!flag14)
+19481:                                     {
+19482:                                         lock (object_Click)
+19483:                                         {
+19484:                                             r++;
+19485:                                             try
+19486:                                             {
+19487:                                                 IPage page7 = this.page;
+19488:                                                 string cssSelectorToFind11 = "button.search_btn.train_Search.train_Search_custom_hover";
+19489:                                                 ClickSignInHuman(page7, cssSelectorToFind11);
+19490:                                                 humanMouseClicker.HumanLikeClickWithRandomApproach_Play(page7, By.CssSelector(cssSelectorToFind11));
+19491:                                             }
+19492:                                             catch
+19493:                                             {
+19494:                                             }
+19495:                                         }
+19496:                                         Task.Delay(random2.Next(500, 800)).Wait();
+19497:                                         string status21 = "Synchronising Login Response...";
+19498:                                         updTStatus.BeginInvoke(1, status21, tCntrlName, null, null);
+19499:                                         flag14 = WaitForResponselogin();
+19500:                                         if (_loginAborted) { _loginAborted = false; return false; }
+19501:                                         if (!string.IsNullOrEmpty(response) && response.IndexOf("verified\":\"false") > 0)
+19502:                                         {
+19503:                                             updTStatus.BeginInvoke(2, "Verify IRCTC ID", tCntrlName, null, null);
+19504:                                             return false;
+19505:                                         }
+19506:                                         if (!response.Contains("mobileVerified"))
+19507:                                         {
+19508:                                             int sleep = randomsleep.Next(7000, 15000);
+19509:                                             if (r < 4)
+19510:                                             {
+19511:                                                 sleep = randomsleep.Next(1000, 2200);
+19512:                                             }
+19513:                                             if (response.Contains("Unable to perform Transaction"))
+19514:                                             {
+19515:                                                 sleep = randomsleep.Next(1000, 2200);
+19516:                                             }
+19517:                                             if (response.Contains("An error occurred while processing your request"))
+19518:                                             {
+19519:                                                 sleep = randomsleep.Next(10000, 14200);
+19520:                                             }
+19521:                                             if (response.Contains("Invalid access token"))
+19522:                                             {
+19523:                                                 updTStatus.BeginInvoke(1, "Invalid access token", tCntrlName, null, null);
+19524:                                                 return false;
+19525:                                             }
+19526:                                             if (response.Contains("Client IP"))
+19527:                                             {
+19528:                                                 sleep = randomsleep.Next(10000, 14200);
+19529:                                                 if (r > 10)
+19530:                                                 {
+19531:                                                     updTStatus.BeginInvoke(1, "IP Blocked", tCntrlName, null, null);
+19532:                                                     return false;
+19533:                                                 }
+19534:                                             }
+19535:                                             if (response.Contains("Access Denied"))
+19536:                                             {
+19537:                                                 if (r > 10)
+19538:                                                 {
+19539:                                                     updTStatus.BeginInvoke(1, "Access Denied, Change Cystem IP", tCntrlName, null, null);
+19540:                                                     return false;
+19541:                                                 }
+19542:                                             }
+19543:                                             Thread.Sleep(sleep);
+19544:                                             continue;
+19545:                                         }
+19546:                                     }
+19547:                                     else
+19548:                                     {
+19549:                                         UndetectedChromeDriver undetectedChromeDriver6 = driver;
+19550:                                         string cssSelectorToFind12 = "button.search_btn.train_Search.train_Search_custom_hover";
+19551:                                         IWebElement element2 = undetectedChromeDriver6.FindElement(By.CssSelector(cssSelectorToFind12));
+19552:                                         WebDriverNew webDriverNew4 = chrome;
+19553:                                         UndetectedChromeDriver undetectedChromeDriver7 = driver;
+19554:                                         string message = "Click SIGN IN Button";
+19555:                                         webDriverNew4.ShowPointerLabel(undetectedChromeDriver7, element2, message);
+19556:                                     }
+19557:                                     int num15 = 0;
+19558:                                     while (true)
+19559:                                     {
+19560:                                         num15++;
+19561:                                         if (!playwright_Automation.invalidCaptcha)
+19562:                                         {
+19563:                                             if (!playwright_Automation.invalidUser)
+19564:                                             {
+19565:                                                 if (!playwright_Automation.ipBlock_onLogin)
+19566:                                                 {
+19567:                                                     if (string.IsNullOrEmpty(_Authrization) | string.IsNullOrEmpty(csrf_token) | string.IsNullOrEmpty(greq) | string.IsNullOrEmpty(bmiyek))
+19568:                                                     {
+19569:                                                         Task.Delay(2500).Wait();
